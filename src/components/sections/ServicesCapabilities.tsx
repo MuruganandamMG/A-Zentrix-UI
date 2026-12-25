@@ -1,117 +1,263 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { DynamicAIGlassOrb3D } from "@/components/three/ClientScenes";
+import {
+  ContourPattern,
+  GradientHighlight,
+  MicroBadge,
+  SplitPillButton,
+} from "@/components/ui/Primitives";
+import { RevealText } from "@/components/ui/RevealText";
+import { TiltCard } from "@/components/ui/TiltCard";
 import {
   AiModelWorkbenchMockup,
   CybersecurityPostureMockup,
 } from "@/components/visuals/ProductMockups";
-import { SERVICES } from "@/data/homepage";
+import { SERVICES, type ServiceItem } from "@/data/homepage";
+
+function useIsMdUp(): boolean {
+  const [isMdUp, setIsMdUp] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsMdUp(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  return isMdUp;
+}
+
+function ServiceSplitCard({
+  service,
+  index,
+  isMdUp,
+  prefersReducedMotion,
+}: {
+  service: ServiceItem;
+  index: number;
+  isMdUp: boolean;
+  prefersReducedMotion: boolean;
+}) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [activeAiStage, setActiveAiStage] = useState(0);
+  const [orbPulse, setOrbPulse] = useState(0);
+
+  const shouldLift = !prefersReducedMotion;
+  const shouldUnfold = isMdUp && !prefersReducedMotion;
+  const visualFirst = index % 2 === 1;
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start 0.96", "center 0.65"],
+  });
+
+  const { scrollYProgress: parallaxProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.986, 1]);
+  const unfoldClip = useTransform(
+    scrollYProgress,
+    [0.05, 0.8],
+    visualFirst
+      ? ["inset(0 100% 0 0%)", "inset(0 0% 0 0%)"]
+      : ["inset(0 0% 0 100%)", "inset(0 0% 0 0%)"],
+  );
+  const contentX = useTransform(
+    scrollYProgress,
+    [0.08, 0.8],
+    [visualFirst ? -28 : 28, 0],
+  );
+  const contentOpacity = useTransform(scrollYProgress, [0.08, 0.55], [0, 1]);
+  const contourY = useTransform(parallaxProgress, [0, 1], [-18, 18]);
+
+  const handleAiStage = (idx: number) => {
+    setActiveAiStage(idx);
+    setOrbPulse((n) => n + 1);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      style={shouldLift ? { y, scale } : undefined}
+      className="will-change-transform"
+    >
+      <article className="group overflow-hidden rounded-[26px] border border-[#E8EBEB] bg-white vc-shadow-soft transition-shadow duration-300 hover:shadow-[0_24px_64px_-22px_rgba(24,36,42,0.14)]">
+        <div className="grid grid-cols-1 items-stretch md:grid-cols-12">
+          {/* Text Half */}
+          <motion.div
+            style={shouldUnfold ? { clipPath: unfoldClip } : undefined}
+            className={`relative z-10 flex flex-col justify-center bg-white p-6 will-change-[clip-path] sm:p-8 md:col-span-5 lg:p-10 ${
+              visualFirst ? "md:order-2" : "md:order-1"
+            }`}
+          >
+            <motion.div
+              style={
+                shouldUnfold
+                  ? { x: contentX, opacity: contentOpacity }
+                  : undefined
+              }
+              className="will-change-transform"
+            >
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111111] font-mono text-[10px] font-medium text-white">
+                  {service.number}
+                </span>
+                <MicroBadge
+                  variant={service.isExpandedDirection ? "gradient" : "neutral"}
+                >
+                  {service.category}
+                </MicroBadge>
+              </div>
+
+              <h3 className="mt-4 text-[22px] font-normal leading-[1.2] tracking-[-0.025em] text-[#111111] sm:text-[26px]">
+                {service.title}
+              </h3>
+
+              <p className="mt-3 text-[14px] font-light leading-[1.6] text-[#5E6266]">
+                {service.summary}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {service.highlights.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#E4E4E4] bg-[#F7F8F8] px-3 py-1 text-[11.5px] text-[#252525]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Visual Half */}
+          <div
+            className={`relative overflow-hidden bg-[#F3F5F5] p-5 sm:p-7 md:col-span-7 md:p-8 ${
+              visualFirst ? "md:order-1" : "md:order-2"
+            }`}
+          >
+            <motion.div
+              aria-hidden="true"
+              style={shouldLift ? { y: contourY } : undefined}
+              className="pointer-events-none absolute -inset-y-6 inset-x-0 will-change-transform"
+            >
+              <ContourPattern
+                className="h-full w-full"
+                strokeColor="#FFFFFF"
+                opacity={0.9}
+              />
+            </motion.div>
+
+            <div className="relative z-10 h-full">
+              {service.mockup === "ai" && (
+                <div className="grid grid-cols-1 items-center gap-5 xl:grid-cols-12">
+                  <div className="xl:col-span-7">
+                    <AiModelWorkbenchMockup
+                      compact
+                      activeStage={activeAiStage}
+                      onSelectStage={handleAiStage}
+                    />
+                  </div>
+                  <div className="flex flex-col items-center justify-center xl:col-span-5">
+                    <div className="relative aspect-square w-full max-w-[230px]">
+                      <DynamicAIGlassOrb3D
+                        pulseTrigger={orbPulse}
+                        className="h-full w-full"
+                      />
+                    </div>
+                    <span className="mt-2 rounded-full border border-white/80 bg-white/80 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266] backdrop-blur-sm">
+                      Stage 0{activeAiStage + 1} Active · Click to Pulse
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {service.mockup === "cybersecurity" && (
+                <TiltCard maxTilt={3} className="rounded-[22px]">
+                  <CybersecurityPostureMockup />
+                </TiltCard>
+              )}
+
+              {service.image && (
+                <TiltCard maxTilt={4} glare className="rounded-[22px]">
+                  <div className="vc-shimmer overflow-hidden rounded-[22px] border border-white/80 bg-white vc-shadow-soft">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <Image
+                        src={service.image}
+                        alt={service.imageAlt ?? service.title}
+                        fill
+                        sizes="(min-width: 1024px) 52vw, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                </TiltCard>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    </motion.div>
+  );
+}
 
 export function ServicesCapabilities() {
+  const isMdUp = useIsMdUp();
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <section
       id="capabilities"
-      className="border-b border-border bg-white py-16 sm:py-22"
+      className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-institutional">
+      <div className="flex flex-col justify-between gap-6 border-b border-[#EFEFEF] pb-8 lg:flex-row lg:items-end">
+        <div className="max-w-2xl">
+          <MicroBadge>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
               02 / Services &amp; Capabilities
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.015em] text-navy sm:text-3xl">
-              Core engineering capabilities &amp; privacy direction.
-            </h2>
-          </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-navy underline-offset-4 hover:text-institutional hover:underline"
-          >
-            <span>View full services overview</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </Reveal>
-
-        {/* Alternating editorial image/mockup rows — avoids repetitive card grids */}
-        <div className="divide-y divide-border">
-          {SERVICES.map((service, idx) => {
-            const visualFirst = idx % 2 === 1;
-
-            return (
-              <Reveal key={service.id} delay={0.04}>
-                <article className="grid grid-cols-1 items-center gap-8 py-12 lg:grid-cols-12 lg:gap-12">
-                  {/* Text column */}
-                  <div
-                    className={`lg:col-span-5 ${
-                      visualFirst ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                      <span className="text-institutional">{service.number}</span>
-                      <span className="text-border">/</span>
-                      <span
-                        className={
-                          service.isExpandedDirection
-                            ? "rounded-xs bg-offwhite px-2 py-0.5 text-navy"
-                            : "text-slate-blue"
-                        }
-                      >
-                        {service.category}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 text-xl font-semibold tracking-[-0.01em] text-navy sm:text-2xl">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-relaxed text-ink sm:text-base">
-                      {service.summary}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {service.highlights.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-xs border border-border-subtle bg-offwhite px-2.5 py-1 text-xs text-navy"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Visual column: bespoke photography or custom UI mockup */}
-                  <div
-                    className={`lg:col-span-7 ${
-                      visualFirst ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    {service.mockup === "ai" && (
-                      <AiModelWorkbenchMockup />
-                    )}
-                    {service.mockup === "cybersecurity" && (
-                      <CybersecurityPostureMockup />
-                    )}
-                    {service.image && (
-                      <div className="overflow-hidden rounded-sm border border-border bg-offwhite">
-                        <div className="relative aspect-16/10 w-full overflow-hidden">
-                          <Image
-                            src={service.image}
-                            alt={service.imageAlt ?? service.title}
-                            fill
-                            sizes="(min-width: 1024px) 58vw, 100vw"
-                            className="object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+            </span>
+          </MicroBadge>
+          <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
+            Core engineering capabilities &amp;{" "}
+            <GradientHighlight variant="pill">privacy direction</GradientHighlight>.
+          </h2>
+          <RevealText
+            text="Six core capabilities paired with high-level DPDP technology readiness support."
+            className="mt-3 text-[15px] font-light leading-relaxed sm:text-[16px]"
+          />
         </div>
+        <SplitPillButton
+          label="Full Services Overview"
+          href="/services"
+          variant="light"
+          accentArrow
+          size="sm"
+        />
+      </div>
+
+      <div className="mt-8 space-y-5 sm:space-y-6">
+        {SERVICES.map((service, idx) => (
+          <ServiceSplitCard
+            key={service.id}
+            service={service}
+            index={idx}
+            isMdUp={isMdUp}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        ))}
       </div>
     </section>
   );

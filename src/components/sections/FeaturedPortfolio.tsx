@@ -1,7 +1,15 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
+import { DynamicOrbitalHub3D } from "@/components/three/ClientScenes";
+import {
+  ContourPattern,
+  GradientHighlight,
+  MicroBadge,
+  SplitPillButton,
+} from "@/components/ui/Primitives";
+import { FadeInUp } from "@/components/ui/RevealText";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { ConsentGovernanceMockup } from "@/components/visuals/ProductMockups";
 import { PORTFOLIO_PREVIEWS } from "@/data/homepage";
 
@@ -9,94 +17,137 @@ export function FeaturedPortfolio() {
   return (
     <section
       id="portfolio"
-      className="border-b border-border bg-offwhite py-16 sm:py-22"
+      className="relative overflow-hidden rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
+      <ContourPattern
+        strokeColor="#FFFFFF"
+        opacity={0.75}
+        className="absolute -left-32 -top-24 h-[440px] w-[620px]"
+      />
+
+      <div className="relative z-10">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E4E4E4] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-institutional">
-              03 / Conceptual Portfolio
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.015em] text-navy sm:text-3xl">
-              Visual demonstrations &amp; system concepts.
+            <MicroBadge className="bg-white/90">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                03 / Conceptual Portfolio
+              </span>
+            </MicroBadge>
+            <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
+              Visual demonstrations &amp;{" "}
+              <GradientHighlight variant="pill">system concepts</GradientHighlight>.
             </h2>
           </div>
-          <div className="flex flex-col items-start gap-2 lg:items-end">
-            <p className="text-xs font-medium text-slate-blue">
-              All items below are conceptual demonstrations—not completed client projects.
-            </p>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-navy underline-offset-4 hover:text-institutional hover:underline"
-            >
-              <span>Explore portfolio showcase</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-3 lg:items-end">
+            <p className="text-[12.5px] font-light text-[#5E6266]">
+              All items below are conceptual demonstrations — not completed
+              client projects.
+            </p>
+            <SplitPillButton
+              label="Explore Portfolio Showcase"
+              href="/portfolio"
+              variant="dark"
+              size="sm"
+            />
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {PORTFOLIO_PREVIEWS.map((item, idx) => {
             const isLead = idx === 1;
             return (
-              <Reveal
+              <FadeInUp
                 key={item.id}
-                delay={idx * 0.05}
+                delay={idx * 0.06}
                 className={isLead ? "lg:col-span-12" : "lg:col-span-6"}
               >
-                <article
-                  className={`overflow-hidden rounded-sm border border-border bg-white ${
-                    isLead ? "grid grid-cols-1 items-center lg:grid-cols-12" : "flex h-full flex-col"
-                  }`}
+                <TiltCard
+                  maxTilt={isLead ? 2.5 : 4}
+                  glare
+                  className="group h-full rounded-[26px]"
                 >
-                  <div className={isLead ? "p-6 sm:p-8 lg:col-span-7" : "p-4 pb-0"}>
-                    {item.mockup === "consent" ? (
-                      <ConsentGovernanceMockup />
-                    ) : (
-                      item.image && (
-                        <div className="relative aspect-16/10 w-full overflow-hidden rounded-xs border border-border-subtle bg-offwhite">
+                  <article
+                    className={`overflow-hidden rounded-[26px] border border-white/80 bg-white vc-shadow-soft ${
+                      isLead
+                        ? "grid grid-cols-1 items-center lg:grid-cols-12"
+                        : "flex h-full flex-col"
+                    }`}
+                  >
+                    <div
+                      className={
+                        isLead
+                          ? "bg-[linear-gradient(125deg,rgba(198,252,157,0.2)_0%,rgba(197,239,189,0.22)_48%,rgba(195,219,236,0.24)_100%)] p-6 sm:p-8 lg:col-span-7"
+                          : "p-4 pb-0"
+                      }
+                    >
+                      {item.mockup === "consent" && <ConsentGovernanceMockup />}
+
+                      {item.mockup === "ecosystem" && item.image && (
+                        <div className="vc-shimmer relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-[#E4E4E4] bg-[#F3F5F5]">
                           <Image
                             src={item.image}
                             alt={item.imageAlt ?? item.title}
                             fill
-                            sizes={isLead ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 48vw, 100vw"}
-                            className="object-cover"
+                            sizes="(min-width: 1024px) 44vw, 100vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          />
+                          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.68)_0%,rgba(255,255,255,0.18)_55%,rgba(17,17,17,0.16)_100%)]" />
+                          <DynamicOrbitalHub3D className="absolute inset-0 h-full w-full opacity-95" />
+                        </div>
+                      )}
+
+                      {!item.mockup && item.image && (
+                        <div className="vc-shimmer relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-[#E4E4E4] bg-[#F3F5F5]">
+                          <Image
+                            src={item.image}
+                            alt={item.imageAlt ?? item.title}
+                            fill
+                            sizes="(min-width: 1024px) 44vw, 100vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
                         </div>
-                      )
-                    )}
-                  </div>
+                      )}
+                    </div>
 
-                  <div className={isLead ? "p-6 sm:p-8 lg:col-span-5 lg:pl-0" : "flex flex-1 flex-col justify-between p-6"}>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-                        <span className="text-institutional">{item.category}</span>
-                        <span className="text-border">/</span>
-                        <span className="rounded-xs bg-offwhite px-2 py-0.5 text-navy">
-                          {item.label}
-                        </span>
+                    <div
+                      className={
+                        isLead
+                          ? "p-6 sm:p-8 lg:col-span-5"
+                          : "flex flex-1 flex-col justify-between p-6"
+                      }
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5E6266]">
+                            {item.category}
+                          </span>
+                          <MicroBadge variant={isLead ? "gradient" : "neutral"}>
+                            {item.label}
+                          </MicroBadge>
+                        </div>
+                        <h3 className="mt-3.5 text-[21px] font-normal leading-[1.24] tracking-[-0.02em] text-[#111111]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2.5 text-[14px] font-light leading-[1.6] text-[#5E6266]">
+                          {item.summary}
+                        </p>
                       </div>
-                      <h3 className="mt-3 text-xl font-semibold text-navy">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-ink">
-                        {item.summary}
-                      </p>
-                    </div>
 
-                    <div className="mt-5 flex flex-wrap gap-2 border-t border-border-subtle pt-4">
-                      {item.highlights.map((h) => (
-                        <span
-                          key={h}
-                          className="text-xs font-medium text-slate-blue"
-                        >
-                          · {h}
-                        </span>
-                      ))}
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-[#EFEFEF] pt-4">
+                        {item.highlights.map((h) => (
+                          <span
+                            key={h}
+                            className="rounded-full bg-[#F3F5F5] px-3 py-1 text-[11.5px] text-[#252525]"
+                          >
+                            {h}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
+                  </article>
+                </TiltCard>
+              </FadeInUp>
             );
           })}
         </div>

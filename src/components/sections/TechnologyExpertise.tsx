@@ -1,76 +1,83 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
+import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
+import { FadeInUp } from "@/components/ui/RevealText";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { EXPERTISE_DOMAINS } from "@/data/homepage";
 
 export function TechnologyExpertise() {
   return (
     <section
       id="technology"
-      className="border-b border-border bg-white py-16 sm:py-22"
+      className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-institutional">
+      <div className="flex flex-col justify-between gap-6 border-b border-[#EFEFEF] pb-8 lg:flex-row lg:items-end">
+        <div className="max-w-xl">
+          <MicroBadge>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
               04 / Technology &amp; Expertise
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.015em] text-navy sm:text-3xl">
-              Structured domains, built to work together.
-            </h2>
-          </div>
-          <Link
-            href="/technology"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-navy underline-offset-4 hover:text-institutional hover:underline"
-          >
-            <span>Explore expertise</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </Reveal>
+            </span>
+          </MicroBadge>
+          <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
+            Structured domains, built to work together.
+          </h2>
+        </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {EXPERTISE_DOMAINS.map((domain, idx) => (
-            <Reveal key={domain.number} delay={idx * 0.05}>
-              <article className="flex h-full flex-col">
+        <SplitPillButton
+          label="Explore Technology Map"
+          href="/technology"
+          variant="light"
+          accentArrow
+          size="sm"
+        />
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {EXPERTISE_DOMAINS.map((domain, idx) => (
+          <FadeInUp key={domain.number} delay={idx * 0.06}>
+            <TiltCard maxTilt={5} glare className="group h-full rounded-[24px]">
+              <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-[#E8EBEB] bg-[#FAFAFA] transition-colors duration-300 hover:border-[#C5EFBD] hover:bg-white">
                 {domain.image && (
-                  <div className="relative aspect-16/10 w-full overflow-hidden rounded-sm border border-border bg-offwhite">
+                  <div className="vc-shimmer relative aspect-[16/10] w-full overflow-hidden border-b border-[#EFEFEF] bg-[#F3F5F5]">
                     <Image
                       src={domain.image}
                       alt={domain.imageAlt ?? domain.title}
                       fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover"
+                      sizes="(min-width: 768px) 32vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
+                    <span className="absolute left-3.5 top-3.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/92 font-mono text-[10.5px] font-medium text-[#111111] shadow-2xs backdrop-blur-sm">
+                      {domain.number}
+                    </span>
                   </div>
                 )}
 
-                <div className="mt-5 flex-1">
-                  <span className="font-mono text-[11px] font-medium text-institutional">
-                    {domain.number}
-                  </span>
-                  <h3 className="mt-1.5 text-lg font-semibold text-navy">
-                    {domain.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-blue">
-                    {domain.caption}
-                  </p>
-                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <h3 className="text-[18px] font-medium tracking-[-0.015em] text-[#111111]">
+                      {domain.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] font-light leading-relaxed text-[#5E6266]">
+                      {domain.caption}
+                    </p>
+                  </div>
 
-                <ul className="mt-5 divide-y divide-border-subtle border-t border-border">
-                  {domain.focus.map((item) => (
-                    <li
-                      key={item}
-                      className="py-2 text-xs font-medium text-navy"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="mt-5 flex flex-wrap gap-2 border-t border-[#EFEFEF] pt-4">
+                    {domain.focus.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-[#E4E4E4] bg-white px-3 py-1 text-[11.5px] text-[#252525]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
-            </Reveal>
-          ))}
-        </div>
+            </TiltCard>
+          </FadeInUp>
+        ))}
       </div>
     </section>
   );
