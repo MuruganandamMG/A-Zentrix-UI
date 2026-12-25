@@ -1,64 +1,78 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
-import { BRAND_THEMES } from "@/data/homepage";
+import {
+  ContourPattern,
+  MicroBadge,
+  SplitPillButton,
+} from "@/components/ui/Primitives";
+import { FadeInUp, RevealText } from "@/components/ui/RevealText";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { AZENTRIX_IMAGES, BRAND_THEMES } from "@/data/homepage";
 
 export function CompanyIntroduction() {
   return (
     <section
       id="introduction"
-      className="border-b border-border bg-offwhite py-16 sm:py-22"
+      className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial architectural image */}
-          <Reveal className="lg:col-span-6">
-            <figure className="overflow-hidden rounded-sm border border-border bg-white">
-              <div className="relative aspect-16/10 w-full overflow-hidden">
+      <ContourPattern
+        strokeColor="#E8ECEE"
+        opacity={0.7}
+        className="absolute -right-40 -top-24 h-[420px] w-[580px]"
+      />
+
+      <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Architectural image in TiltCard */}
+        <FadeInUp className="lg:col-span-6">
+          <TiltCard maxTilt={4} glare className="group rounded-[26px]">
+            <figure className="vc-shimmer overflow-hidden rounded-[26px] border border-[#E4E4E4] bg-[#F3F5F5] vc-shadow-soft">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/editorial/digital-architecture.jpg"
+                  src={AZENTRIX_IMAGES.digitalArchitecture}
                   alt="Sunlit modern architectural engineering studio reflecting digital architecture"
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <figcaption className="flex items-center justify-between border-t border-border-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-blue">
+              <figcaption className="flex items-center justify-between border-t border-[#EFEFEF] bg-white px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#7A7E82]">
                 <span>Digital Architecture</span>
                 <span>A-Zentrix</span>
               </figcaption>
             </figure>
-          </Reveal>
+          </TiltCard>
+        </FadeInUp>
 
-          {/* Concise editorial text + 3 brand themes */}
-          <Reveal delay={0.06} className="lg:col-span-6">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-institutional">
+        {/* Scroll-linked RevealText editorial copy + 3 brand themes */}
+        <div className="lg:col-span-6">
+          <MicroBadge>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
               01 / About A-Zentrix
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.015em] text-navy sm:text-3xl">
-              Complexity distilled into clarity.
-            </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink">
-              A-Zentrix combines software engineering, applied AI, cloud
-              foundations, and cybersecurity with an expanding focus on
-              privacy-aware digital systems.
-            </p>
+            </span>
+          </MicroBadge>
 
-            <div className="mt-8 divide-y divide-border border-t border-b border-border">
+          <RevealText
+            as="h2"
+            text="Complexity distilled into clarity across software, intelligence, and privacy-aware systems."
+            className="mt-5 text-[28px] font-normal leading-[1.16] tracking-[-0.028em] sm:text-[34px] lg:text-[36px]"
+          />
+
+          <FadeInUp delay={0.08}>
+            <div className="mt-8 divide-y divide-[#EFEFEF] border-y border-[#EFEFEF]">
               {BRAND_THEMES.map((theme) => (
                 <div
                   key={theme.number}
                   className="flex items-baseline gap-4 py-4"
                 >
-                  <span className="font-mono text-xs font-medium text-institutional">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F3F5F5] font-mono text-[10px] font-medium text-[#111111]">
                     {theme.number}
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-navy">
+                    <h3 className="text-[14.5px] font-medium tracking-[-0.01em] text-[#111111]">
                       {theme.title}
                     </h3>
-                    <p className="mt-0.5 text-sm text-slate-blue">
+                    <p className="mt-0.5 text-[13px] font-light text-[#5E6266]">
                       {theme.caption}
                     </p>
                   </div>
@@ -67,15 +81,15 @@ export function CompanyIntroduction() {
             </div>
 
             <div className="mt-7">
-              <Link
+              <SplitPillButton
+                label="More about A-Zentrix"
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy underline-offset-4 hover:text-institutional hover:underline"
-              >
-                <span>More about Azentrix</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                variant="light"
+                accentArrow
+                size="sm"
+              />
             </div>
-          </Reveal>
+          </FadeInUp>
         </div>
       </div>
     </section>
