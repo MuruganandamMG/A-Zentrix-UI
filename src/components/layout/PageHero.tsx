@@ -1,26 +1,70 @@
-import { Reveal } from "@/components/motion/Reveal";
+"use client";
+
+import { DynamicGradientWaveShader } from "@/components/three/ClientScenes";
+import {
+  ContourPattern,
+  GradientHighlight,
+  MicroBadge,
+} from "@/components/ui/Primitives";
+import { FadeInUp } from "@/components/ui/RevealText";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   description: string;
+  highlightWord?: string;
 }
 
-export function PageHero({ eyebrow, title, description }: PageHeroProps) {
+function renderTitle(title: string, highlightWord?: string) {
+  if (!highlightWord) return title;
+  const idx = title.toLowerCase().indexOf(highlightWord.toLowerCase());
+  if (idx === -1) return title;
+  const before = title.slice(0, idx);
+  const match = title.slice(idx, idx + highlightWord.length);
+  const after = title.slice(idx + highlightWord.length);
   return (
-    <section className="border-b border-border bg-offwhite py-14 sm:py-18">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="max-w-3xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-institutional">
-            {eyebrow}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-navy sm:text-4xl">
-            {title}
+    <>
+      {before}
+      <GradientHighlight variant="pill" className="mx-0.5 py-0.5">
+        {match}
+      </GradientHighlight>
+      {after}
+    </>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  highlightWord,
+}: PageHeroProps) {
+  return (
+    <section className="relative overflow-hidden rounded-[28px] border border-white/80 vc-shadow-soft sm:rounded-[32px]">
+      <DynamicGradientWaveShader
+        variant="hero"
+        className="absolute inset-0 h-full w-full"
+      />
+      <ContourPattern
+        strokeColor="#FFFFFF"
+        opacity={0.44}
+        className="absolute -right-28 -top-20 h-[420px] w-[620px]"
+      />
+
+      <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 md:px-14 lg:py-18">
+        <FadeInUp className="max-w-3xl">
+          <MicroBadge className="border-white/80 bg-white/80 text-[#111111]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
+              {eyebrow}
+            </span>
+          </MicroBadge>
+          <h1 className="mt-5 text-[32px] font-normal leading-[1.12] tracking-[-0.03em] text-[#111111] sm:text-[42px] lg:text-[48px]">
+            {renderTitle(title, highlightWord)}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+          <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-[#111111]/82 sm:text-[16.5px]">
             {description}
           </p>
-        </Reveal>
+        </FadeInUp>
       </div>
     </section>
   );

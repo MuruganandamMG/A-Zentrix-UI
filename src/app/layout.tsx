@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
+import { SiteShell } from "@/components/layout/SiteShell";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -17,27 +26,31 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Azentrix — Engineering Tomorrow's Technology Today",
+  title: "A-Zentrix — Engineering Tomorrow's Technology Today",
   description:
-    "Azentrix is an enterprise technology and software engineering consultancy designing resilient cloud platforms, data architectures, and mission-critical digital systems.",
+    "A-Zentrix designs digital ecosystems across AI, custom software, automation, analytics, cloud, cybersecurity, and privacy-focused DPDP technology.",
   keywords: [
-    "Azentrix",
-    "Enterprise Software Engineering",
-    "Technology Consulting",
-    "Cloud Architecture",
-    "Digital Systems",
-    "Data Engineering",
+    "A-Zentrix",
+    "AI & Machine Learning",
+    "Custom Software Development",
+    "AI-Powered Automation",
+    "AI-Powered Analytics",
+    "Cloud Solutions",
+    "Cybersecurity Services",
+    "DPDP Privacy Technology",
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
     >
-      <body className="min-h-full bg-white text-ink antialiased">
-        {children}
+      <body className="min-h-full bg-[#E2E3E6] text-[#111111] antialiased">
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
