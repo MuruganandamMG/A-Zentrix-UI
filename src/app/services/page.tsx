@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { MotionProvider } from "@/components/motion/Reveal";
 import { ServicesCapabilities } from "@/components/sections/ServicesCapabilities";
+import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
+import { FadeInUp } from "@/components/ui/RevealText";
 
 export const metadata: Metadata = {
   title: "Services & Solutions | A-Zentrix",
@@ -15,40 +12,36 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <MotionProvider>
-      <div className="flex min-h-screen flex-col bg-white text-ink">
-        <SiteHeader />
-        <main className="flex-1">
-          <PageHero
-            eyebrow="Services & Solutions"
-            title="Core technology services & expanded privacy direction."
-            description="Six core capabilities drawn from azentrix.app alongside high-level privacy technology and DPDP readiness support."
+    <div className="space-y-4 sm:space-y-5 lg:space-y-6">
+      <PageHero
+        eyebrow="Services & Solutions"
+        title="Core technology services & expanded privacy direction."
+        highlightWord="privacy"
+        description="Six core capabilities drawn from azentrix.app alongside high-level privacy technology and DPDP readiness support."
+      />
+
+      <ServicesCapabilities />
+
+      <FadeInUp>
+        <section className="flex flex-col items-start justify-between gap-6 rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-10 vc-shadow-soft sm:flex-row sm:items-center sm:rounded-[32px] sm:px-10 md:px-14">
+          <div className="max-w-2xl">
+            <MicroBadge variant="gradient">Scope Note</MicroBadge>
+            <h2 className="mt-3 text-[20px] font-normal tracking-[-0.02em] text-[#111111]">
+              Privacy Technology &amp; DPDP Support
+            </h2>
+            <p className="mt-1.5 text-[14px] font-light leading-relaxed text-[#5E6266]">
+              DPDP compliance technology is an expanded business direction
+              offered as high-level technical support — not legal advice,
+              certifications, or regulatory guarantees.
+            </p>
+          </div>
+          <SplitPillButton
+            label="Start a Conversation"
+            href="/contact"
+            variant="dark"
           />
-          <ServicesCapabilities />
-          <section className="bg-offwhite py-14">
-            <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-10">
-              <div className="max-w-2xl">
-                <p className="text-sm font-semibold text-navy">
-                  Scope Note on Privacy Technology &amp; DPDP Support
-                </p>
-                <p className="mt-1 text-sm text-slate-blue">
-                  DPDP compliance technology is an expanded business direction
-                  offered as high-level technical support—not legal advice,
-                  certifications, or regulatory guarantees.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-navy px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-institutional"
-              >
-                <span>Start a conversation</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </section>
-        </main>
-        <SiteFooter />
-      </div>
-    </MotionProvider>
+        </section>
+      </FadeInUp>
+    </div>
   );
 }

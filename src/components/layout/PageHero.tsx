@@ -1,12 +1,12 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { DynamicGradientWaveShader } from "@/components/three/ClientScenes";
 import {
   ContourPattern,
   GradientHighlight,
   MicroBadge,
 } from "@/components/ui/Primitives";
-import { FadeInUp } from "@/components/ui/RevealText";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -39,6 +39,8 @@ export function PageHero({
   description,
   highlightWord,
 }: PageHeroProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative overflow-hidden rounded-[28px] border border-white/80 vc-shadow-soft sm:rounded-[32px]">
       <DynamicGradientWaveShader
@@ -52,19 +54,24 @@ export function PageHero({
       />
 
       <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 md:px-14 lg:py-18">
-        <FadeInUp className="max-w-3xl">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 1, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl"
+        >
           <MicroBadge className="border-white/80 bg-white/80 text-[#111111]">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
               {eyebrow}
             </span>
           </MicroBadge>
-          <h1 className="mt-5 text-[32px] font-normal leading-[1.12] tracking-[-0.03em] text-[#111111] sm:text-[42px] lg:text-[48px]">
+          <h1 className="mt-5 text-[30px] font-normal leading-[1.12] tracking-[-0.03em] text-[#111111] sm:text-[42px] lg:text-[48px]">
             {renderTitle(title, highlightWord)}
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-[#111111]/82 sm:text-[16.5px]">
             {description}
           </p>
-        </FadeInUp>
+        </motion.div>
       </div>
     </section>
   );

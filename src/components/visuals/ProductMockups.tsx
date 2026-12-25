@@ -69,7 +69,7 @@ export function AiModelWorkbenchMockup({
             AI Pipeline Interface
           </span>
         </div>
-        <span className="rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
           Conceptual Preview
         </span>
       </div>
@@ -204,7 +204,7 @@ export function CybersecurityPostureMockup() {
             Security Posture View
           </span>
         </div>
-        <span className="rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
           Conceptual Preview
         </span>
       </div>
@@ -292,7 +292,7 @@ export function ConsentGovernanceMockup() {
             Privacy &amp; Consent Interface
           </span>
         </div>
-        <span className="rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#7A7E82]">
           Conceptual Preview
         </span>
       </div>

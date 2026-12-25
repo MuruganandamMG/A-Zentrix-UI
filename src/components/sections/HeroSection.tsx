@@ -109,9 +109,12 @@ export function HeroSection() {
             Intelligence, Engineered.
           </p>
 
-          <h1 className="mt-3 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#111111] sm:text-[46px] lg:text-[52px]">
+          <h1 className="mt-3 text-[29px] font-normal leading-[1.1] tracking-[-0.035em] text-[#111111] sm:text-[44px] lg:text-[50px]">
             We don&apos;t just build platforms; we design{" "}
-            <GradientHighlight variant="speechBubble" className="my-1">
+            <GradientHighlight
+              variant="speechBubble"
+              className="my-1 whitespace-nowrap"
+            >
               digital ecosystems.
             </GradientHighlight>
           </h1>

@@ -48,15 +48,29 @@ export function EnquiryModal({
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
-  const [scope, setScope] = useState<string>(ENQUIRY_AREAS[0]);
+  const [scopeOverride, setScopeOverride] = useState<{
+    forContext: string;
+    value: string;
+  } | null>(null);
   const [notes, setNotes] = useState("");
   const [prepared, setPrepared] = useState(false);
+  const [prevOpenKey, setPrevOpenKey] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    setScope(matchInitialScope(context));
-    setPrepared(false);
-  }, [isOpen, context]);
+  const openKey = isOpen ? context || "__open__" : null;
+  if (openKey !== prevOpenKey) {
+    setPrevOpenKey(openKey);
+    if (openKey !== null) {
+      setPrepared(false);
+      setScopeOverride(null);
+    }
+  }
+
+  const scope =
+    scopeOverride && scopeOverride.forContext === context
+      ? scopeOverride.value
+      : matchInitialScope(context);
+  const setScope = (value: string) =>
+    setScopeOverride({ forContext: context, value });
 
   useEffect(() => {
     if (!isOpen) return;

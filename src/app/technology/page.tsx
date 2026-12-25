@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { MotionProvider } from "@/components/motion/Reveal";
 import { TechnologyExpertise } from "@/components/sections/TechnologyExpertise";
+import { EcosystemOrbitalShowcase } from "@/components/visuals/EcosystemOrbitalShowcase";
 
 export const metadata: Metadata = {
   title: "Technology & Expertise | A-Zentrix",
@@ -13,19 +11,15 @@ export const metadata: Metadata = {
 
 export default function TechnologyPage() {
   return (
-    <MotionProvider>
-      <div className="flex min-h-screen flex-col bg-white text-ink">
-        <SiteHeader />
-        <main className="flex-1">
-          <PageHero
-            eyebrow="Technology & Expertise"
-            title="Structured capability domains."
-            description="Visual overview of the technical pillars spanning A-Zentrix's services—kept concise until specific stack certifications are confirmed."
-          />
-          <TechnologyExpertise />
-        </main>
-        <SiteFooter />
-      </div>
-    </MotionProvider>
+    <div className="space-y-4 sm:space-y-5 lg:space-y-6">
+      <PageHero
+        eyebrow="Technology & Expertise"
+        title="Structured capability domains."
+        highlightWord="domains."
+        description="Interactive ecosystem overview spanning A-Zentrix's services — kept concise and honest until specific stack certifications are confirmed."
+      />
+      <EcosystemOrbitalShowcase />
+      <TechnologyExpertise />
+    </div>
   );
 }

@@ -54,7 +54,12 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { openEnquiry, isIntroOpen } = useSiteShell();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(
+    null,
+  );
+  const mobileOpen = mobileOpenForPath === pathname;
+  const setMobileOpen = (open: boolean) =>
+    setMobileOpenForPath(open ? pathname : null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -72,13 +77,9 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close transient mobile menu on route change or Activity hide
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
+  // Reset transient mobile menu when Next.js <Activity> hides this layout
   useLayoutEffect(() => {
-    return () => setMobileOpen(false);
+    return () => setMobileOpenForPath(null);
   }, []);
 
   useEffect(() => {
@@ -89,12 +90,12 @@ export function SiteHeader() {
 
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const onResize = (event: MediaQueryListEvent) => {
-      if (event.matches) setMobileOpen(false);
+      if (event.matches) setMobileOpenForPath(null);
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMobileOpen(false);
+        setMobileOpenForPath(null);
         toggleButtonRef.current?.focus();
       }
     };
@@ -104,7 +105,7 @@ export function SiteHeader() {
       if (!target) return;
       if (drawerRef.current?.contains(target)) return;
       if (toggleButtonRef.current?.contains(target)) return;
-      setMobileOpen(false);
+      setMobileOpenForPath(null);
     };
 
     desktopQuery.addEventListener("change", onResize);
@@ -250,7 +251,11 @@ export function SiteHeader() {
             <button
               ref={toggleButtonRef}
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() =>
+                setMobileOpenForPath((curr) =>
+                  curr === pathname ? null : pathname,
+                )
+              }
               aria-expanded={mobileOpen}
               aria-controls="az-mobile-nav"
               aria-label={

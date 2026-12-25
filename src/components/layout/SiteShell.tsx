@@ -83,7 +83,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
     }
 
     if (!seen) {
-      setIntroOpen(true);
+      const rafId = window.requestAnimationFrame(() => {
+        setIntroOpen(true);
+      });
+      return () => window.cancelAnimationFrame(rafId);
     }
   }, [pathname]);
 
