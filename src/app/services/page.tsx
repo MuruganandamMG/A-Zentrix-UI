@@ -20,7 +20,7 @@ export default function ServicesPage() {
         description="Six core capabilities drawn from azentrix.app alongside high-level privacy technology and DPDP readiness support."
       />
 
-      <ServicesCapabilities />
+      <ServicesCapabilities showCta={false} />
 
       <FadeInUp>
         <section className="flex flex-col items-start justify-between gap-6 rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-10 vc-shadow-soft sm:flex-row sm:items-center sm:rounded-[32px] sm:px-10 md:px-14">

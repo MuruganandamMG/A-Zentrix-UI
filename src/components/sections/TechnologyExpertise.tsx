@@ -6,7 +6,11 @@ import { FadeInUp } from "@/components/ui/RevealText";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { EXPERTISE_DOMAINS } from "@/data/homepage";
 
-export function TechnologyExpertise() {
+export function TechnologyExpertise({
+  showCta = true,
+}: {
+  showCta?: boolean;
+}) {
   return (
     <section
       id="technology"
@@ -24,13 +28,15 @@ export function TechnologyExpertise() {
           </h2>
         </div>
 
-        <SplitPillButton
-          label="Explore Technology Map"
-          href="/technology"
-          variant="light"
-          accentArrow
-          size="sm"
-        />
+        {showCta && (
+          <SplitPillButton
+            label="Explore Technology Map"
+            href="/technology"
+            variant="light"
+            accentArrow
+            size="sm"
+          />
+        )}
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">

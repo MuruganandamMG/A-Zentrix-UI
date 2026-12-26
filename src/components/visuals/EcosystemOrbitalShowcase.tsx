@@ -37,7 +37,7 @@ export function EcosystemOrbitalShowcase({
           className={`relative overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#FFFFFF_0%,#F6F8F8_62%,#EFF3F5_100%)] ${
             compact
               ? "min-h-[300px] sm:min-h-[340px] lg:col-span-7"
-              : "min-h-[340px] sm:min-h-[460px] lg:col-span-8"
+              : "min-h-[340px] sm:min-h-[410px] lg:col-span-8"
           }`}
         >
           <DynamicOrbitalHub3D className="absolute inset-0 h-full w-full" />

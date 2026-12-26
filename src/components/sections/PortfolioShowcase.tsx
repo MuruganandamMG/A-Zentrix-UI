@@ -61,7 +61,7 @@ export function PortfolioShowcase() {
           <div
             role="tablist"
             aria-label="Filter conceptual portfolio items"
-            className="inline-flex flex-wrap gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F3F5F5] p-1.5"
+            className="inline-flex shrink-0 flex-wrap gap-1 rounded-full border border-[#E4E4E4] bg-[#F3F5F5] p-1 lg:flex-nowrap"
           >
             {PORTFOLIO_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat.id;
@@ -72,7 +72,7 @@ export function PortfolioShowcase() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`relative cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] transition-colors ${
+                  className={`relative cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
                     active
                       ? "font-medium text-[#111111]"
                       : "text-[#5E6266] hover:text-[#111111]"
@@ -181,8 +181,8 @@ export function PortfolioShowcase() {
                                   className="h-full w-full"
                                 />
                               </div>
-                              <span className="mt-2 rounded-full border border-[#E4E4E4] bg-white/90 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266]">
-                                Stage 0{activeAiStage + 1} · Click Stage to Pulse
+                              <span className="mt-2 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white/90 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266]">
+                                Stage 0{activeAiStage + 1} · Click Stage
                               </span>
                             </div>
                           </div>

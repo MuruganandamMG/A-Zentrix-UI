@@ -22,6 +22,15 @@ import {
 const LEFT_COLUMN_CARDS = HERO_MARQUEE_CARDS.slice(0, 3);
 const RIGHT_COLUMN_CARDS = HERO_MARQUEE_CARDS.slice(3, 6);
 
+const MOBILE_SHORT_LABELS: Record<string, string> = {
+  "Digital Architecture": "Architecture",
+  "AI Analytics": "AI Analytics",
+  "Custom Software": "Software",
+  "AI Automation": "Automation",
+  "Cloud Solutions": "Cloud",
+  "Privacy & DPDP": "Privacy",
+};
+
 function HeroMarqueeTile({
   card,
   onSelect,
@@ -29,6 +38,8 @@ function HeroMarqueeTile({
   card: HeroMarqueeCard;
   onSelect: (tag: string) => void;
 }) {
+  const mobileLabel = MOBILE_SHORT_LABELS[card.tag] ?? card.tag;
+
   return (
     <TiltCard maxTilt={5} glare className={`group w-full shrink-0 ${card.heightClass}`}>
       <div className="vc-shimmer relative h-full w-full overflow-hidden rounded-[22px] border border-white/55 bg-[#ECEEEF] shadow-[0_18px_40px_-20px_rgba(17,17,17,0.18)]">
@@ -53,12 +64,13 @@ function HeroMarqueeTile({
           type="button"
           onClick={() => onSelect(card.tag)}
           aria-label={`Discuss ${card.tag} concept`}
-          className="absolute inset-x-2.5 bottom-2.5 flex cursor-pointer items-center justify-between gap-2 rounded-full bg-[#0D0D0D]/86 py-1.5 pl-3.5 pr-1.5 text-left text-white backdrop-blur-md transition-all duration-200 hover:bg-[#111111] active:scale-[0.97]"
+          className="absolute inset-x-2 bottom-2 flex cursor-pointer items-center justify-between gap-1.5 rounded-full bg-[#0D0D0D]/88 py-1.5 pl-3 pr-1.5 text-left text-white backdrop-blur-md transition-all duration-200 hover:bg-[#111111] active:scale-[0.97] sm:inset-x-2.5 sm:bottom-2.5 sm:gap-2 sm:pl-3.5"
         >
-          <span className="min-w-0 truncate text-[11.5px] font-normal tracking-[-0.01em]">
-            {card.title}
+          <span className="min-w-0 truncate text-[11px] font-normal tracking-[-0.01em] sm:text-[11.5px]">
+            <span className="sm:hidden">{mobileLabel}</span>
+            <span className="hidden sm:inline">{card.title}</span>
           </span>
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:scale-105">
+          <span className="inline-flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:scale-105 sm:h-7 sm:w-7">
             <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
           </span>
         </button>
@@ -141,29 +153,25 @@ export function HeroSection() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <IconOrbTrio size="sm" />
-            <span className="text-[12px] font-light text-[#111111]/72">
+            <span className="text-[12.5px] font-normal text-[#111111]/82">
               Conceptual showcase · Zero fabricated clients or metrics
             </span>
           </div>
         </motion.div>
 
-        {/* Right dual-column infinite vertical marquee */}
+        {/* Right dual-column infinite vertical marquee with true alpha mask fade */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 11%, black 89%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 11%, black 89%, transparent 100%)",
+          }}
           className="vc-marquee-pause relative h-[430px] overflow-hidden sm:h-[520px] lg:col-span-6 lg:h-[600px]"
         >
-          {/* Edge fade masks so marquee loops seamlessly */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-[#C5F1B9]/75 to-transparent lg:from-[#C4E6CE]/70"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-[#C3DBEC]/85 to-transparent"
-          />
-
           <div className="grid h-full grid-cols-2 gap-3.5 sm:gap-4">
             <div className="overflow-hidden">
               <div

@@ -58,7 +58,7 @@ function ServiceSplitCard({
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start 0.96", "center 0.65"],
+    offset: ["start 0.98", "start 0.56"],
   });
 
   const { scrollYProgress: parallaxProgress } = useScroll({
@@ -66,21 +66,21 @@ function ServiceSplitCard({
     offset: ["start end", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.986, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [16, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.988, 1]);
   const unfoldClip = useTransform(
     scrollYProgress,
-    [0.05, 0.8],
+    [0.0, 0.72],
     visualFirst
       ? ["inset(0 100% 0 0%)", "inset(0 0% 0 0%)"]
       : ["inset(0 0% 0 100%)", "inset(0 0% 0 0%)"],
   );
   const contentX = useTransform(
     scrollYProgress,
-    [0.08, 0.8],
-    [visualFirst ? -28 : 28, 0],
+    [0.02, 0.72],
+    [visualFirst ? -22 : 22, 0],
   );
-  const contentOpacity = useTransform(scrollYProgress, [0.08, 0.55], [0, 1]);
+  const contentOpacity = useTransform(scrollYProgress, [0.02, 0.48], [0, 1]);
   const contourY = useTransform(parallaxProgress, [0, 1], [-18, 18]);
 
   const handleAiStage = (idx: number) => {
@@ -172,14 +172,14 @@ function ServiceSplitCard({
                     />
                   </div>
                   <div className="flex flex-col items-center justify-center xl:col-span-5">
-                    <div className="relative aspect-square w-full max-w-[230px]">
+                    <div className="relative aspect-square w-full max-w-[208px]">
                       <DynamicAIGlassOrb3D
                         pulseTrigger={orbPulse}
                         className="h-full w-full"
                       />
                     </div>
-                    <span className="mt-2 rounded-full border border-white/80 bg-white/80 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266] backdrop-blur-sm">
-                      Stage 0{activeAiStage + 1} Active · Click to Pulse
+                    <span className="mt-2 whitespace-nowrap rounded-full border border-white/80 bg-white/88 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266] backdrop-blur-sm">
+                      Stage 0{activeAiStage + 1} · Click Stage
                     </span>
                   </div>
                 </div>
@@ -214,7 +214,11 @@ function ServiceSplitCard({
   );
 }
 
-export function ServicesCapabilities() {
+export function ServicesCapabilities({
+  showCta = true,
+}: {
+  showCta?: boolean;
+}) {
   const isMdUp = useIsMdUp();
   const prefersReducedMotion = Boolean(useReducedMotion());
 
@@ -232,20 +236,22 @@ export function ServicesCapabilities() {
           </MicroBadge>
           <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
             Core engineering capabilities &amp;{" "}
-            <GradientHighlight variant="pill">privacy direction</GradientHighlight>.
+            <GradientHighlight variant="pill">privacy direction.</GradientHighlight>
           </h2>
           <RevealText
             text="Six core capabilities paired with high-level DPDP technology readiness support."
             className="mt-3 text-[15px] font-light leading-relaxed sm:text-[16px]"
           />
         </div>
-        <SplitPillButton
-          label="Full Services Overview"
-          href="/services"
-          variant="light"
-          accentArrow
-          size="sm"
-        />
+        {showCta && (
+          <SplitPillButton
+            label="Full Services Overview"
+            href="/services"
+            variant="light"
+            accentArrow
+            size="sm"
+          />
+        )}
       </div>
 
       <div className="mt-8 space-y-5 sm:space-y-6">

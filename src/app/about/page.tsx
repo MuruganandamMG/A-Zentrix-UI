@@ -67,11 +67,11 @@ export default function AboutPage() {
           {BRAND_THEMES.map((theme, idx) => (
             <FadeInUp key={theme.number} delay={idx * 0.06}>
               <TiltCard maxTilt={5} glare className="h-full rounded-[24px]">
-                <div className="flex h-full flex-col justify-between rounded-[24px] border border-white/80 bg-white p-7 vc-shadow-soft">
+                <div className="flex h-full flex-col rounded-[24px] border border-white/80 bg-white p-7 vc-shadow-soft">
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] font-mono text-[10.5px] font-medium text-white">
                     {theme.number}
                   </span>
-                  <div className="mt-8">
+                  <div className="mt-7">
                     <h3 className="text-[19px] font-medium tracking-[-0.015em] text-[#111111]">
                       {theme.title}
                     </h3>

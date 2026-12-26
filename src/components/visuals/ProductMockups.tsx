@@ -137,14 +137,14 @@ export function AiModelWorkbenchMockup({
             <span>Conceptual Architecture</span>
             <span>No live data</span>
           </div>
-          <div className="mt-2 grid grid-cols-12 gap-1">
+          <div className="mt-2 grid grid-cols-12 gap-1.5">
             {[40, 62, 50, 74, 60, 82, 58, 70, 88, 66, 78, 54].map((h, i) => (
               <div
                 key={i}
-                className="flex h-9 items-end overflow-hidden rounded-full bg-[#F3F5F5]"
+                className="flex h-12 items-end overflow-hidden rounded-[6px] bg-[#F3F5F5]"
               >
                 <div
-                  className={`w-full rounded-full transition-colors duration-300 ${
+                  className={`w-full rounded-[5px] transition-colors duration-300 ${
                     i % 3 === selectedIdx % 3
                       ? "bg-[#111111]"
                       : i % 2 === 0

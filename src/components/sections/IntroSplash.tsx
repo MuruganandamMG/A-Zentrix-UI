@@ -204,17 +204,13 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
               type="button"
               onClick={onFinish}
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: [0, 1, 1, 0], y: [10, 0, 0, 0] }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{
-                duration: 2.35,
-                times: [0, 0.08, 0.85, 1],
-                ease: EASE_OUT_CUSTOM,
-              }}
-              className="absolute bottom-5 right-5 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/80 bg-white/65 px-4 py-2 text-[12px] font-medium tracking-[-0.01em] text-[#252525] shadow-[0_8px_24px_-8px_rgba(17,17,17,0.12)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white/90 hover:text-[#111111] active:scale-[0.97]"
+              transition={{ duration: 0.32, ease: EASE_OUT_CUSTOM }}
+              className="absolute bottom-5 right-5 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/90 bg-white/88 px-4 py-2 text-[12.5px] font-medium tracking-[-0.01em] text-[#111111] shadow-[0_10px_28px_-8px_rgba(17,17,17,0.16)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white active:scale-[0.97]"
             >
               <span>Skip Intro</span>
-              <span className="text-[11px] text-[#7A7E82]" aria-hidden="true">
+              <span className="text-[11px] text-[#5E6266]" aria-hidden="true">
                 →
               </span>
             </motion.button>

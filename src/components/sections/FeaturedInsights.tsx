@@ -9,7 +9,7 @@ import { FadeInUp } from "@/components/ui/RevealText";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { INSIGHTS } from "@/data/homepage";
 
-export function FeaturedInsights() {
+export function FeaturedInsights({ showCta = true }: { showCta?: boolean }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
@@ -29,16 +29,18 @@ export function FeaturedInsights() {
           </h2>
         </div>
 
-        <SplitPillButton
-          label="View All Insights"
-          href="/insights"
-          variant="light"
-          accentArrow
-          size="sm"
-        />
+        {showCta && (
+          <SplitPillButton
+            label="View All Insights"
+            href="/insights"
+            variant="light"
+            accentArrow
+            size="sm"
+          />
+        )}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start">
         {INSIGHTS.map((item, idx) => {
           const isExpanded = expandedId === item.id;
           return (

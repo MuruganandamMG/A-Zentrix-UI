@@ -47,7 +47,8 @@ export function BusinessEnquiryCta() {
               </span>
             </MicroBadge>
             <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-[#111111] sm:text-[32px]">
-              Start a conversation with A-Zentrix.
+              Start a conversation with{" "}
+              <span className="whitespace-nowrap">A-Zentrix.</span>
             </h2>
             <p className="mt-3 text-[14px] font-light leading-relaxed text-[#111111]/82">
               Share your goals across AI, software engineering, automation,
@@ -205,7 +206,7 @@ export function BusinessEnquiryCta() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <p className="text-[12px] text-[#7A7E82]">
+                <p className="text-[12px] font-normal text-[#5E6266]">
                   Preview form — connect backend email service before launch.
                 </p>
                 <button

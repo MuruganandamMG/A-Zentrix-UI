@@ -19,7 +19,7 @@ export default function TechnologyPage() {
         description="Interactive ecosystem overview spanning A-Zentrix's services — kept concise and honest until specific stack certifications are confirmed."
       />
       <EcosystemOrbitalShowcase />
-      <TechnologyExpertise />
+      <TechnologyExpertise showCta={false} />
     </div>
   );
 }

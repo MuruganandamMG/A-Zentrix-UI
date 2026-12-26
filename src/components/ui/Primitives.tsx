@@ -251,7 +251,7 @@ export function GradientHighlight({
 
   return (
     <span
-      className={`relative inline-block px-2.5 py-0.5 leading-[1.15] text-[#111111] ${className}`}
+      className={`relative inline-block px-2 py-0.5 leading-[1.15] text-[#111111] ${className}`}
     >
       <motion.span
         aria-hidden="true"

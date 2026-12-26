@@ -17,7 +17,7 @@ export default function InsightsPage() {
         highlightWord="perspectives"
         description="Concise technical notes and architectural briefings from A-Zentrix."
       />
-      <FeaturedInsights />
+      <FeaturedInsights showCta={false} />
     </div>
   );
 }

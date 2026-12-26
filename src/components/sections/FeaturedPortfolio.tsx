@@ -14,6 +14,13 @@ import { ConsentGovernanceMockup } from "@/components/visuals/ProductMockups";
 import { PORTFOLIO_PREVIEWS } from "@/data/homepage";
 
 export function FeaturedPortfolio() {
+  // Put the lead DPDP card first full-width so the remaining 2 cards sit balanced side-by-side
+  const orderedPreviews = [
+    PORTFOLIO_PREVIEWS[1],
+    PORTFOLIO_PREVIEWS[0],
+    PORTFOLIO_PREVIEWS[2],
+  ];
+
   return (
     <section
       id="portfolio"
@@ -35,12 +42,12 @@ export function FeaturedPortfolio() {
             </MicroBadge>
             <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
               Visual demonstrations &amp;{" "}
-              <GradientHighlight variant="pill">system concepts</GradientHighlight>.
+              <GradientHighlight variant="pill">system concepts.</GradientHighlight>
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-3 lg:items-end">
-            <p className="text-[12.5px] font-light text-[#5E6266]">
+            <p className="text-[12.5px] font-normal text-[#5E6266]">
               All items below are conceptual demonstrations — not completed
               client projects.
             </p>
@@ -54,8 +61,8 @@ export function FeaturedPortfolio() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {PORTFOLIO_PREVIEWS.map((item, idx) => {
-            const isLead = idx === 1;
+          {orderedPreviews.map((item, idx) => {
+            const isLead = idx === 0;
             return (
               <FadeInUp
                 key={item.id}
