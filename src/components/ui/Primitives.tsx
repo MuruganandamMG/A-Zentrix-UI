@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type PointerEvent, type ReactNode } from "react";
 import {
@@ -22,11 +23,13 @@ const ORB_ITEMS = [
 interface AzentrixLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
+  showMark?: boolean;
 }
 
 export function AzentrixLogo({
   className = "",
   size = "md",
+  showMark = true,
 }: AzentrixLogoProps) {
   const textClass =
     size === "sm"
@@ -40,10 +43,19 @@ export function AzentrixLogo({
       : size === "lg"
         ? "h-8.5 w-8.5 -left-1.5"
         : "h-6 w-6 -left-1";
+  const markSizeClass =
+    size === "sm"
+      ? "h-7 w-7 rounded-[9px] p-0.5"
+      : size === "lg"
+        ? "h-11 w-11 rounded-2xl p-1"
+        : "h-8.5 w-8.5 rounded-[11px] p-0.5";
+  const markPx = size === "sm" ? 28 : size === "lg" ? 44 : 34;
+  const gapClass =
+    size === "sm" ? "gap-2" : size === "lg" ? "gap-3.5" : "gap-2.5";
 
-  return (
+  const wordmark = (
     <span
-      className={`group/brand relative inline-flex select-none items-center leading-none tracking-[-0.035em] text-[#111111] ${textClass} ${className}`}
+      className={`group/brand relative inline-flex select-none items-center leading-none tracking-[-0.035em] text-[#111111] ${textClass}`}
     >
       <span
         aria-hidden="true"
@@ -57,6 +69,27 @@ export function AzentrixLogo({
           trix
         </span>
       </span>
+    </span>
+  );
+
+  if (!showMark) {
+    return <span className={`inline-flex items-center ${className}`}>{wordmark}</span>;
+  }
+
+  return (
+    <span className={`inline-flex items-center ${gapClass} ${className}`}>
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#E4E4E4] bg-white shadow-[0_2px_8px_-4px_rgba(17,17,17,0.1)] ${markSizeClass}`}
+      >
+        <Image
+          src="/brand/azentrix-logo.png"
+          alt="A-Zentrix logo mark"
+          width={markPx}
+          height={markPx}
+          className="h-full w-full object-contain"
+        />
+      </span>
+      {wordmark}
     </span>
   );
 }

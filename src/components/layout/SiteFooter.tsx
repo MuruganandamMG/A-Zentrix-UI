@@ -258,7 +258,7 @@ export function SiteFooter() {
                 />
               </span>
               <div>
-                <AzentrixLogo size="md" />
+                <AzentrixLogo size="md" showMark={false} />
                 <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#7A7E82]">
                   ENGINEERING TOMORROW&apos;S TECHNOLOGY TODAY
                 </p>
