@@ -621,6 +621,125 @@ export const INSIGHTS: InsightItem[] = [
   },
 ];
 
+export type TechStackCategoryId =
+  | "ai-genai"
+  | "languages"
+  | "frameworks-web"
+  | "database-infra";
+
+export interface TechStackItem {
+  name: string;
+  /** Semantic icon key mapped cleanly in MarqueeBand */
+  icon:
+    | "sparkles"
+    | "brain"
+    | "bot"
+    | "network"
+    | "book"
+    | "terminal"
+    | "link"
+    | "git-branch"
+    | "smile"
+    | "flame"
+    | "cpu"
+    | "eye"
+    | "scan-face"
+    | "bar-chart"
+    | "code"
+    | "database"
+    | "braces"
+    | "coffee"
+    | "file-code"
+    | "palette"
+    | "zap"
+    | "flask"
+    | "layout"
+    | "wind"
+    | "globe"
+    | "server"
+    | "box"
+    | "git-commit"
+    | "github"
+    | "shield"
+    | "hard-drive"
+    | "cloud";
+  accent: string;
+}
+
+export interface TechStackCategory {
+  id: TechStackCategoryId;
+  label: string;
+  marqueeLabel: string;
+  items: readonly TechStackItem[];
+}
+
+export const TECH_STACK_CATEGORIES: readonly TechStackCategory[] = [
+  {
+    id: "ai-genai",
+    label: "AI & GenAI",
+    marqueeLabel: "AI & GENAI",
+    items: [
+      { name: "Generative AI", icon: "sparkles", accent: "#7C3AED" },
+      { name: "LLMs", icon: "brain", accent: "#334155" },
+      { name: "AI Agents", icon: "bot", accent: "#0EA5E9" },
+      { name: "Multi-Agent Systems", icon: "network", accent: "#16A34A" },
+      { name: "RAG", icon: "book", accent: "#78350F" },
+      { name: "Prompt Engineering", icon: "terminal", accent: "#1E293B" },
+      { name: "LangChain", icon: "link", accent: "#0F172A" },
+      { name: "LangGraph", icon: "git-branch", accent: "#EA580C" },
+      { name: "Hugging Face", icon: "smile", accent: "#CA8A04" },
+      { name: "TensorFlow", icon: "cpu", accent: "#EA580C" },
+      { name: "PyTorch", icon: "flame", accent: "#DC2626" },
+      { name: "OpenCV", icon: "eye", accent: "#2563EB" },
+      { name: "DeepFace", icon: "scan-face", accent: "#111111" },
+      { name: "Scikit-Learn", icon: "bar-chart", accent: "#0284C7" },
+    ],
+  },
+  {
+    id: "languages",
+    label: "Languages",
+    marqueeLabel: "LANGUAGES",
+    items: [
+      { name: "Python", icon: "code", accent: "#2563EB" },
+      { name: "SQL", icon: "database", accent: "#0284C7" },
+      { name: "C++", icon: "braces", accent: "#1D4ED8" },
+      { name: "Java", icon: "coffee", accent: "#DC2626" },
+      { name: "JavaScript", icon: "file-code", accent: "#CA8A04" },
+      { name: "HTML5", icon: "globe", accent: "#EA580C" },
+      { name: "CSS3", icon: "palette", accent: "#2563EB" },
+    ],
+  },
+  {
+    id: "frameworks-web",
+    label: "Frameworks & Web",
+    marqueeLabel: "FRAMEWORKS & WEB",
+    items: [
+      { name: "FastAPI", icon: "zap", accent: "#0D9488" },
+      { name: "Flask", icon: "flask", accent: "#334155" },
+      { name: "Streamlit", icon: "layout", accent: "#E11D48" },
+      { name: "Tailwind CSS", icon: "wind", accent: "#0EA5E9" },
+      { name: "REST APIs", icon: "network", accent: "#1E293B" },
+    ],
+  },
+  {
+    id: "database-infra",
+    label: "Database & Infrastructure",
+    marqueeLabel: "DATABASE & INFRASTRUCTURE",
+    items: [
+      { name: "MySQL", icon: "database", accent: "#0369A1" },
+      { name: "PostgreSQL", icon: "database", accent: "#1D4ED8" },
+      { name: "Docker", icon: "box", accent: "#0284C7" },
+      { name: "Git", icon: "git-commit", accent: "#EA580C" },
+      { name: "GitHub", icon: "github", accent: "#111111" },
+      { name: "Linux", icon: "terminal", accent: "#CA8A04" },
+      { name: "Ubuntu Server", icon: "server", accent: "#EA580C" },
+      { name: "Nginx", icon: "shield", accent: "#16A34A" },
+      { name: "Proxmox", icon: "hard-drive", accent: "#C2410C" },
+      { name: "Self Hosting", icon: "cloud", accent: "#0F766E" },
+    ],
+  },
+];
+
 export const ENQUIRY_AREAS = [
   "AI & Machine Learning",
   "Custom Software Development",
