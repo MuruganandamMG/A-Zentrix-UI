@@ -368,7 +368,11 @@ export function MarqueeBand() {
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 360, damping: 30, mass: 0.85 }
               }
-              className="relative z-10 max-h-[88vh] w-full max-w-[680px] overflow-y-auto rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_32px_80px_-24px_rgba(17,17,17,0.34)] backdrop-blur-xl sm:p-8"
+              className={`relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_32px_80px_-24px_rgba(17,17,17,0.34)] backdrop-blur-xl sm:p-8 ${
+                activeCategory.items.length > 8
+                  ? "max-w-[660px]"
+                  : "max-w-[440px]"
+              }`}
             >
               {/* Popup Header */}
               <div className="flex items-start justify-between gap-4">
@@ -399,66 +403,9 @@ export function MarqueeBand() {
                 </button>
               </div>
 
-              {/* Seamless Category Switcher Tabs */}
-              <div
-                role="tablist"
-                aria-label="Switch tech stack category"
-                className="mt-5 inline-flex flex-wrap gap-1 rounded-full border border-[#E4E4E4] bg-[#F3F5F5] p-1"
-              >
-                {TECH_STACK_CATEGORIES.map((category) => {
-                  const isActive = category.id === activeCategory.id;
-                  return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setSelected(category.id)}
-                      className={`relative cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] transition-colors ${
-                        isActive
-                          ? "font-medium text-[#111111]"
-                          : "text-[#5E6266] hover:text-[#111111]"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="az-stack-popup-tab"
-                          aria-hidden="true"
-                          transition={{
-                            type: "spring",
-                            stiffness: 440,
-                            damping: 34,
-                          }}
-                          className="absolute inset-0 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(17,17,17,0.12)]"
-                        />
-                      )}
-                      <span className="relative z-10">
-                        {category.label} ({category.items.length})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Tree Branch Content */}
+              {/* Tree Branch Content (clicked category only) */}
               <div className="mt-6 rounded-[22px] border border-[#EFEFEF] bg-[#FAFAFA] p-5 sm:p-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeCategory.id}
-                    initial={
-                      shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: -6 }
-                    }
-                    transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                  >
-                    <TechStackTreeList category={activeCategory} />
-                  </motion.div>
-                </AnimatePresence>
+                <TechStackTreeList category={activeCategory} />
               </div>
             </motion.div>
           </div>
