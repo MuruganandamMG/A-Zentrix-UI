@@ -26,7 +26,7 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
 
     const timer = window.setTimeout(() => {
       onFinishRef.current();
-    }, 3200);
+    }, 2200);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -153,7 +153,7 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
           key="intro-splash"
           data-lenis-prevent
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
           transition={{ duration: 0.34, ease: EASE_OUT_CUSTOM }}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#E2E3E6] p-3 sm:p-6 lg:p-8"
           role="dialog"
@@ -200,6 +200,13 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
               className="absolute left-1/2 top-1/2 z-20 h-24 w-[min(18rem,74vw)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full rounded-bl-[2px] bg-transparent"
             />
 
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-6 left-5 z-20 hidden rounded-full border border-white/60 bg-white/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#111111]/75 backdrop-blur-sm sm:inline-flex"
+            >
+              Press ESC to skip
+            </span>
+
             <motion.button
               type="button"
               onClick={onFinish}
@@ -207,7 +214,7 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.32, ease: EASE_OUT_CUSTOM }}
-              className="absolute bottom-5 right-5 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/90 bg-white/88 px-4 py-2 text-[12.5px] font-medium tracking-[-0.01em] text-[#111111] shadow-[0_10px_28px_-8px_rgba(17,17,17,0.16)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white active:scale-[0.97]"
+              className="absolute bottom-5 right-5 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/90 bg-white/90 px-4 py-2 text-[12.5px] font-medium tracking-[-0.01em] text-[#111111] shadow-[0_10px_28px_-8px_rgba(17,17,17,0.16)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white active:scale-[0.97]"
             >
               <span>Skip Intro</span>
               <span className="text-[11px] text-[#5E6266]" aria-hidden="true">

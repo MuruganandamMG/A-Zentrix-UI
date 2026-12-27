@@ -127,8 +127,8 @@ export function SplitPillButton({
   const circleClass = size === "sm" ? "h-7 w-7" : "h-9 w-9";
 
   const outerClass = isDark
-    ? "bg-[#080808] text-white hover:bg-[#1a1a1a] vc-shadow-soft"
-    : "bg-white text-[#111111] border border-[#E4E4E4] hover:border-[#C5EFBD] hover:bg-[#FAFCFA]";
+    ? "bg-[#080808] text-white ring-1 ring-inset ring-white/15 hover:bg-[#1a1a1a] vc-shadow-soft"
+    : "bg-white text-[#111111] border border-[#111111]/[0.1] hover:border-[#C5EFBD] hover:bg-[#FAFCFA] shadow-[0_4px_14px_-6px_rgba(17,17,17,0.08)]";
 
   const badgeClass = isDark
     ? "bg-white text-[#111111] shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
@@ -247,8 +247,8 @@ export function MicroBadge({
 }: MicroBadgeProps) {
   const tone =
     variant === "gradient"
-      ? "vc-gradient-highlight border-transparent text-[#111111]"
-      : "bg-[#F5F5F5]/90 border-[#E4E4E4] text-[#252525] backdrop-blur-sm";
+      ? "vc-gradient-highlight border-[#9FE282]/45 text-[#111111]"
+      : "bg-[#F5F5F5]/92 border-[#111111]/[0.08] text-[#252525] backdrop-blur-sm";
 
   return (
     <span
@@ -480,7 +480,7 @@ export function FloatingInfoCard({
 }: FloatingInfoCardProps) {
   return (
     <div
-      className={`inline-flex items-center gap-3.5 rounded-2xl border border-[#E4E4E4]/70 bg-white/95 px-4 py-3 backdrop-blur-md vc-shadow-card ${className}`}
+      className={`inline-flex items-center gap-3.5 rounded-2xl border border-[#111111]/[0.08] bg-white/95 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_24px_64px_-20px_rgba(24,36,42,0.16)] backdrop-blur-md ${className}`}
     >
       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-white">
         {icon}
@@ -489,7 +489,7 @@ export function FloatingInfoCard({
         <div className="text-[14px] font-medium leading-tight tracking-[-0.01em] text-[#111111]">
           {title}
         </div>
-        <p className="text-[12px] font-light leading-snug text-[#7A7E82]">
+        <p className="text-[12px] font-light leading-snug text-[#5E6266]">
           {subtitle}
         </p>
       </div>

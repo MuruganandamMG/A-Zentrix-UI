@@ -1,14 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { useSiteShell } from "@/components/layout/SiteShell";
 import { DynamicGradientWaveShader } from "@/components/three/ClientScenes";
-import { ContourPattern, MicroBadge } from "@/components/ui/Primitives";
+import { ContourPattern, SplitPillButton } from "@/components/ui/Primitives";
 import { FadeInUp } from "@/components/ui/RevealText";
 import { AZENTRIX_IMAGES, ENQUIRY_AREAS } from "@/data/homepage";
 
 export function BusinessEnquiryCta() {
+  const { openEnquiry } = useSiteShell();
   const [prepared, setPrepared] = useState(false);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
@@ -28,37 +31,58 @@ export function BusinessEnquiryCta() {
       className="overflow-hidden rounded-[28px] border border-white/80 bg-white vc-shadow-soft sm:rounded-[32px]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Visual left panel with GradientWaveShader */}
-        <FadeInUp className="relative flex flex-col justify-between overflow-hidden lg:col-span-5">
+        {/* High-contrast dark + luminous gradient left panel */}
+        <FadeInUp className="relative flex flex-col justify-between overflow-hidden bg-[#0C0D0E] text-white lg:col-span-5">
           <DynamicGradientWaveShader
             variant="pro"
-            className="absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-25 mix-blend-screen"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(198,252,157,0.28)_0%,rgba(195,219,236,0.12)_52%,transparent_75%)] blur-2xl"
           />
           <ContourPattern
             strokeColor="#FFFFFF"
-            opacity={0.42}
-            className="absolute -left-24 -top-20 h-[360px] w-[480px]"
+            opacity={0.14}
+            className="pointer-events-none absolute -left-24 -top-20 h-[360px] w-[480px]"
           />
 
           <div className="relative z-10 p-7 sm:p-10">
-            <MicroBadge className="border-white/80 bg-white/80 text-[#111111]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                07 / Business Enquiry
-              </span>
-            </MicroBadge>
-            <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-[#111111] sm:text-[32px]">
+            <span className="inline-flex items-center rounded-full border border-white/16 bg-white/8 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#C6FC9D]">
+              07 / Business Enquiry
+            </span>
+            <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
               Start a conversation with{" "}
-              <span className="whitespace-nowrap">A-Zentrix.</span>
+              <span className="whitespace-nowrap bg-[linear-gradient(90deg,#C6FC9D_0%,#C5EFBD_50%,#C3DBEC_100%)] bg-clip-text text-transparent">
+                A-Zentrix.
+              </span>
             </h2>
-            <p className="mt-3 text-[14px] font-light leading-relaxed text-[#111111]/82">
+            <p className="mt-3 text-[14px] font-light leading-relaxed text-white/75">
               Share your goals across AI, software engineering, automation,
               analytics, cloud, cybersecurity, or DPDP-aligned privacy
               technology.
             </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <SplitPillButton
+                label="Open Quick Enquiry"
+                variant="light"
+                accentArrow
+                size="sm"
+                onClick={() => openEnquiry(scope)}
+              />
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-4 py-2 text-[12px] font-normal text-white transition-colors hover:border-[#C6FC9D]/50 hover:bg-white/14"
+              >
+                <span>Contact Page</span>
+                <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+              </Link>
+            </div>
           </div>
 
           <div className="relative z-10 px-7 pb-7 sm:px-10 sm:pb-10">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/70 bg-white/40 shadow-[0_18px_40px_-20px_rgba(17,17,17,0.2)]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/15 bg-white/5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]">
               <Image
                 src={AZENTRIX_IMAGES.digitalArchitecture}
                 alt="Minimalist architectural studio"

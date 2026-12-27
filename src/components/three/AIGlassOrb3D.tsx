@@ -40,20 +40,29 @@ const CORE_FRAGMENT_SHADER = /* glsl */ `
 
     float t = uTime * 0.45;
     float swirl = sin(vLocalPos.x * 2.6 + t) * cos(vLocalPos.y * 2.2 - t * 0.7) * 0.5 + 0.5;
+    float caustic = sin(vLocalPos.z * 3.1 - t * 0.85) * cos(vLocalPos.x * 2.4 + t * 0.55) * 0.5 + 0.5;
     float diag = clamp(vLocalPos.x * 0.55 - vLocalPos.y * 0.55 + 0.5 + sin(t * 0.6) * 0.12, 0.0, 1.0);
 
     vec3 pearl     = vec3(0.975, 0.985, 0.992);
     vec3 silver    = vec3(0.845, 0.875, 0.905);
-    vec3 limeTint  = vec3(0.895, 0.975, 0.860);
-    vec3 skyTint   = vec3(0.860, 0.918, 0.960);
+    vec3 limeTint  = vec3(0.865, 0.975, 0.810);
+    vec3 mintTint  = vec3(0.835, 0.955, 0.865);
+    vec3 skyTint   = vec3(0.830, 0.910, 0.960);
     vec3 slateRim  = vec3(0.690, 0.735, 0.780);
 
     vec3 coreColor = mix(pearl, silver, (1.0 - ndv) * 0.55);
-    coreColor = mix(coreColor, mix(limeTint, skyTint, diag), 0.34 + uPulse * 0.14);
-    coreColor = mix(coreColor, vec3(1.0), swirl * 0.14 + uPulse * 0.1);
+    vec3 auraMix = mix(limeTint, mix(mintTint, skyTint, diag), 0.5 + 0.5 * sin(t * 0.4));
+    coreColor = mix(coreColor, auraMix, 0.36 + uPulse * 0.16);
+    coreColor = mix(coreColor, vec3(1.0), swirl * 0.14 + caustic * 0.08 + uPulse * 0.1);
 
     float lowerShade = 1.0 - smoothstep(-0.88, 0.35, normal.y);
     coreColor = mix(coreColor, slateRim, lowerShade * 0.28);
+
+    // Optical specular highlight + chromatic Fresnel edge
+    vec3 keyDir = normalize(vec3(-0.55, 0.72, 0.68));
+    vec3 halfVec = normalize(keyDir + viewDir);
+    float spec = pow(max(dot(normal, halfVec), 0.0), 36.0);
+    coreColor += vec3(0.98, 1.0, 1.0) * spec * (0.28 + uPulse * 0.18);
 
     coreColor = mix(coreColor, slateRim, fresnel * 0.34);
     coreColor = mix(coreColor, mix(limeTint, vec3(1.0), 0.65), fresnel * uPulse * 0.28);
@@ -64,7 +73,7 @@ const CORE_FRAGMENT_SHADER = /* glsl */ `
     float fineRibbon = smoothstep(0.82, 0.985, secondaryBand) * (0.22 + uPulse * 0.16);
     coreColor = mix(coreColor, vec3(1.0), clamp(ribbon + fineRibbon, 0.0, 0.88));
 
-    float alpha = clamp(0.56 + fresnel * 0.38 + uPulse * 0.06, 0.0, 0.96);
+    float alpha = clamp(0.58 + fresnel * 0.38 + uPulse * 0.06, 0.0, 0.96);
     gl_FragColor = vec4(coreColor, alpha);
   }
 `;
@@ -233,7 +242,9 @@ export function AIGlassOrb3D({
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = motionQuery.matches;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     renderer.setClearColor(0x000000, 0);
@@ -328,13 +339,10 @@ export function AIGlassOrb3D({
     orbGroup.add(rimMesh);
 
     const haloGeometry = new THREE.TorusGeometry(1.14, 0.0085, 20, 128);
-    const haloMaterial = new THREE.MeshPhysicalMaterial({
+    const haloMaterial = new THREE.MeshStandardMaterial({
       color: "#dbe7f2",
-      metalness: 0.15,
-      roughness: 0.08,
-      clearcoat: 1,
-      iridescence: 0.9,
-      iridescenceIOR: 1.35,
+      metalness: 0.25,
+      roughness: 0.14,
       transparent: true,
       opacity: 0.62,
       depthWrite: false,
@@ -345,16 +353,28 @@ export function AIGlassOrb3D({
     orbGroup.add(haloMesh);
 
     const innerRingGeometry = new THREE.TorusGeometry(0.92, 0.0055, 16, 112);
-    const innerRingMaterial = new THREE.MeshBasicMaterial({
+    const innerRingMaterial = new THREE.MeshStandardMaterial({
       color: "#d6ecfc",
+      metalness: 0.22,
+      roughness: 0.16,
       transparent: true,
-      opacity: 0.46,
+      opacity: 0.52,
       depthWrite: false,
     });
     const innerRingMesh = new THREE.Mesh(innerRingGeometry, innerRingMaterial);
     innerRingMesh.rotation.set(-0.92, 0.48, 0.62);
     innerRingMesh.renderOrder = 2;
     orbGroup.add(innerRingMesh);
+
+    const orbitNodeGeometry = new THREE.SphereGeometry(0.032, 20, 20);
+    const orbitNodeMaterial = new THREE.MeshBasicMaterial({
+      color: "#c6fc9d",
+      transparent: true,
+      opacity: 0.92,
+    });
+    const orbitNodeMesh = new THREE.Mesh(orbitNodeGeometry, orbitNodeMaterial);
+    orbitNodeMesh.renderOrder = 4;
+    haloMesh.add(orbitNodeMesh);
 
     const pointerTarget = new THREE.Vector2(0, 0);
     const pointerCurrent = new THREE.Vector2(0, 0);
@@ -368,7 +388,11 @@ export function AIGlassOrb3D({
     let pulseAngleOffset = 0;
 
     const shouldRun = () =>
-      !isDisposed && !isContextLost && isInView && !prefersReducedMotion;
+      !isDisposed &&
+      !isContextLost &&
+      isInView &&
+      !prefersReducedMotion &&
+      !document.hidden;
 
     const renderFrame = (elapsed: number, pulse = 0) => {
       if (isDisposed || isContextLost) return;
@@ -394,6 +418,14 @@ export function AIGlassOrb3D({
       haloMesh.rotation.z = -0.58 + elapsed * 0.14 + pulseAngleOffset * 0.6;
       innerRingMesh.rotation.z = 0.62 - elapsed * 0.18 - pulseAngleOffset * 0.45;
 
+      const nodeAngle = elapsed * 0.68 + pulseAngleOffset * 1.4;
+      orbitNodeMesh.position.set(
+        Math.cos(nodeAngle) * 1.14,
+        Math.sin(nodeAngle) * 1.14,
+        0,
+      );
+      orbitNodeMesh.scale.setScalar(1.0 + pulse * 0.55);
+
       renderer.render(scene, camera);
     };
 
@@ -401,7 +433,9 @@ export function AIGlassOrb3D({
       if (isDisposed || isContextLost) return;
       const width = Math.max(container.clientWidth, 1);
       const height = Math.max(container.clientHeight, 1);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -525,6 +559,11 @@ export function AIGlassOrb3D({
       }
     };
 
+    const onVisibilityChange = () => {
+      syncLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     motionQuery.addEventListener("change", onMotionChange);
 
     if (prefersReducedMotion) {
@@ -541,6 +580,7 @@ export function AIGlassOrb3D({
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onMotionChange);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       renderer.domElement.removeEventListener(
@@ -559,6 +599,8 @@ export function AIGlassOrb3D({
       haloMaterial.dispose();
       innerRingGeometry.dispose();
       innerRingMaterial.dispose();
+      orbitNodeGeometry.dispose();
+      orbitNodeMaterial.dispose();
       scene.environment = null;
       scene.clear();
       envRT.dispose();
@@ -579,8 +621,8 @@ export function AIGlassOrb3D({
       className={`${positionClass ? `${positionClass} ` : ""}overflow-hidden${className ? ` ${className}` : ""}`}
       aria-hidden="true"
     >
-      {/* Subtle CSS pearl-glass fallback aura when WebGL is unavailable */}
-      <div className="pointer-events-none absolute inset-[18%] -z-10 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#E8F7E4_42%,#C3DBEC_78%,rgba(195,219,236,0)_100%)] opacity-80" />
+      {/* Subtle CSS pearl-glass fallback orb when WebGL is unavailable or loading */}
+      <div className="pointer-events-none absolute inset-[16%] -z-10 rounded-full border border-white/75 bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#E8F7E4_42%,#C3DBEC_78%,rgba(195,219,236,0)_100%)] opacity-85 shadow-[inset_0_8px_24px_rgba(255,255,255,0.9),0_18px_36px_-18px_rgba(17,17,17,0.18)]" />
     </div>
   );
 }

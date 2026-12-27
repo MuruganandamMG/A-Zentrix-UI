@@ -119,6 +119,28 @@ export function SiteShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Intercept same-page anchor links so Lenis scrolls smoothly with header offset
+  useEffect(() => {
+    const onAnchorClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const el = document.querySelector(hash);
+      if (!el) return;
+      event.preventDefault();
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(el as HTMLElement, { offset: -96 });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    document.addEventListener("click", onAnchorClick);
+    return () => document.removeEventListener("click", onAnchorClick);
+  }, []);
+
   // Pause Lenis while splash or enquiry modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
@@ -151,10 +173,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <SiteShellContext.Provider value={contextValue}>
-        <div className="min-h-screen bg-[#E2E3E6] text-[#111111]">
+        <div className="min-h-screen overflow-x-clip bg-[#E2E3E6] text-[#111111]">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#111111] focus:px-4 focus:py-2 focus:text-[12.5px] focus:font-medium focus:text-white focus:shadow-lg"
+          >
+            Skip to content
+          </a>
           <IntroSplash isOpen={introOpen} onFinish={finishIntro} />
           <SiteHeader />
-          <main className="mx-auto w-full max-w-[1440px] px-2.5 pt-[76px] pb-4 sm:px-4 sm:pt-[84px] lg:px-5">
+          <main
+            id="main-content"
+            className="mx-auto w-full max-w-[1440px] px-2.5 pt-[76px] pb-4 sm:px-4 sm:pt-[84px] lg:px-5"
+          >
             {children}
           </main>
           <SiteFooter />

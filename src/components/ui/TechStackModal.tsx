@@ -79,6 +79,7 @@ export function TechStackTreeList({
 }: {
   category: TechStackCategory;
 }) {
+  const shouldReduceMotion = useReducedMotion();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const useTwoCols = category.items.length > 8;
 
@@ -97,18 +98,23 @@ export function TechStackTreeList({
         return (
           <motion.li
             key={item.name}
-            initial={{ opacity: 0, x: -6 }}
+            tabIndex={0}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{
-              duration: 0.22,
-              delay: Math.min(idx * 0.022, 0.22),
+              duration: shouldReduceMotion ? 0 : 0.22,
+              delay: shouldReduceMotion ? 0 : Math.min(idx * 0.022, 0.22),
               ease: [0.23, 1, 0.32, 1],
             }}
             onMouseEnter={() => setHoveredItem(item.name)}
             onMouseLeave={() =>
               setHoveredItem((curr) => (curr === item.name ? null : curr))
             }
-            className="group relative flex items-center gap-3 border-l border-[#DCE1E5] py-2 pl-5 pr-3 text-[13.5px] transition-colors duration-200"
+            onFocus={() => setHoveredItem(item.name)}
+            onBlur={() =>
+              setHoveredItem((curr) => (curr === item.name ? null : curr))
+            }
+            className="group relative flex items-center gap-3 rounded-r-xl border-l border-[#DCE1E5] py-2 pl-5 pr-3 text-[13.5px] transition-colors duration-200 focus-visible:bg-white"
           >
             <span
               aria-hidden="true"
@@ -251,10 +257,14 @@ export function TechStackModal({ category, onClose }: TechStackModalProps) {
                 ? { duration: 0 }
                 : { type: "spring", stiffness: 360, damping: 30, mass: 0.85 }
             }
-            className={`relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_32px_80px_-24px_rgba(17,17,17,0.34)] backdrop-blur-xl sm:p-8 ${
+            className={`relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-[28px] border border-white/85 bg-white/95 p-6 ring-1 ring-[#111111]/[0.06] shadow-[0_32px_80px_-24px_rgba(17,17,17,0.34)] backdrop-blur-xl sm:p-8 ${
               category.items.length > 8 ? "max-w-[660px]" : "max-w-[440px]"
             }`}
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full vc-gradient-h opacity-85"
+            />
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center rounded-full vc-gradient-highlight px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#111111]">
@@ -285,6 +295,13 @@ export function TechStackModal({ category, onClose }: TechStackModalProps) {
 
             <div className="mt-6 rounded-[22px] border border-[#EFEFEF] bg-[#FAFAFA] p-5 sm:p-6">
               <TechStackTreeList category={category} />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between text-[11.5px] text-[#5E6266]">
+              <span>Engineering capability stack</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em]">
+                ESC to close
+              </span>
             </div>
           </motion.div>
         </div>

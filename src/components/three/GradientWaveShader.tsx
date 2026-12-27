@@ -66,7 +66,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
 
     float t = uTime * 0.14;
-    vec2 pointerShift = uPointer * 0.08;
+    vec2 pointerShift = uPointer * 0.095;
 
     float n1 = fbm(p * 1.65 + vec2(t, -t * 0.6) + pointerShift);
     float n2 = fbm(p * 1.35 + vec2(-t * 0.7, t * 0.85) + n1 * 0.8 - pointerShift * 0.5);
@@ -76,14 +76,14 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 limePro  = vec3(0.784, 0.992, 0.627); // #C8FDA0
     vec3 mint     = vec3(0.773, 0.937, 0.741); // #C5EFBD
     vec3 sky      = vec3(0.765, 0.859, 0.925); // #C3DBEC
-    vec3 pearl    = vec3(0.955, 0.985, 0.960);
+    vec3 pearl    = vec3(0.958, 0.988, 0.964);
 
     vec3 lime = mix(limeHero, limePro, uVariant);
 
     float diagSweep = uv.x * 0.78 + (1.0 - uv.y) * 0.22;
     float vertSweep = (1.0 - uv.y) * 0.92 + uv.x * 0.08;
     float sweep = mix(diagSweep, vertSweep, uVariant);
-    sweep += (warp - 0.5) * 0.22;
+    sweep += (warp - 0.5) * 0.24;
     sweep += sin(t * 1.1 + uv.x * 2.0) * 0.035;
     sweep -= pointerShift.x * 0.28;
     sweep = clamp(sweep, 0.0, 1.0);
@@ -95,8 +95,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     float cornerGlow = smoothstep(0.95, 0.0, length(cornerVec - vec2(0.02, 0.05) - pointerShift * 0.4));
     color = mix(color, limePro + vec3(0.03, 0.01, 0.0), cornerGlow * (0.16 + 0.18 * uVariant));
 
+    // Ambient luminous breath + subtle interactive pointer caustic
     float breath = smoothstep(0.85, 0.0, length(p - vec2(sin(t * 0.9) * 0.18, cos(t * 0.7) * 0.12) + pointerShift * 0.7));
     color = mix(color, pearl, breath * 0.22);
+
+    vec2 pointerPos = vec2(uPointer.x * 0.5 * aspect, uPointer.y * 0.5);
+    float pointerGlow = smoothstep(0.72, 0.0, length(p - pointerPos)) * smoothstep(0.0, 0.25, length(uPointer));
+    color = mix(color, pearl, pointerGlow * 0.16);
 
     vec2 waveCenter = vec2(-0.32 * aspect, 0.18) + pointerShift * 0.65;
     float d1 = length(p - waveCenter) + (n1 - 0.5) * 0.09;
@@ -110,8 +115,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     float line2 = 1.0 - smoothstep(0.0, 0.024, rings2);
     float mask2 = smoothstep(1.7, 0.2, d2);
 
-    float contours = (line1 * mask1 * 0.19) + (line2 * mask2 * 0.14);
-    color = mix(color, vec3(1.0), clamp(contours, 0.0, 0.26));
+    float contours = (line1 * mask1 * 0.20) + (line2 * mask2 * 0.15);
+    color = mix(color, vec3(1.0), clamp(contours, 0.0, 0.28));
 
     float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
     color += dither;
@@ -140,6 +145,8 @@ export function GradientWaveShader({
       renderer = new THREE.WebGLRenderer({
         antialias: false,
         alpha: false,
+        depth: false,
+        stencil: false,
         powerPreference: "high-performance",
       });
     } catch {
@@ -151,11 +158,15 @@ export function GradientWaveShader({
     let isDisposed = false;
     let isContextLost = false;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.pointerEvents = "none";
+    renderer.domElement.style.opacity = "0";
+    renderer.domElement.style.transition = "opacity 360ms ease-out";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -193,18 +204,26 @@ export function GradientWaveShader({
       isPageVisible &&
       !prefersReducedMotion;
 
+    let hasRenderedFirstFrame = false;
+
     const renderFrame = () => {
       if (isDisposed || isContextLost) return;
       uniforms.uVariant.value +=
         (variantRef.current - uniforms.uVariant.value) * 0.08;
       renderer.render(scene, camera);
+      if (!hasRenderedFirstFrame) {
+        hasRenderedFirstFrame = true;
+        renderer.domElement.style.opacity = "1";
+      }
     };
 
     const updateSize = () => {
       if (isDisposed || isContextLost) return;
       const width = Math.max(container.clientWidth, 1);
       const height = Math.max(container.clientHeight, 1);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
       renderer.setSize(width, height, false);
       uniforms.uResolution.value.set(width, height);
       if (prefersReducedMotion || !isInView || !isPageVisible) {
@@ -364,8 +383,8 @@ export function GradientWaveShader({
       style={{
         background:
           variant === "pro"
-            ? "linear-gradient(180deg, #C8FDA0 0%, #C5EFBD 48%, #C3DBEC 100%)"
-            : "linear-gradient(125deg, #C6FC9D 0%, #C5EFBD 48%, #C3DBEC 100%)",
+            ? "radial-gradient(circle at 20% 15%, rgba(255,255,255,0.45) 0%, transparent 48%), linear-gradient(180deg, #C8FDA0 0%, #C5EFBD 48%, #C3DBEC 100%)"
+            : "radial-gradient(circle at 18% 22%, rgba(255,255,255,0.48) 0%, transparent 46%), radial-gradient(circle at 82% 76%, rgba(195,219,236,0.55) 0%, transparent 52%), linear-gradient(125deg, #C6FC9D 0%, #C5EFBD 48%, #C3DBEC 100%)",
       }}
       className={`${positionClass ? `${positionClass} ` : ""}overflow-hidden${className ? ` ${className}` : ""}`}
       aria-hidden="true"

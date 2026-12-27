@@ -366,6 +366,7 @@ export function IntroKineticScene({
 }: IntroKineticSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const fadeRef = useRef<HTMLDivElement | null>(null);
+  const fallbackRef = useRef<HTMLDivElement | null>(null);
   const onReadyRef = useRef(onReadyToExit);
 
   useEffect(() => {
@@ -390,14 +391,23 @@ export function IntroKineticScene({
       return () => window.clearTimeout(fallbackTimer);
     }
 
+    if (fallbackRef.current) {
+      fallbackRef.current.style.display = "none";
+    }
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = motionQuery.matches;
     let isDisposed = false;
     let isContextLost = false;
     let exitFired = false;
+    let reducedMotionTimer = 0;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
     renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.position = "relative";
+    renderer.domElement.style.zIndex = "5";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -624,7 +634,9 @@ export function IntroKineticScene({
       if (isDisposed || isContextLost) return;
       const w = Math.max(container.clientWidth, 1);
       const h = Math.max(container.clientHeight, 1);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const narrowBoost =
@@ -678,6 +690,12 @@ export function IntroKineticScene({
 
     if (prefersReducedMotion) {
       renderFrame(4.5);
+      reducedMotionTimer = window.setTimeout(() => {
+        if (!isDisposed && !exitFired) {
+          exitFired = true;
+          onReadyRef.current?.();
+        }
+      }, 650);
     } else {
       rafId = window.requestAnimationFrame(animate);
     }
@@ -685,9 +703,16 @@ export function IntroKineticScene({
     const onMotionChange = (event: MediaQueryListEvent) => {
       prefersReducedMotion = event.matches;
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(reducedMotionTimer);
       rafId = 0;
       if (prefersReducedMotion) {
         renderFrame(4.5);
+        reducedMotionTimer = window.setTimeout(() => {
+          if (!isDisposed && !exitFired) {
+            exitFired = true;
+            onReadyRef.current?.();
+          }
+        }, 650);
       } else {
         exitFired = false;
         animTime = 0;
@@ -700,6 +725,7 @@ export function IntroKineticScene({
     return () => {
       isDisposed = true;
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(reducedMotionTimer);
       resizeObserver.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
@@ -725,6 +751,16 @@ export function IntroKineticScene({
       className={`relative overflow-hidden ${className}`}
       style={{ background: CARD_GRADIENT }}
     >
+      {/* Graceful fallback pill visible only if WebGL fails to initialize */}
+      <div
+        ref={fallbackRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+      >
+        <span className="rounded-full border border-[#12221E]/10 bg-white/95 px-8 py-3.5 text-[24px] font-normal tracking-[-0.03em] text-[#181A1B] shadow-[0_18px_40px_-20px_rgba(17,17,17,0.16)] sm:text-[30px]">
+          A Zentrix
+        </span>
+      </div>
       <div
         ref={fadeRef}
         aria-hidden="true"

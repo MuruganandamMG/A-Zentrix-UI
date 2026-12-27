@@ -16,7 +16,7 @@ interface RevealWordProps {
 }
 
 function RevealWord({ word, progress, range }: RevealWordProps) {
-  const color = useTransform(progress, range, ["#B6B6B6", "#111111"]);
+  const color = useTransform(progress, range, ["#A2A6AA", "#111111"]);
   return (
     <motion.span
       style={{ color }}

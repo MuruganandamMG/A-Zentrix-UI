@@ -26,7 +26,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "A-Zentrix — Engineering Tomorrow's Technology Today",
+  metadataBase: new URL("https://azentrix.app"),
+  title: {
+    default: "A-Zentrix — Engineering Tomorrow's Technology Today",
+    template: "%s — A-Zentrix",
+  },
   description:
     "A-Zentrix designs digital ecosystems across AI, custom software, automation, analytics, cloud, cybersecurity, and privacy-focused DPDP technology.",
   keywords: [
@@ -39,6 +43,19 @@ export const metadata: Metadata = {
     "Cybersecurity Services",
     "DPDP Privacy Technology",
   ],
+  openGraph: {
+    title: "A-Zentrix — Engineering Tomorrow's Technology Today",
+    description:
+      "Digital ecosystems across AI, custom software, automation, analytics, cloud, cybersecurity, and privacy-focused DPDP technology.",
+    type: "website",
+    siteName: "A-Zentrix",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "A-Zentrix — Engineering Tomorrow's Technology Today",
+    description:
+      "Digital ecosystems across AI, custom software, automation, analytics, cloud, cybersecurity, and privacy-focused DPDP technology.",
+  },
 };
 
 export default function RootLayout({

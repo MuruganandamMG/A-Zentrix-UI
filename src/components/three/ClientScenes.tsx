@@ -13,7 +13,11 @@ export const DynamicGradientWaveShader = dynamic<GradientWaveShaderProps>(
     loading: () => (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 vc-gradient"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 18% 22%, rgba(255,255,255,0.48) 0%, transparent 46%), radial-gradient(circle at 82% 76%, rgba(195,219,236,0.55) 0%, transparent 52%), linear-gradient(125deg, #C6FC9D 0%, #C5EFBD 48%, #C3DBEC 100%)",
+        }}
       />
     ),
   },

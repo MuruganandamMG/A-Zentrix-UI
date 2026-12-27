@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { useSiteShell } from "@/components/layout/SiteShell";
 import { ConceptualDashboard } from "@/components/sections/ConceptualDashboard";
 import { DynamicAIGlassOrb3D } from "@/components/three/ClientScenes";
@@ -49,10 +50,15 @@ export function PortfolioShowcase() {
       <section className="rounded-[28px] border border-white/80 bg-white px-6 py-8 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-10 md:px-14">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#7A7E82]">
-              Interactive Showcase Filter
-            </p>
-            <p className="mt-1 text-[14px] font-light text-[#5E6266]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5E6266]">
+                Interactive Showcase Filter
+              </p>
+              <span className="rounded-full border border-[#E4E4E4] bg-[#F3F5F5] px-2.5 py-0.5 font-mono text-[10px] tabular-nums text-[#111111]">
+                {visibleItems.length} / {PORTFOLIO_SHOWCASE_ITEMS.length}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[14px] font-light text-[#5E6266]">
               Every item below is a conceptual demonstration — zero invented
               client records.
             </p>
@@ -113,7 +119,7 @@ export function PortfolioShowcase() {
                     transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
                     className={colClass}
                   >
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div className="mb-3 flex flex-wrap items-end justify-between gap-3 px-1">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5E6266]">
@@ -125,9 +131,19 @@ export function PortfolioShowcase() {
                           {item.title}
                         </h2>
                       </div>
-                      <p className="max-w-md text-[13.5px] font-light text-[#5E6266]">
-                        {item.summary}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="max-w-md text-[13.5px] font-light text-[#5E6266]">
+                          {item.summary}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => openEnquiry(item.title)}
+                          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3.5 py-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-white"
+                        >
+                          <span>Discuss Architecture</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+                        </button>
+                      </div>
                     </div>
                     <EcosystemOrbitalShowcase />
                   </motion.div>
@@ -181,7 +197,7 @@ export function PortfolioShowcase() {
                                   className="h-full w-full"
                                 />
                               </div>
-                              <span className="mt-2 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white/90 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#5E6266]">
+                              <span className="mt-2 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white/90 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] tabular-nums text-[#5E6266]">
                                 Stage 0{activeAiStage + 1} · Click Stage
                               </span>
                             </div>
@@ -203,7 +219,7 @@ export function PortfolioShowcase() {
                       <div
                         className={
                           item.spanFull
-                            ? "p-6 sm:p-8 lg:col-span-4"
+                            ? "flex h-full flex-col justify-between p-6 sm:p-8 lg:col-span-4"
                             : "flex flex-1 flex-col justify-between p-6"
                         }
                       >
@@ -226,15 +242,28 @@ export function PortfolioShowcase() {
                           </p>
                         </div>
 
-                        <div className="mt-5 flex flex-wrap gap-2 border-t border-[#EFEFEF] pt-4">
-                          {item.highlights.map((h) => (
-                            <span
-                              key={h}
-                              className="rounded-full bg-[#F3F5F5] px-3 py-1 text-[11.5px] text-[#252525]"
+                        <div className="mt-5 space-y-4 border-t border-[#EFEFEF] pt-4">
+                          <div className="flex flex-wrap gap-2">
+                            {item.highlights.map((h) => (
+                              <span
+                                key={h}
+                                className="rounded-full bg-[#F3F5F5] px-3 py-1 text-[11.5px] text-[#252525]"
+                              >
+                                {h}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => openEnquiry(item.title)}
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3.5 py-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-white"
                             >
-                              {h}
-                            </span>
-                          ))}
+                              <span>Enquire about concept</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </article>

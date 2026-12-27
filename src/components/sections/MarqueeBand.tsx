@@ -40,28 +40,28 @@ function MarqueeSequence({
                 onClick={() => onSelect(category.id)}
                 aria-haspopup="dialog"
                 aria-expanded={isSelected}
-                className={`group inline-flex cursor-pointer items-baseline gap-1.5 rounded-full px-3.5 py-1.5 transition-all duration-200 active:scale-[0.97] ${
+                className={`group inline-flex cursor-pointer items-baseline gap-2 rounded-full border px-4 py-1.5 transition-all duration-200 active:scale-[0.97] ${
                   isSelected
-                    ? "vc-gradient-highlight text-[#111111]"
-                    : "hover:bg-white/85"
+                    ? "vc-gradient-highlight border-white/80 text-[#111111] shadow-[0_4px_14px_-6px_rgba(17,17,17,0.14)]"
+                    : "border-transparent hover:border-[#E4E4E4] hover:bg-white/95 hover:shadow-[0_4px_14px_-6px_rgba(17,17,17,0.1)]"
                 }`}
               >
                 <span
-                  className={`text-[20px] font-light uppercase tracking-[0.06em] transition-colors sm:text-[26px] md:text-[28px] ${
+                  className={`text-[19px] font-normal uppercase tracking-[0.055em] transition-colors sm:text-[24px] md:text-[27px] ${
                     isSelected
-                      ? "font-normal text-[#111111]"
+                      ? "text-[#111111]"
                       : "text-[#6D7175] group-hover:text-[#111111]"
                   }`}
                 >
                   {category.marqueeLabel}
                 </span>
-                <span className="font-mono text-[11px] font-normal text-[#7A7E82] group-hover:text-[#111111]">
+                <span className="vc-tabular font-mono text-[11px] font-normal text-[#7A7E82] transition-colors group-hover:text-[#111111]">
                   ({category.items.length})
                 </span>
               </button>
               <ArrowRight
                 aria-hidden="true"
-                className="mx-4 h-5 w-5 shrink-0 stroke-[1.15] text-[#8A8E92] sm:mx-6 sm:h-6 sm:w-6 md:mx-8"
+                className="mx-3.5 h-5 w-5 shrink-0 stroke-[1.15] text-[#8A8E92] sm:mx-5 sm:h-5.5 sm:w-5.5 md:mx-7"
               />
             </span>
           );
@@ -96,16 +96,16 @@ export function MarqueeBand() {
       <section
         id="tech-stack"
         aria-label="A-Zentrix Technology Stack"
-        className="overflow-clip rounded-[24px] border border-white/80 bg-[#F3F5F5] vc-shadow-soft sm:rounded-[28px]"
+        className="overflow-clip rounded-[24px] border border-white/85 bg-[#F3F5F5] vc-shadow-soft sm:rounded-[28px]"
       >
         <div
           style={{
             maskImage:
-              "linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%)",
+              "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
             WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%)",
+              "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
           }}
-          className="vc-marquee-pause relative overflow-clip py-5 sm:py-6 md:py-7"
+          className="vc-marquee-pause relative overflow-clip py-5 focus-within:[&_.vc-marquee-left]:[animation-play-state:paused] sm:py-6 md:py-7"
         >
           <motion.div
             className="will-change-transform"

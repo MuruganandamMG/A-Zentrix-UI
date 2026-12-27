@@ -11,11 +11,12 @@ import {
 } from "lucide-react";
 
 type WorkspaceTab = "architecture" | "governance" | "pipelines";
+type EnvFilter = "All" | "Production" | "Staging";
 
 interface ServiceModule {
   name: string;
   layer: string;
-  environment: string;
+  environment: "Production" | "Staging";
   state: "Verified" | "Active" | "Staged";
 }
 
@@ -64,7 +65,7 @@ const GOVERNANCE_CONTROLS = [
   },
 ];
 
-const RELEASE_STAGES = [
+const INITIAL_RELEASE_STAGES = [
   {
     stage: "Build & Static Analysis",
     detail: "Type-check & lint gate",
@@ -89,12 +90,24 @@ const RELEASE_STAGES = [
 
 export function ConceptualDashboard() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("architecture");
+  const [envFilter, setEnvFilter] = useState<EnvFilter>("All");
+  const [promotionApproved, setPromotionApproved] = useState(false);
 
   const tabs: { id: WorkspaceTab; label: string; icon: typeof Layers }[] = [
     { id: "architecture", label: "System Topology", icon: Layers },
     { id: "governance", label: "Governance", icon: ShieldCheck },
     { id: "pipelines", label: "Release Gates", icon: GitBranch },
   ];
+
+  const filteredModules =
+    envFilter === "All"
+      ? SERVICE_MODULES
+      : SERVICE_MODULES.filter((mod) => mod.environment === envFilter);
+
+  const releaseStages = INITIAL_RELEASE_STAGES.map((step, idx) =>
+    idx === 3 ? { ...step, done: promotionApproved } : step,
+  );
+  const completedStages = releaseStages.filter((s) => s.done).length;
 
   return (
     <div
@@ -104,14 +117,14 @@ export function ConceptualDashboard() {
       {/* Top application chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEFEF] bg-[#F3F5F5]/90 px-5 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#111111] text-white">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white">
             <Terminal className="h-3.5 w-3.5 stroke-[1.75]" />
           </span>
           <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#111111]">
             AZENTRIX WORKBENCH
           </span>
         </div>
-        <span className="rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#7A7E82]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#5E6266]">
           Conceptual Preview
         </span>
       </div>
@@ -142,7 +155,7 @@ export function ConceptualDashboard() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
+                className={`relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
                   isSelected
                     ? "font-medium text-[#111111]"
                     : "text-[#5E6266] hover:text-[#111111]"
@@ -167,12 +180,31 @@ export function ConceptualDashboard() {
       {/* Body */}
       <div className="grid grid-cols-1 md:grid-cols-12">
         <aside className="border-b border-[#EFEFEF] bg-[#F8F9F9] p-5 md:col-span-4 md:border-b-0 md:border-r">
-          <p className="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7E82]">
-            Environment Context
-          </p>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E6266]">
+              Environment Context
+            </p>
+            <div className="inline-flex rounded-full border border-[#E4E4E4] bg-white p-0.5">
+              {(["All", "Production", "Staging"] as const).map((env) => (
+                <button
+                  key={env}
+                  type="button"
+                  onClick={() => setEnvFilter(env)}
+                  className={`cursor-pointer rounded-full px-2 py-0.5 font-mono text-[9.5px] transition-colors ${
+                    envFilter === env
+                      ? "bg-[#111111] text-white"
+                      : "text-[#5E6266] hover:text-[#111111]"
+                  }`}
+                >
+                  {env === "Production" ? "Prod" : env}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="space-y-2.5">
             <div className="rounded-2xl border border-[#EFEFEF] bg-white p-3.5">
-              <p className="text-[11px] font-light text-[#7A7E82]">
+              <p className="text-[11px] font-light text-[#5E6266]">
                 Target Architecture
               </p>
               <p className="mt-0.5 text-[13px] font-medium text-[#111111]">
@@ -180,7 +212,7 @@ export function ConceptualDashboard() {
               </p>
             </div>
             <div className="rounded-2xl border border-[#EFEFEF] bg-white p-3.5">
-              <p className="text-[11px] font-light text-[#7A7E82]">
+              <p className="text-[11px] font-light text-[#5E6266]">
                 Access Model
               </p>
               <p className="mt-0.5 text-[13px] font-medium text-[#111111]">
@@ -201,7 +233,7 @@ export function ConceptualDashboard() {
         <div className="p-5 md:col-span-8">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeTab}
+              key={`${activeTab}-${envFilter}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -209,17 +241,18 @@ export function ConceptualDashboard() {
             >
               {activeTab === "architecture" && (
                 <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7E82]">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E6266]">
                       Registered Domain Services
                     </p>
-                    <span className="font-mono text-[10px] text-[#111111]">
-                      4 Modules
+                    <span className="font-mono text-[10px] tabular-nums text-[#111111]">
+                      {filteredModules.length}{" "}
+                      {filteredModules.length === 1 ? "Module" : "Modules"}
                     </span>
                   </div>
                   <div className="overflow-hidden rounded-2xl border border-[#EFEFEF]">
                     <table className="w-full text-left text-[12px]">
-                      <thead className="border-b border-[#EFEFEF] bg-[#F5F6F6] text-[10px] font-medium uppercase tracking-[0.08em] text-[#7A7E82]">
+                      <thead className="border-b border-[#EFEFEF] bg-[#F5F6F6] text-[10px] font-medium uppercase tracking-[0.08em] text-[#5E6266]">
                         <tr>
                           <th className="px-3.5 py-2.5">Service</th>
                           <th className="hidden px-3.5 py-2.5 sm:table-cell">
@@ -230,7 +263,7 @@ export function ConceptualDashboard() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#EFEFEF] bg-white">
-                        {SERVICE_MODULES.map((mod) => (
+                        {filteredModules.map((mod) => (
                           <tr
                             key={mod.name}
                             className="transition-colors hover:bg-[#F8F9F9]"
@@ -245,7 +278,7 @@ export function ConceptualDashboard() {
                               {mod.environment}
                             </td>
                             <td className="px-3.5 py-3 text-right">
-                              <span className="inline-flex items-center gap-1.5 rounded-full vc-gradient-highlight px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#111111]">
+                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full vc-gradient-highlight px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#111111]">
                                 <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
                                 {mod.state}
                               </span>
@@ -260,21 +293,21 @@ export function ConceptualDashboard() {
 
               {activeTab === "governance" && (
                 <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7E82]">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E6266]">
                       Architectural Policy Controls
                     </p>
-                    <span className="font-mono text-[10px] text-[#111111]">
-                      Policy Baseline
+                    <span className="font-mono text-[10px] tabular-nums text-[#111111]">
+                      {GOVERNANCE_CONTROLS.length} Controls Enforced
                     </span>
                   </div>
                   <div className="space-y-2.5">
                     {GOVERNANCE_CONTROLS.map((item) => (
                       <div
                         key={item.control}
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-[#EFEFEF] bg-white px-4 py-3"
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-[#EFEFEF] bg-white px-4 py-3 transition-colors hover:border-[#C5EFBD]"
                       >
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-[12.5px] font-medium text-[#111111]">
                             {item.control}
                           </p>
@@ -282,7 +315,7 @@ export function ConceptualDashboard() {
                             Scope: {item.scope}
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-full vc-gradient-highlight px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#111111]">
+                        <span className="shrink-0 whitespace-nowrap rounded-full vc-gradient-highlight px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#111111]">
                           {item.status}
                         </span>
                       </div>
@@ -293,27 +326,36 @@ export function ConceptualDashboard() {
 
               {activeTab === "pipelines" && (
                 <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7E82]">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E6266]">
                       Release Verification Sequence
                     </p>
-                    <span className="font-mono text-[10px] text-[#111111]">
-                      Stage 3 of 4
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] tabular-nums text-[#111111]">
+                        Stage {completedStages} of {releaseStages.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPromotionApproved((v) => !v)}
+                        className="cursor-pointer rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-0.5 font-mono text-[9.5px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-white"
+                      >
+                        {promotionApproved ? "Reset Gate" : "Approve Gate"}
+                      </button>
+                    </div>
                   </div>
                   <div className="space-y-2">
-                    {RELEASE_STAGES.map((step) => (
+                    {releaseStages.map((step) => (
                       <div
                         key={step.stage}
                         className="flex items-center justify-between gap-3 rounded-2xl border border-[#EFEFEF] bg-white px-4 py-3"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           <CheckCircle2
-                            className={`h-4 w-4 shrink-0 ${
+                            className={`h-4 w-4 shrink-0 transition-colors ${
                               step.done ? "text-[#111111]" : "text-[#B6B6B6]"
                             }`}
                           />
-                          <div>
+                          <div className="min-w-0">
                             <p className="text-[12.5px] font-medium text-[#111111]">
                               {step.stage}
                             </p>
@@ -323,10 +365,10 @@ export function ConceptualDashboard() {
                           </div>
                         </div>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] ${
+                          className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${
                             step.done
                               ? "vc-gradient-highlight text-[#111111]"
-                              : "bg-[#F3F5F5] text-[#7A7E82]"
+                              : "bg-[#F3F5F5] text-[#5E6266]"
                           }`}
                         >
                           {step.done ? "Complete" : "Pending"}
@@ -339,7 +381,7 @@ export function ConceptualDashboard() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEFEF] pt-3 font-mono text-[10px] text-[#7A7E82]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEFEF] pt-3 font-mono text-[10px] text-[#5E6266]">
             <span>SYS-SPEC · ENTERPRISE ARCHITECTURE VIEW</span>
             <span>NO LIVE TELEMETRY · CONCEPTUAL INTERFACE</span>
           </div>

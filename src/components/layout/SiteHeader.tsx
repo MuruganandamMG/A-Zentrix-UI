@@ -151,8 +151,8 @@ export function SiteHeader() {
         <div
           className={`relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 overflow-hidden rounded-full px-4 transition-all duration-300 sm:px-6 ${
             isScrolled
-              ? "vc-glass py-2 shadow-[0_14px_38px_-14px_rgba(17,17,17,0.14)]"
-              : "border border-white/70 bg-white/72 py-2.5 backdrop-blur-md"
+              ? "vc-glass py-2 ring-1 ring-[#111111]/[0.06] shadow-[0_14px_38px_-14px_rgba(17,17,17,0.16)]"
+              : "border border-white/80 bg-white/74 py-2.5 ring-1 ring-[#111111]/[0.04] backdrop-blur-md"
           }`}
         >
           {/* Scroll progress hairline */}
@@ -174,13 +174,13 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => openEnquiry("General Enquiry")}
-              className="hidden cursor-pointer items-center gap-2 rounded-full border border-transparent bg-[#F3F5F5]/95 px-3 py-1 text-[11.5px] font-normal tracking-[-0.01em] text-[#252525] transition-all duration-200 hover:border-[#C5EFBD] hover:bg-white sm:inline-flex"
+              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#111111]/[0.06] bg-[#F3F5F5]/95 px-3 py-1 text-[11.5px] font-normal tracking-[-0.01em] text-[#252525] transition-all duration-200 hover:border-[#C5EFBD] hover:bg-white sm:inline-flex"
             >
               <span>Let&apos;s Talk</span>
-              <span
-                className="inline-flex h-1.5 w-1.5 rounded-full bg-[#9CF56A]"
-                aria-hidden="true"
-              />
+              <span className="relative inline-flex h-2 w-2 items-center justify-center" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#9CF56A] opacity-70 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7DE848]" />
+              </span>
             </button>
           </div>
 
@@ -278,11 +278,12 @@ export function SiteHeader() {
             <motion.div
               ref={drawerRef}
               id="az-mobile-nav"
+              data-lenis-prevent
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="mx-auto mt-2 max-w-[1440px] rounded-[24px] border border-white/80 bg-white/92 p-4 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.22)] backdrop-blur-xl lg:hidden"
+              className="mx-auto mt-2 max-h-[calc(100dvh-92px)] max-w-[1440px] overflow-y-auto rounded-[24px] border border-white/85 bg-white/95 p-4 ring-1 ring-[#111111]/[0.06] shadow-[0_24px_60px_-20px_rgba(17,17,17,0.22)] backdrop-blur-xl lg:hidden"
             >
               <motion.nav
                 aria-label="Mobile navigation"
@@ -298,6 +299,7 @@ export function SiteHeader() {
                     <motion.div key={item.href} variants={MOBILE_ITEM_VARIANTS}>
                       <Link
                         href={item.href}
+                        aria-current={active ? "page" : undefined}
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-[14px] transition-colors ${
                           active

@@ -112,7 +112,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mx-auto w-full max-w-[1440px] px-2.5 pb-5 sm:px-4 lg:px-5">
-      <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white vc-shadow-soft sm:rounded-[32px]">
+      <div className="overflow-hidden rounded-[28px] border border-white/85 bg-white ring-1 ring-inset ring-black/[0.05] vc-shadow-soft sm:rounded-[32px]">
         {/* Rounded GradientWaveShader CTA Stage */}
         <div className="relative overflow-hidden border-b border-[#E4E4E4]/70">
           <DynamicGradientWaveShader
@@ -259,7 +259,7 @@ export function SiteFooter() {
               </span>
               <div>
                 <AzentrixLogo size="md" showMark={false} />
-                <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#7A7E82]">
+                <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#5E6266]">
                   ENGINEERING TOMORROW&apos;S TECHNOLOGY TODAY
                 </p>
               </div>
@@ -272,14 +272,14 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7E82]">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#5E6266]">
                 Navigation
               </p>
               <ul className="mt-4 space-y-2.5 text-[13.5px]">
                 <li>
                   <Link
                     href="/"
-                    className="text-[#252525] transition-colors hover:text-[#111111]"
+                    className="text-[#252525] transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
                   >
                     Home
                   </Link>
@@ -288,7 +288,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-[#252525] transition-colors hover:text-[#111111]"
+                      className="text-[#252525] transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
                     >
                       {item.label}
                     </Link>
@@ -298,37 +298,37 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7E82]">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#5E6266]">
                 Capabilities
               </p>
               <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#252525]">
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI &amp; Machine Learning
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Custom Software
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI-Powered Automation
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI-Powered Analytics
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Cloud &amp; Cybersecurity
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#111111]">
+                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Privacy &amp; DPDP Support
                   </Link>
                 </li>
@@ -336,19 +336,28 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7E82]">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#5E6266]">
                 Connect
               </p>
               <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#252525]">
                 <li>
-                  <Link href="/contact" className="hover:text-[#111111]">
+                  <Link href="/contact" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Business Enquiry Form
                   </Link>
                 </li>
-                <li className="text-[12px] text-[#7A7E82]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openEnquiry("Quick Enquiry")}
+                    className="cursor-pointer text-left transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
+                  >
+                    Open Quick Enquiry
+                  </button>
+                </li>
+                <li className="text-[12px] text-[#5E6266]">
                   Official email pending confirmation
                 </li>
-                <li className="text-[11.5px] leading-relaxed text-[#7A7E82]">
+                <li className="text-[11.5px] leading-relaxed text-[#5E6266]">
                   DPDP support is technical guidance only — not legal advice or
                   certification.
                 </li>
@@ -358,7 +367,7 @@ export function SiteFooter() {
         </div>
 
         {/* Minimal Bottom Bar matching Company UI */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EFEFEF] px-6 py-5 text-[12.5px] text-[#7A7E82] sm:flex-row sm:px-10 md:px-14">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EFEFEF] px-6 py-5 text-[12.5px] text-[#5E6266] sm:flex-row sm:px-10 md:px-14">
           <p>&copy; 2026 A-Zentrix. All rights reserved.</p>
 
           <div className="flex items-center gap-4">

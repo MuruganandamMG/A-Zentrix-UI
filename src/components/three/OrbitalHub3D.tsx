@@ -33,13 +33,17 @@ const GLOW_FRAGMENT_SHADER = /* glsl */ `
 
     vec3 white = vec3(1.0, 1.0, 1.0);
     vec3 lime  = vec3(0.776, 0.988, 0.616);
+    vec3 mint  = vec3(0.773, 0.937, 0.741);
     vec3 sky   = vec3(0.765, 0.859, 0.925);
 
-    vec3 tint = mix(lime, sky, smoothstep(0.25, 0.92, r));
-    vec3 color = mix(tint, white, smoothstep(0.15, 0.82, core));
-    float alpha = halo * 0.36 + core * 0.28;
+    float angle = atan(centered.y, centered.x);
+    float shimmer = 0.5 + 0.5 * sin(angle * 2.0 + uTime * 0.45);
+    vec3 band = mix(lime, mint, shimmer);
+    vec3 tint = mix(band, sky, smoothstep(0.28, 0.94, r));
+    vec3 color = mix(tint, white, smoothstep(0.14, 0.82, core));
+    float alpha = halo * 0.38 + core * 0.30;
 
-    gl_FragColor = vec4(color, alpha * smoothstep(1.0, 0.85, r));
+    gl_FragColor = vec4(color, alpha * smoothstep(1.0, 0.84, r));
   }
 `;
 
@@ -87,7 +91,9 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = motionQuery.matches;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -137,9 +143,9 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
 
       const geom = new THREE.TorusGeometry(spec.radius, spec.tube, 16, 144);
       const mat = new THREE.MeshStandardMaterial({
-        color: "#d5dbe0",
-        metalness: 0.25,
-        roughness: 0.38,
+        color: "#cfd7df",
+        metalness: 0.34,
+        roughness: 0.24,
         transparent: true,
         opacity: spec.opacity,
       });
@@ -207,7 +213,11 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
     let lastMs = startMs;
 
     const shouldRun = () =>
-      !isDisposed && !isContextLost && isInView && !prefersReducedMotion;
+      !isDisposed &&
+      !isContextLost &&
+      isInView &&
+      !prefersReducedMotion &&
+      !document.hidden;
 
     const renderFrame = (elapsed: number, delta: number) => {
       if (isDisposed || isContextLost) return;
@@ -251,7 +261,9 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
       if (isDisposed || isContextLost) return;
       const width = Math.max(container.clientWidth, 1);
       const height = Math.max(container.clientHeight, 1);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5),
+    );
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -351,6 +363,11 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
       }
     };
 
+    const onVisibilityChange = () => {
+      syncLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     motionQuery.addEventListener("change", onMotionChange);
 
     if (prefersReducedMotion) {
@@ -366,6 +383,7 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onMotionChange);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       renderer.domElement.removeEventListener(
@@ -373,6 +391,8 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
         onContextRestored,
       );
       for (const item of disposables) item.dispose();
+      scene.clear();
+      renderer.renderLists.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -389,7 +409,7 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
       className={`${positionClass ? `${positionClass} ` : ""}overflow-hidden${className ? ` ${className}` : ""}`}
       aria-hidden="true"
     >
-      <div className="pointer-events-none absolute inset-[22%] -z-10 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,rgba(198,252,157,0.34)_48%,rgba(195,219,236,0.18)_74%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-[20%] -z-10 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,rgba(198,252,157,0.34)_48%,rgba(195,219,236,0.20)_74%,transparent_100%)] opacity-85" />
     </div>
   );
 }
