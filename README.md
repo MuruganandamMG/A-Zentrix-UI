@@ -1,5 +1,7 @@
 # A-Zentrix UI — Company & Portfolio Website
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-a--zentrix--ui.vercel.app-111111?style=for-the-badge&logo=vercel&logoColor=C6FC9D)](https://a-zentrix-ui.vercel.app) · **[Open Live Site →](https://a-zentrix-ui.vercel.app)**
+
 A multi-page Next.js company and conceptual portfolio website for **A-Zentrix**, featuring a frosted-glass design system, smooth Lenis scrolling, interactive Three.js / WebGL scenes, and a focused interactive Tech Stack showcase.
 
 > **Content Note:** Every interface mockup and architectural preview in this repository is explicitly labeled as a **Conceptual Demonstration** — no fabricated clients, testimonials, pricing, or unverified metrics. Privacy Technology & DPDP Support is framed strictly as high-level technical support, not legal advice or certification.
