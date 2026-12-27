@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, Compass, ExternalLink, Layers, ShieldCheck, Target, Telescope } from "lucide-react";
+import { Compass, Layers, ShieldCheck, Target, Telescope } from "lucide-react";
 import { HairlineSweep, SplitEdge } from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { WhyAzentrix } from "@/components/sections/WhyAzentrix";
@@ -10,8 +10,6 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import {
   AZENTRIX_IMAGES,
   BRAND_THEMES,
-  COMPANY_MILESTONES,
-  LEADERSHIP,
   SITE_INFO,
 } from "@/data/homepage";
 
@@ -142,91 +140,13 @@ export default function AboutPage() {
         </FadeInUp>
       </section>
 
-      {/* Leadership & Milestones */}
-      <section className="rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <MicroBadge className="bg-white">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                02 / Leadership
-              </span>
-            </MicroBadge>
-            <h2 className="mt-4 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
-              Founder-led engineering.
-            </h2>
-
-            <div className="mt-6 space-y-4">
-              {LEADERSHIP.map((member) => (
-                <div
-                  key={member.name}
-                  className="flex flex-col gap-5 rounded-[24px] border border-white/85 bg-white p-6 vc-shadow-soft sm:flex-row sm:items-center"
-                >
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl vc-gradient font-mono text-[20px] font-semibold tracking-tight text-[#111111]">
-                    {member.initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h3 className="text-[19px] font-medium tracking-[-0.015em] text-[#111111]">
-                          {member.name}
-                        </h3>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E6266]">
-                          {member.role}
-                        </p>
-                      </div>
-                      <a
-                        href={member.linkedIn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3 py-1 text-[11.5px] font-medium text-[#111111] transition-colors hover:border-[#111111] hover:bg-white"
-                      >
-                        <span>LinkedIn</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </div>
-                    <p className="mt-2.5 text-[14px] font-light leading-relaxed text-[#5E6266]">
-                      {member.bio}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <MicroBadge className="bg-white">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                03 / Recognition &amp; Milestones
-              </span>
-            </MicroBadge>
-            <h2 className="mt-4 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
-              Verified credentials.
-            </h2>
-
-            <ul className="mt-6 space-y-2.5">
-              {COMPANY_MILESTONES.map((milestone) => (
-                <li
-                  key={milestone}
-                  className="flex items-center gap-3.5 rounded-[18px] border border-white/85 bg-white px-5 py-3.5 text-[14px] font-medium text-[#111111] vc-shadow-soft"
-                >
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[#C6FC9D]">
-                    <Award className="h-4 w-4 stroke-[1.75]" />
-                  </span>
-                  <span>{milestone}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Core Brand Themes */}
       <section className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#EFEFEF] pb-6 sm:flex-row sm:items-end">
           <div>
             <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                04 / Design Philosophy
+                02 / Design Philosophy
               </span>
             </MicroBadge>
             <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
@@ -269,7 +189,7 @@ export default function AboutPage() {
           <div>
             <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                05 / How We Work
+                03 / How We Work
               </span>
             </MicroBadge>
             <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">

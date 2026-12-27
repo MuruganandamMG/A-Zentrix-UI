@@ -282,21 +282,9 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="mt-4 max-w-sm text-[13.5px] font-light leading-relaxed text-[#5E6266]">
-              {SITE_INFO.legalEntity} · Founded {SITE_INFO.foundedYear}. Designing
-              intelligent software systems, enterprise automation, and
-              privacy-first technology solutions.
+              {SITE_INFO.name} designs intelligent software systems, enterprise
+              automation, and privacy-first technology solutions built to scale.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#5E6266]">
-              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
-                Startup India
-              </span>
-              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
-                StartupTN
-              </span>
-              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
-                MSME Udyam
-              </span>
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">

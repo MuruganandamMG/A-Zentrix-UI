@@ -222,9 +222,9 @@ export function ContactEnquirySection() {
           <div className="relative z-10 px-7 pb-7 sm:px-10 sm:pb-10">
             <div className="rounded-[18px] border border-white/75 bg-white/70 p-4 text-[12px] font-light leading-relaxed text-[#252525] backdrop-blur-md">
               <strong className="font-medium text-[#111111]">
-                {SITE_INFO.legalEntity}
+                {SITE_INFO.name}
               </strong>{" "}
-              · Startup India &amp; StartupTN Registered · {SITE_INFO.jurisdiction}.
+              · Enterprise AI Engineering · {SITE_INFO.jurisdiction}.
             </div>
           </div>
         </FadeInUp>

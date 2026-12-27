@@ -70,7 +70,7 @@ export function CompanyIntroduction() {
 
           <RevealText
             as="h2"
-            text="Complexity distilled into clarity across software, intelligence, and privacy-aware systems."
+            text="Where disciplined software architecture meets applied enterprise intelligence."
             className="mt-5 text-[27px] font-normal leading-[1.15] tracking-[-0.03em] sm:text-[34px] lg:text-[36px]"
           />
 

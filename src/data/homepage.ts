@@ -130,12 +130,13 @@ export const SITE_INFO = {
   responseTime: "Within 1 business day",
   linkedIn: "https://www.linkedin.com/company/a-zentrix/",
   jurisdiction: "Tamil Nadu, Republic of India",
-  bio: "A Zentrix is an AI engineering company focused on designing intelligent software systems, enterprise automation, and privacy-first technology solutions. We help startups, businesses, and organizations leverage Artificial Intelligence to improve operations, automate workflows, and build scalable digital products. Our engineering approach combines modern software architecture with practical AI to deliver reliable, production-ready solutions.",
+  bio: "A Zentrix is an enterprise AI engineering firm specializing in production-grade intelligent systems, workflow automation, and privacy-by-design software. Partnering with ambitious startups, mid-market leaders, and transforming enterprises, we unite resilient software architecture with applied AI to eliminate operational bottlenecks, accelerate decision-making, and build digital infrastructure engineered to endure.",
   mission:
-    "To engineer intelligent technology that solves real-world business problems through AI, automation, and modern software engineering.",
+    "To turn complex operational challenges into enduring competitive advantage through disciplined AI engineering, intelligent automation, and modern software architecture.",
   vision:
-    "To become a globally recognized AI engineering company building the next generation of intelligent digital infrastructure.",
-  pricingNote: "Custom Quote — scoped transparently to your goals and architecture.",
+    "To define the global standard for trustworthy, production-grade AI systems and intelligent digital infrastructure.",
+  pricingNote:
+    "Tailored Engagement — transparently scoped around business outcomes, technical complexity, and delivery velocity.",
 } as const;
 
 export const LEADERSHIP: readonly LeadershipMember[] = [
@@ -248,12 +249,12 @@ export const INSIGHT_TOPICS: readonly string[] = [
 
 export const AZENTRIX_IMAGES = {
   logo: "/brand/azentrix-logo.png",
-  digitalArchitecture: "/images/editorial/digital-architecture.jpg",
-  aiAnalytics: "/images/services/ai-analytics.jpg",
-  aiAutomation: "/images/services/ai-automation.jpg",
-  cloudInfrastructure: "/images/services/cloud-infrastructure.jpg",
-  privacyGovernance: "/images/services/privacy-governance.jpg",
-  softwareDevelopment: "/images/services/software-development.jpg",
+  digitalArchitecture: "/images/editorial/studio-office.jpg",
+  aiAnalytics: "/images/services/analytics-workspace.jpg",
+  aiAutomation: "/images/services/industrial-automation.jpg",
+  cloudInfrastructure: "/images/services/server-datacenter.jpg",
+  privacyGovernance: "/images/services/corporate-governance.jpg",
+  softwareDevelopment: "/images/services/engineering-code.jpg",
 } as const;
 
 export const HERO_TAGS = [
@@ -274,18 +275,20 @@ export const BRAND_THEMES: BrandTheme[] = [
   {
     number: "01",
     title: "Digital Architecture",
-    caption: "We don't just build platforms; we design digital ecosystems.",
+    caption:
+      "We do not ship isolated applications; we architect resilient digital ecosystems designed to compound in value.",
   },
   {
     number: "02",
-    title: "The Soul of Identity",
+    title: "Purpose-Built Identity",
     caption:
-      "Distinctive software experiences aligned with real organizational purpose.",
+      "Every interface, workflow, and system boundary is engineered around how your organization actually operates.",
   },
   {
     number: "03",
     title: "Intelligence Visualized",
-    caption: "Complexity distilled into clarity.",
+    caption:
+      "Dense operational signals distilled into decisive clarity — empowering leadership to act with confidence.",
   },
 ];
 
@@ -296,11 +299,11 @@ export const SERVICES: ServiceItem[] = [
     title: "AI & Machine Learning",
     category: "Core Capability",
     summary:
-      "Predictive models, agentic workflows, and intelligent systems designed to modernize operations and support reliable decisions.",
+      "Production-grade predictive models, retrieval-grounded LLM workflows, and agentic systems engineered for accuracy, auditability, and measurable operational ROI.",
     highlights: [
-      "Predictive modelling",
-      "Intelligent systems",
-      "Workflow integration",
+      "Predictive & generative AI",
+      "Enterprise RAG & agents",
+      "Human-in-the-loop governance",
     ],
     mockup: "ai",
   },
@@ -310,15 +313,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Custom Software Development",
     category: "Core Capability",
     summary:
-      "Scalable web and enterprise applications tailored to specific business workflows and long-term growth.",
+      "Mission-critical web platforms and enterprise applications built with clean service boundaries, typed API contracts, and architecture that scales effortlessly with growth.",
     highlights: [
-      "Web applications",
-      "Enterprise platforms",
-      "Tailored system architecture",
+      "Full-stack web platforms",
+      "Enterprise core systems",
+      "API-first architecture",
     ],
     image: AZENTRIX_IMAGES.softwareDevelopment,
-    imageAlt:
-      "Minimalist engineering desk showing laptop wireframe sketches and navy notebook",
+    imageAlt: "Laptop displaying production source code in a dark-toned engineering studio",
   },
   {
     id: "ai-automation",
@@ -326,15 +328,14 @@ export const SERVICES: ServiceItem[] = [
     title: "AI-Powered Automation",
     category: "Core Capability",
     summary:
-      "Automated processes that reduce repetitive manual work and connect routine operational steps cleanly.",
+      "Intelligent process orchestration that eliminates repetitive manual handoffs, accelerates turnaround times, and connects disparate business tools with traceable execution.",
     highlights: [
-      "Workflow automation",
-      "Process streamlining",
-      "Connected operations",
+      "End-to-end orchestration",
+      "Operational cycle reduction",
+      "Auditable workflow logs",
     ],
     image: AZENTRIX_IMAGES.aiAutomation,
-    imageAlt:
-      "Precision aluminum and navy curved tracks guiding white spheres in alignment",
+    imageAlt: "Precision industrial robotic arm operating on a modern automated assembly line",
   },
   {
     id: "ai-analytics",
@@ -342,15 +343,14 @@ export const SERVICES: ServiceItem[] = [
     title: "AI-Powered Analytics",
     category: "Core Capability",
     summary:
-      "Transforming raw organizational data into clear, structured visibility for informed decision-making.",
+      "Decision-intelligence layers that unify fragmented enterprise data into executive-ready reporting — replacing dashboard clutter with crisp, high-signal visibility.",
     highlights: [
-      "Structured reporting",
-      "Actionable visibility",
-      "Complexity distilled into clarity",
+      "Executive-grade reporting",
+      "Predictive signal surfacing",
+      "Unified data visibility",
     ],
     image: AZENTRIX_IMAGES.aiAnalytics,
-    imageAlt:
-      "Ascending matte white and slate-blue architectural columns on a grid",
+    imageAlt: "Workspace displaying structured analytics charts, laptop, and strategic notes",
   },
   {
     id: "cloud-solutions",
@@ -358,14 +358,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Cloud Solutions",
     category: "Core Capability",
     summary:
-      "Scalable cloud foundations and infrastructure optimization built for dependable enterprise operations.",
+      "Resilient, containerized cloud foundations across AWS, Azure, and Google Cloud — engineered for predictable scaling, cost discipline, and zero-drama deployments.",
     highlights: [
-      "Cloud foundations",
-      "Infrastructure scaling",
-      "Operational stability",
+      "Multi-cloud architecture",
+      "Container & CI/CD rigor",
+      "Observability & reliability",
     ],
     image: AZENTRIX_IMAGES.cloudInfrastructure,
-    imageAlt: "Bright minimalist white and deep navy data infrastructure hall",
+    imageAlt: "Enterprise server racks with structured fiber cabling inside a production data center",
   },
   {
     id: "cybersecurity",
@@ -373,11 +373,11 @@ export const SERVICES: ServiceItem[] = [
     title: "Cybersecurity Services",
     category: "Core Capability",
     summary:
-      "Proactive defense and AI-driven threat detection approaches focused on safeguarding digital assets.",
+      "Defense-in-depth engineering and proactive threat detection designed to harden identities, application boundaries, and sensitive AI workloads before vulnerabilities emerge.",
     highlights: [
-      "Threat detection",
-      "Asset protection",
-      "Security-aware design",
+      "Zero-trust access design",
+      "AI-assisted threat monitoring",
+      "Security-hardened delivery",
     ],
     mockup: "cybersecurity",
   },
@@ -387,15 +387,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Privacy Technology & DPDP Support",
     category: "Expanded Direction",
     summary:
-      "Engineering support for privacy-focused workflows, transparent consent interfaces, and DPDP Act readiness.",
+      "Privacy-first engineering that embeds plain-language consent flows, data minimization, and transparent governance directly into your product — supporting DPDP Act readiness.",
     highlights: [
-      "Privacy-focused engineering",
-      "Consent & transparency interfaces",
-      "Technical readiness support",
+      "Privacy-by-design systems",
+      "Granular consent architecture",
+      "DPDP technical readiness",
     ],
     image: AZENTRIX_IMAGES.privacyGovernance,
-    imageAlt:
-      "Overlapping translucent frosted glass sheets with deep navy accent bar",
+    imageAlt: "Upward view of modern corporate glass towers symbolizing institutional trust and governance",
     isExpandedDirection: true,
   },
 ];
@@ -407,11 +406,10 @@ export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
     label: "Solution Blueprint",
     title: "Intelligence Visualized Workspace",
     summary:
-      "A reference interface architecture demonstrating how complex operational data is structured into calm, readable views.",
+      "An executive decision-intelligence architecture transforming dense, multi-source operational telemetry into calm, scannable views built for faster action.",
     image: AZENTRIX_IMAGES.aiAnalytics,
-    imageAlt:
-      "Minimalist stepped white and navy columns representing structured analytics",
-    highlights: ["Structured visual hierarchy", "Zero clutter presentation"],
+    imageAlt: "Executive desk with structured analytics charts and laptop workstation",
+    highlights: ["Executive signal hierarchy", "Zero dashboard fatigue"],
   },
   {
     id: "privacy-consent-concept",
@@ -419,9 +417,9 @@ export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
     label: "Solution Blueprint",
     title: "Consent & Transparency Interface",
     summary:
-      "An interactive preference-management blueprint demonstrating plain-language user notices and granular optional toggles.",
+      "A production-ready preference-management blueprint demonstrating plain-language notices, purpose limitation, and granular user controls aligned with India's DPDP Act.",
     mockup: "consent",
-    highlights: ["Clear user controls", "DPDP-aligned engineering pattern"],
+    highlights: ["Transparent user control", "DPDP-aligned architecture"],
   },
   {
     id: "custom-platform-concept",
@@ -429,12 +427,11 @@ export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
     label: "Internal R&D / Prototype",
     title: "Digital Ecosystem Architecture",
     summary:
-      "A modular reference blueprint illustrating cohesive platform layers across custom web applications and cloud foundations.",
+      "A modular reference topology uniting custom web platforms, typed service layers, and resilient cloud infrastructure engineered for sustained enterprise scale.",
     image: AZENTRIX_IMAGES.cloudInfrastructure,
-    imageAlt:
-      "Daylight minimalist white and navy server architecture corridor",
+    imageAlt: "Production server racks and structured network cabling inside a data center",
     mockup: "ecosystem",
-    highlights: ["Modular system structure", "Scalable foundation"],
+    highlights: ["Modular service boundaries", "Cloud-native resilience"],
   },
 ];
 
@@ -527,7 +524,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-digital-arch",
     image: AZENTRIX_IMAGES.digitalArchitecture,
-    alt: "Bright minimalist architectural studio representing digital ecosystems",
+    alt: "Sunlit modern architectural conference room with glass walls",
     tag: "Digital Architecture",
     title: "Connected Systems",
     heightClass: "h-[248px] sm:h-[272px]",
@@ -535,7 +532,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-ai-analytics",
     image: AZENTRIX_IMAGES.aiAnalytics,
-    alt: "Ascending architectural columns symbolizing structured analytics",
+    alt: "Strategic workspace with analytics charts and laptop",
     tag: "AI Analytics",
     title: "Intelligence Visualized",
     heightClass: "h-[282px] sm:h-[304px]",
@@ -543,7 +540,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-software-dev",
     image: AZENTRIX_IMAGES.softwareDevelopment,
-    alt: "Engineering workspace with laptop wireframes",
+    alt: "Laptop displaying production source code",
     tag: "Custom Software",
     title: "Tailored Platforms",
     heightClass: "h-[244px] sm:h-[264px]",
@@ -551,7 +548,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-ai-automation",
     image: AZENTRIX_IMAGES.aiAutomation,
-    alt: "Precision curved tracks guiding white spheres",
+    alt: "Precision industrial robotic arm in an automated facility",
     tag: "AI Automation",
     title: "Streamlined Flows",
     heightClass: "h-[256px] sm:h-[280px]",
@@ -559,7 +556,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-cloud-infra",
     image: AZENTRIX_IMAGES.cloudInfrastructure,
-    alt: "Daylight cloud infrastructure hall",
+    alt: "Enterprise server racks with structured network cabling",
     tag: "Cloud Solutions",
     title: "Resilient Foundations",
     heightClass: "h-[276px] sm:h-[296px]",
@@ -567,7 +564,7 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   {
     id: "hero-privacy-dpdp",
     image: AZENTRIX_IMAGES.privacyGovernance,
-    alt: "Translucent frosted glass sheets representing privacy transparency",
+    alt: "Modern corporate glass towers symbolizing trust and governance",
     tag: "Privacy & DPDP",
     title: "Transparent Controls",
     heightClass: "h-[246px] sm:h-[268px]",
@@ -578,35 +575,36 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
   {
     number: "01",
     title: "AI, Automation & Analytics",
-    caption: "Applied intelligence that simplifies complex workflows.",
+    caption:
+      "Applied intelligence engineered to compress cycle times and elevate decision precision.",
     image: AZENTRIX_IMAGES.aiAutomation,
-    imageAlt: "Minimalist precision tracks representing automated systems",
+    imageAlt: "Precision industrial robotic arm operating on an automated production line",
     focus: [
       "Agentic AI & RAG",
-      "AI-Powered Automation",
-      "Analytics Visualization",
+      "Workflow Automation",
+      "Decision Intelligence",
     ],
   },
   {
     number: "02",
     title: "Software & Cloud Systems",
-    caption: "Dependable platforms designed as connected digital ecosystems.",
+    caption:
+      "Dependable platforms built as cohesive, high-throughput digital ecosystems.",
     image: AZENTRIX_IMAGES.softwareDevelopment,
-    imageAlt: "Clean engineering studio workspace with laptop wireframes",
-    focus: ["Next.js & FastAPI", "Custom Platforms", "Cloud Infrastructure"],
+    imageAlt: "Production software engineering laptop displaying clean application code",
+    focus: ["Next.js & FastAPI", "Enterprise Platforms", "Cloud Infrastructure"],
   },
   {
     number: "03",
     title: "Security & Privacy Direction",
     caption:
-      "Protection and transparency built into modern digital architecture.",
+      "Zero-trust defense and DPDP transparency architected into every layer from day one.",
     image: AZENTRIX_IMAGES.privacyGovernance,
-    imageAlt:
-      "Frosted translucent glass planes symbolizing privacy and transparency",
+    imageAlt: "Corporate glass skyscrapers reflecting governance and enterprise trust",
     focus: [
-      "Cybersecurity Services",
+      "Cybersecurity Engineering",
       "Threat Detection",
-      "DPDP Readiness Engineering",
+      "DPDP Readiness",
     ],
   },
 ];
@@ -616,25 +614,25 @@ export const WHY_ITEMS: WhyItem[] = [
     index: "01",
     title: "Intelligence, Engineered.",
     statement:
-      "Production-ready AI systems shaped around real operational workflows, not hype.",
+      "Every AI system we ship is anchored to real business workflows, measurable outcomes, and production discipline — never fleeting hype.",
   },
   {
     index: "02",
-    title: "Digital Ecosystems",
+    title: "Ecosystem Thinking",
     statement:
-      "We don't just build platforms; we design connected digital ecosystems that scale cleanly.",
+      "Isolated tools create hidden friction. We design unified digital architectures where software, data, automation, and cloud reinforce each other.",
   },
   {
     index: "03",
     title: "Clarity Over Noise",
     statement:
-      "Complexity distilled into readable interfaces, clean API contracts, and observable systems.",
+      "From executive dashboards to API contracts, we strip away accidental complexity so your teams move faster with fewer surprises.",
   },
   {
     index: "04",
-    title: "Privacy-First Engineering",
+    title: "Trust by Architecture",
     statement:
-      "Security-aware architecture and DPDP-aligned transparency built into every layer.",
+      "Security boundaries, auditability, and DPDP-aligned transparency are designed into the foundation — protecting your customers and reputation.",
   },
 ];
 

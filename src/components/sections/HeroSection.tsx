@@ -142,10 +142,10 @@ export function HeroSection() {
             </GradientHighlight>
           </h1>
 
-          <p className="mt-4 max-w-[490px] text-[14.5px] font-light leading-[1.6] text-[#111111]/82 sm:mt-5 sm:text-[15.5px] xl:text-[16px]">
-            AI, custom software, automation, analytics, cloud, cybersecurity,
-            and privacy-focused DPDP technology — complexity distilled into
-            clarity.
+          <p className="mt-4 max-w-[500px] text-[14.5px] font-light leading-[1.62] text-[#111111]/85 sm:mt-5 sm:text-[15.5px] xl:text-[16px]">
+            Production-grade AI, custom software, intelligent automation, cloud
+            architecture, cybersecurity, and DPDP privacy engineering — built to
+            turn operational complexity into lasting advantage.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
@@ -165,7 +165,7 @@ export function HeroSection() {
           <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7">
             <IconOrbTrio size="sm" />
             <span className="rounded-full border border-white/60 bg-white/50 px-3 py-1 text-[12px] font-normal text-[#111111]/82 backdrop-blur-sm">
-              MSME Udyam · Startup India · StartupTN Registered
+              A Zentrix · Enterprise AI Engineering
             </span>
           </div>
         </motion.div>
