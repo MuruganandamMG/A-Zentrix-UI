@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import {
+  HairlineSweep,
+  ScaleSettle,
+} from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServicesCapabilities } from "@/components/sections/ServicesCapabilities";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
@@ -74,12 +78,14 @@ export default function ServicesPage() {
             ))}
           </div>
         </div>
+        <HairlineSweep delay={0.08} className="mt-5" />
       </section>
 
       <ServicesCapabilities showCta={false} />
 
       {/* Engagement Rhythm (Dark Contrast Band) */}
-      <section className="relative overflow-hidden rounded-[28px] border border-white/12 bg-[#0C0D0E] px-6 py-12 text-white shadow-[0_28px_72px_-24px_rgba(17,17,17,0.42)] sm:rounded-[32px] sm:px-10 sm:py-14 md:px-14">
+      <ScaleSettle>
+        <section className="relative overflow-hidden rounded-[28px] border border-white/12 bg-[#0C0D0E] px-6 py-12 text-white shadow-[0_28px_72px_-24px_rgba(17,17,17,0.42)] sm:rounded-[32px] sm:px-10 sm:py-14 md:px-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(198,252,157,0.2)_0%,rgba(195,219,236,0.1)_48%,transparent_72%)] blur-2xl"
@@ -124,6 +130,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      </ScaleSettle>
 
       {/* Scope Note & CTA */}
       <FadeInUp>

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Compass, Layers, ShieldCheck } from "lucide-react";
+import {
+  HairlineSweep,
+  SplitEdge,
+} from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { WhyAzentrix } from "@/components/sections/WhyAzentrix";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
@@ -51,7 +55,7 @@ export default function AboutPage() {
       {/* Brand Focus Split Section */}
       <section className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <FadeInUp className="lg:col-span-6">
+          <SplitEdge direction="left" className="lg:col-span-6">
             <TiltCard maxTilt={4} glare className="group rounded-[26px]">
               <div className="vc-shimmer relative aspect-[16/10] w-full overflow-hidden rounded-[26px] border border-[#E4E4E4] bg-[#F3F5F5] vc-shadow-soft">
                 <Image
@@ -63,9 +67,9 @@ export default function AboutPage() {
                 />
               </div>
             </TiltCard>
-          </FadeInUp>
+          </SplitEdge>
 
-          <div className="lg:col-span-6">
+          <SplitEdge direction="right" delay={0.06} className="lg:col-span-6">
             <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
                 01 / Brand Focus
@@ -100,7 +104,7 @@ export default function AboutPage() {
                 />
               </div>
             </FadeInUp>
-          </div>
+          </SplitEdge>
         </div>
       </section>
 
@@ -174,15 +178,18 @@ export default function AboutPage() {
           {DELIVERY_PILLARS.map(({ step, title, description, Icon }, idx) => (
             <FadeInUp key={step} delay={idx * 0.06}>
               <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#E8EBEB] bg-[#FAFAFA] p-6 transition-colors duration-300 hover:border-[#C5EFBD] hover:bg-white">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl vc-gradient text-[#111111]">
-                    <Icon className="h-4.5 w-4.5 stroke-[1.75]" />
-                  </span>
-                  <span className="font-mono text-[11px] font-medium text-[#7A7E82]">
-                    {step}
-                  </span>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl vc-gradient text-[#111111]">
+                      <Icon className="h-4.5 w-4.5 stroke-[1.75]" />
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-[#7A7E82]">
+                      {step}
+                    </span>
+                  </div>
+                  <HairlineSweep delay={idx * 0.08} className="mt-5" />
                 </div>
-                <div className="mt-6">
+                <div className="mt-5">
                   <h3 className="text-[18px] font-medium tracking-[-0.015em] text-[#111111]">
                     {title}
                   </h3>

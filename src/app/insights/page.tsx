@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { BookOpen, Cpu, ShieldCheck } from "lucide-react";
+import {
+  DarkElevation,
+  HairlineSweep,
+} from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { FeaturedInsights } from "@/components/sections/FeaturedInsights";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
@@ -81,9 +85,13 @@ export default function InsightsPage() {
           <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
             {BRIEFING_TOPICS.map(
               ({ index, topic, headline, takeaway, href, cta, Icon }, idx) => (
-                <FadeInUp key={index} delay={idx * 0.06}>
+                <DarkElevation key={index} delay={idx * 0.06}>
                   <div className="vc-glass-dark flex h-full flex-col justify-between rounded-[22px] p-6">
                     <div>
+                      <HairlineSweep
+                        delay={idx * 0.08}
+                        className="mb-5 bg-white/15"
+                      />
                       <div className="flex items-center justify-between">
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#C6FC9D]">
                           <Icon className="h-4.5 w-4.5 stroke-[1.75]" />
@@ -109,7 +117,7 @@ export default function InsightsPage() {
                       />
                     </div>
                   </div>
-                </FadeInUp>
+                </DarkElevation>
               ),
             )}
           </div>

@@ -79,7 +79,7 @@ export function AzentrixLogo({
   return (
     <span className={`inline-flex items-center ${gapClass} ${className}`}>
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#E4E4E4] bg-white shadow-[0_2px_8px_-4px_rgba(17,17,17,0.1)] ${markSizeClass}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-transparent ${markSizeClass}`}
       >
         <Image
           src="/brand/azentrix-logo.png"

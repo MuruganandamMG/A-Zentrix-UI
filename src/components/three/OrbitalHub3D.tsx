@@ -103,7 +103,7 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.6);
+    camera.position.set(0, 0, 8.2);
 
     scene.add(new THREE.HemisphereLight("#ffffff", "#d8e3ec", 1.35));
     const dirLight = new THREE.DirectionalLight("#ffffff", 1.1);
@@ -116,7 +116,7 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
     const disposables: Array<{ dispose: () => void }> = [];
 
     const glowUniforms = { uTime: { value: 0 } };
-    const glowGeometry = new THREE.CircleGeometry(1.38, 64);
+    const glowGeometry = new THREE.CircleGeometry(1.18, 64);
     const glowMaterial = new THREE.ShaderMaterial({
       vertexShader: GLOW_VERTEX_SHADER,
       fragmentShader: GLOW_FRAGMENT_SHADER,
@@ -130,10 +130,9 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
     disposables.push(glowGeometry, glowMaterial);
 
     const ringSpecs = [
-      { radius: 1.18, tube: 0.0085, opacity: 0.62, tiltX: 0.18, tiltY: -0.12, tiltZ: 0.0, spinSpeed: 0.22, precessSpeed: 0.35 },
-      { radius: 1.72, tube: 0.0078, opacity: 0.52, tiltX: -0.22, tiltY: 0.16, tiltZ: 0.2, spinSpeed: -0.16, precessSpeed: 0.26 },
-      { radius: 2.28, tube: 0.0072, opacity: 0.42, tiltX: 0.28, tiltY: 0.2, tiltZ: -0.15, spinSpeed: 0.11, precessSpeed: 0.19 },
-      { radius: 2.84, tube: 0.0066, opacity: 0.34, tiltX: -0.15, tiltY: -0.24, tiltZ: 0.12, spinSpeed: -0.08, precessSpeed: 0.15 },
+      { radius: 1.02, tube: 0.0075, opacity: 0.52, tiltX: 0.12, tiltY: -0.09, tiltZ: 0.0, spinSpeed: 0.18, precessSpeed: 0.28 },
+      { radius: 1.48, tube: 0.0068, opacity: 0.42, tiltX: -0.14, tiltY: 0.11, tiltZ: 0.14, spinSpeed: -0.13, precessSpeed: 0.22 },
+      { radius: 1.94, tube: 0.0062, opacity: 0.32, tiltX: 0.11, tiltY: 0.13, tiltZ: -0.11, spinSpeed: 0.09, precessSpeed: 0.16 },
     ];
 
     const rings: OrbitalRingEntry[] = ringSpecs.map((spec) => {
@@ -173,16 +172,12 @@ export function OrbitalHub3D({ className = "" }: OrbitalHub3DProps) {
     disposables.push(beadGeom, haloGeom, limeBeadMat, skyBeadMat, limeHaloMat, skyHaloMat);
 
     const beadConfigs = [
-      { ringIndex: 0, angle: 0.4, angularSpeed: 0.55, inwardSpeed: 0, isLime: true, isConverging: false, scale: 1.0 },
-      { ringIndex: 0, angle: 3.55, angularSpeed: 0.55, inwardSpeed: 0, isLime: false, isConverging: false, scale: 0.85 },
-      { ringIndex: 1, angle: 1.2, angularSpeed: -0.38, inwardSpeed: 0, isLime: false, isConverging: false, scale: 1.05 },
-      { ringIndex: 1, angle: 4.3, angularSpeed: -0.38, inwardSpeed: 0, isLime: true, isConverging: false, scale: 0.9 },
-      { ringIndex: 2, angle: 0.9, angularSpeed: 0.28, inwardSpeed: 0, isLime: true, isConverging: false, scale: 1.1 },
-      { ringIndex: 2, angle: 2.8, angularSpeed: 0.28, inwardSpeed: 0, isLime: false, isConverging: false, scale: 0.92 },
-      { ringIndex: 3, angle: 2.1, angularSpeed: -0.21, inwardSpeed: 0, isLime: false, isConverging: false, scale: 1.05 },
-      { ringIndex: 3, angle: 5.0, angularSpeed: -0.21, inwardSpeed: 0, isLime: true, isConverging: false, scale: 0.88 },
-      { ringIndex: 2, angle: 0.65, angularSpeed: 0.12, inwardSpeed: 0.22, isLime: true, isConverging: true, scale: 0.78 },
-      { ringIndex: 3, angle: 3.9, angularSpeed: -0.1, inwardSpeed: 0.18, isLime: false, isConverging: true, scale: 0.78 },
+      { ringIndex: 0, angle: 0.4, angularSpeed: 0.48, inwardSpeed: 0, isLime: true, isConverging: false, scale: 0.95 },
+      { ringIndex: 0, angle: 3.55, angularSpeed: 0.48, inwardSpeed: 0, isLime: false, isConverging: false, scale: 0.82 },
+      { ringIndex: 1, angle: 1.2, angularSpeed: -0.34, inwardSpeed: 0, isLime: false, isConverging: false, scale: 1.0 },
+      { ringIndex: 1, angle: 4.3, angularSpeed: -0.34, inwardSpeed: 0, isLime: true, isConverging: false, scale: 0.88 },
+      { ringIndex: 2, angle: 0.9, angularSpeed: 0.24, inwardSpeed: 0, isLime: true, isConverging: false, scale: 1.02 },
+      { ringIndex: 2, angle: 3.9, angularSpeed: 0.24, inwardSpeed: 0, isLime: false, isConverging: false, scale: 0.88 },
     ];
 
     const beads: SignalBeadEntry[] = beadConfigs.map((cfg, idx) => {

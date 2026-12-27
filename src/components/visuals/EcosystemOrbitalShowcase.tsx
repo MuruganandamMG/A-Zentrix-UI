@@ -2,65 +2,45 @@
 
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { DynamicOrbitalHub3D } from "@/components/three/ClientScenes";
-import {
-  AzentrixLogo,
-  MicroBadge,
-  SplitPillButton,
-} from "@/components/ui/Primitives";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useSiteShell } from "@/components/layout/SiteShell";
 import { TECH_ICONS, TechStackModal } from "@/components/ui/TechStackModal";
 import {
   TECH_STACK_CATEGORIES,
   type TechStackCategoryId,
 } from "@/data/homepage";
 
-interface EcosystemOrbitalShowcaseProps {
+export interface EcosystemOrbitalShowcaseProps {
   compact?: boolean;
   className?: string;
 }
 
-const ORBIT_META: Record<
+const DOMAIN_NOTES: Record<
   TechStackCategoryId,
   {
-    number: string;
-    leftPct: number;
-    topPct: number;
-    summary: string;
-    focusLabel: string;
+    headline: string;
+    description: string;
   }
 > = {
   "ai-genai": {
-    number: "01",
-    leftPct: 50,
-    topPct: 14,
-    focusLabel: "Intelligence & Agents",
-    summary:
-      "Generative AI, LLM orchestration, multi-agent systems, RAG pipelines, and computer vision toolkits.",
+    headline: "Applied intelligence, engineered with guardrails.",
+    description:
+      "We pair modern foundation models with retrieval pipelines, multi-agent orchestration, and deterministic validation so AI behaves predictably in production.",
   },
   languages: {
-    number: "02",
-    leftPct: 80,
-    topPct: 37,
-    focusLabel: "Core Engineering",
-    summary:
-      "Core systems, backend, query, and frontend languages powering reliable digital platforms.",
+    headline: "Typed foundations built for long-term clarity.",
+    description:
+      "A focused set of backend, query, systems, and interface languages chosen for maintainability, clear contracts, and predictable runtime performance.",
   },
   "frameworks-web": {
-    number: "03",
-    leftPct: 20,
-    topPct: 63,
-    focusLabel: "APIs & Interfaces",
-    summary:
-      "Modern API, dashboard, and styling frameworks for fast, maintainable web engineering.",
+    headline: "Fast interfaces backed by clean service layers.",
+    description:
+      "Minimal, composable web and API frameworks that keep UI rendering responsive while preserving clean separation between presentation and logic.",
   },
   "database-infra": {
-    number: "04",
-    leftPct: 50,
-    topPct: 86,
-    focusLabel: "Data & Self-Hosted Infra",
-    summary:
-      "Relational stores, containers, version control, virtualization, and self-hosted server infrastructure.",
+    headline: "Reproducible infrastructure and traceable data.",
+    description:
+      "Relational persistence, containerization, version control, and self-hosted server foundations designed for operational calm and clear auditability.",
   },
 };
 
@@ -68,279 +48,233 @@ export function EcosystemOrbitalShowcase({
   compact = false,
   className = "",
 }: EcosystemOrbitalShowcaseProps) {
+  const { openEnquiry } = useSiteShell();
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [previewId, setPreviewId] = useState<TechStackCategoryId>("ai-genai");
+
+  const [activeId, setActiveId] = useState<TechStackCategoryId>("ai-genai");
   const [modalId, setModalId] = useState<TechStackCategoryId | null>(null);
-  const nodeRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const closeModal = useCallback(() => setModalId(null), []);
 
-  const previewCategory =
-    TECH_STACK_CATEGORIES.find((cat) => cat.id === previewId) ??
+  const activeCategory =
+    TECH_STACK_CATEGORIES.find((cat) => cat.id === activeId) ??
     TECH_STACK_CATEGORIES[0];
-  const previewMeta = ORBIT_META[previewCategory.id];
+  const note = DOMAIN_NOTES[activeCategory.id];
   const modalCategory = modalId
     ? (TECH_STACK_CATEGORIES.find((cat) => cat.id === modalId) ?? null)
     : null;
 
-  const handleOpenCategory = (id: TechStackCategoryId) => {
-    setPreviewId(id);
-    setModalId(id);
-  };
+  const totalTools = TECH_STACK_CATEGORIES.reduce(
+    (sum, cat) => sum + cat.items.length,
+    0,
+  );
 
-  const handleOrbitalKeyDown = (
+  const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
     idx: number,
   ) => {
     const count = TECH_STACK_CATEGORIES.length;
     let nextIdx: number | null = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIdx = (idx + 1) % count;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIdx = (idx - 1 + count) % count;
-    }
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % count;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + count) % count;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = count - 1;
+
     if (nextIdx !== null) {
       event.preventDefault();
-      const nextCat = TECH_STACK_CATEGORIES[nextIdx];
-      setPreviewId(nextCat.id);
-      nodeRefs.current[nextIdx]?.focus();
+      setActiveId(TECH_STACK_CATEGORIES[nextIdx].id);
+      tabRefs.current[nextIdx]?.focus();
     }
   };
 
   return (
     <>
-      <div
-        className={`overflow-hidden rounded-[28px] border border-[#E4E4E4] bg-white vc-shadow-soft ${className}`}
+      <section
+        aria-label="Technology Stack Specification"
+        className={`rounded-[28px] bg-white px-6 py-8 sm:rounded-[32px] sm:px-10 sm:py-10 lg:px-14 lg:py-12 ${className}`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Interactive Orbital WebGL Stage */}
+        {/* Top segmented underline navigation */}
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <motion.div
+            aria-hidden="true"
+            initial={prefersReducedMotion ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.65,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{ transformOrigin: "0% 50%" }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#E8EBEE]"
+          />
           <div
-            className={`relative overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#FFFFFF_0%,#F6F8F8_62%,#EFF3F5_100%)] ${
-              compact
-                ? "min-h-[250px] sm:min-h-[320px] md:min-h-[360px] lg:col-span-7"
-                : "min-h-[270px] sm:min-h-[360px] md:min-h-[420px] lg:col-span-8"
+            role="tablist"
+            aria-label="Technology stack domains"
+            className="-mb-px flex gap-6 overflow-x-auto sm:gap-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {TECH_STACK_CATEGORIES.map((category, idx) => {
+              const isActive = category.id === activeCategory.id;
+              return (
+                <button
+                  key={category.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`stack-panel-${category.id}`}
+                  id={`stack-tab-${category.id}`}
+                  onClick={() => setActiveId(category.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`relative shrink-0 cursor-pointer pb-4 text-left text-[14px] tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] sm:text-[15px] ${
+                    isActive
+                      ? "font-medium text-[#111111]"
+                      : "font-normal text-[#6C7176] hover:text-[#111111]"
+                  }`}
+                >
+                  <span>{category.label}</span>
+                  <span className="vc-tabular ml-1.5 font-mono text-[11px] text-[#8E9398]">
+                    {category.items.length}
+                  </span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="az-spec-underline"
+                      aria-hidden="true"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : {
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 36,
+                              mass: 0.7,
+                            }
+                      }
+                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#111111]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="vc-tabular hidden pb-4 font-mono text-[11px] text-[#7A7E82] lg:block">
+            {totalTools} technologies · {TECH_STACK_CATEGORIES.length} domains
+          </p>
+        </div>
+
+        {/* Editorial split spec canvas */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory.id}
+            role="tabpanel"
+            id={`stack-panel-${activeCategory.id}`}
+            aria-labelledby={`stack-tab-${activeCategory.id}`}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className={`grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 ${
+              compact ? "pt-8" : "pt-9 sm:pt-12"
             }`}
           >
-            <DynamicOrbitalHub3D className="absolute inset-0 h-full w-full" />
+            {/* Left: Quiet editorial statement */}
+            <div className="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <div className="flex items-baseline gap-3">
+                  <span className="vc-tabular text-[56px] font-light leading-none tracking-[-0.04em] text-[#111111] sm:text-[68px]">
+                    {String(activeCategory.items.length).padStart(2, "0")}
+                  </span>
+                  <span className="text-[13px] font-normal text-[#6C7176]">
+                    {activeCategory.label}
+                  </span>
+                </div>
 
-            {/* Subtle orbital guide ring for desktop/tablet */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 400"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-45 md:block"
-            >
-              <circle
-                cx="200"
-                cy="200"
-                r="142"
-                fill="none"
-                stroke="#CFD6DC"
-                strokeWidth="1"
-                strokeDasharray="4 6"
-              />
-            </svg>
+                <h3 className="mt-6 text-[24px] font-normal leading-[1.2] tracking-[-0.025em] text-[#111111] sm:text-[28px]">
+                  {note.headline}
+                </h3>
 
-            {/* Centered A-Zentrix core badge */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="vc-glass rounded-full border border-white/90 px-4 py-2 shadow-[0_12px_36px_-12px_rgba(17,17,17,0.16)] sm:px-5 sm:py-2.5">
-                <AzentrixLogo size={compact ? "sm" : "md"} />
+                <p className="mt-4 max-w-[44ch] text-[14.5px] font-light leading-[1.65] text-[#555A5F]">
+                  {note.description}
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <button
+                  type="button"
+                  onClick={() => setModalId(activeCategory.id)}
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-[13px] font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-[#252525] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.98]"
+                >
+                  <span>Inspect full stack</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    openEnquiry(`Architecture: ${activeCategory.label}`)
+                  }
+                  className="group inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-[#111111] transition-colors hover:text-[#4A4E52] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+                >
+                  <span>Discuss architecture</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
               </div>
             </div>
 
-            {/* Desktop & tablet orbital interactive tech-stack pills */}
-            <div
-              className="hidden md:block"
-              role="group"
-              aria-label="Orbital technology categories"
-            >
-              {TECH_STACK_CATEGORIES.map((category, idx) => {
-                const meta = ORBIT_META[category.id];
-                const isSelected = category.id === previewCategory.id;
-                return (
-                  <motion.div
-                    key={category.id}
-                    style={{
-                      left: `${meta.leftPct}%`,
-                      top: `${meta.topPct}%`,
-                    }}
-                    animate={
-                      prefersReducedMotion
-                        ? undefined
-                        : { y: [-2.5, 2.5, -2.5] }
-                    }
-                    transition={
-                      prefersReducedMotion
-                        ? undefined
-                        : {
-                            duration: 5.2 + idx * 0.65,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                          }
-                    }
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                  >
-                    <button
-                      ref={(el) => {
-                        nodeRefs.current[idx] = el;
-                      }}
-                      type="button"
-                      onMouseEnter={() => setPreviewId(category.id)}
-                      onFocus={() => setPreviewId(category.id)}
-                      onClick={() => handleOpenCategory(category.id)}
-                      onKeyDown={(e) => handleOrbitalKeyDown(e, idx)}
-                      aria-haspopup="dialog"
-                      aria-expanded={modalId === category.id}
-                      aria-current={isSelected ? "true" : undefined}
-                      className={`group/node flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[11.5px] tracking-[-0.01em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.96] lg:px-4 lg:text-[12px] ${
-                        isSelected
-                          ? "border-[#111111] bg-[#111111] font-medium text-white shadow-[0_12px_28px_-8px_rgba(17,17,17,0.42)]"
-                          : "vc-glass border-[#DCE1E5] text-[#111111] hover:border-[#C5EFBD] hover:bg-white"
-                      }`}
-                    >
-                      <span
-                        className={`font-mono text-[10px] ${
-                          isSelected ? "text-[#C6FC9D]" : "text-[#7A7E82]"
-                        }`}
-                      >
-                        {meta.number}
-                      </span>
-                      <span>{category.label}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 font-mono text-[9.5px] ${
-                          isSelected
-                            ? "bg-white/15 text-white"
-                            : "bg-[#F3F5F5] text-[#5E6266]"
-                        }`}
-                      >
-                        {category.items.length}
-                      </span>
-                    </button>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
-              <MicroBadge className="bg-white/90 backdrop-blur-sm">
-                Interactive Tech Stack Map
-              </MicroBadge>
-            </div>
-          </div>
-
-          {/* Right Preview Panel + Mobile Category Selector */}
-          <div
-            className={`flex flex-col justify-between border-t border-[#EFEFEF] bg-[#FAFAFA]/90 p-5 sm:p-7 lg:border-l lg:border-t-0 ${
-              compact ? "lg:col-span-5" : "lg:col-span-4"
-            }`}
-          >
-            <div>
-              {/* Mobile pill selector */}
-              <div
-                className="mb-5 flex flex-wrap gap-2 md:hidden"
-                role="group"
-                aria-label="Select tech stack category"
-              >
-                {TECH_STACK_CATEGORIES.map((category) => {
-                  const isSelected = category.id === previewCategory.id;
+            {/* Right: Clean hairline-ruled typographic tool index (zero pill clutter) */}
+            <div className="lg:col-span-7">
+              <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                {activeCategory.items.map((item, idx) => {
+                  const Icon = TECH_ICONS[item.icon];
                   return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => setPreviewId(category.id)}
-                      aria-pressed={isSelected}
-                      className={`cursor-pointer rounded-full border px-3 py-1.5 text-[11.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] ${
-                        isSelected
-                          ? "border-[#111111] bg-[#111111] text-white"
-                          : "border-[#E4E4E4] bg-white text-[#252525] hover:border-[#C5EFBD]"
-                      }`}
+                    <motion.li
+                      key={item.name}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, x: -6 }
+                      }
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.22,
+                        delay: prefersReducedMotion
+                          ? 0
+                          : Math.min(idx * 0.016, 0.22),
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="border-b border-[#ECEFF2]"
                     >
-                      {category.label} ({category.items.length})
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setModalId(activeCategory.id)}
+                        className="group flex w-full cursor-pointer items-center justify-between gap-3 py-3.5 text-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#111111]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Icon
+                            className="h-4 w-4 shrink-0 stroke-[1.6] text-[#6C7176] transition-colors duration-200 group-hover:text-[#111111]"
+                          />
+                          <span className="truncate text-[14.5px] font-normal tracking-[-0.01em] text-[#111111]">
+                            {item.name}
+                          </span>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[#C6FC9D] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                          />
+                          <span className="vc-tabular font-mono text-[10.5px] text-[#9AA0A6] transition-colors group-hover:text-[#111111]">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                      </button>
+                    </motion.li>
                   );
                 })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={previewCategory.id}
-                  initial={
-                    prefersReducedMotion ? false : { opacity: 0, y: 8 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion ? undefined : { opacity: 0, y: -6 }
-                  }
-                  transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111111] font-mono text-[10px] font-medium text-white">
-                      {previewMeta.number}
-                    </span>
-                    <MicroBadge variant="gradient">
-                      {previewCategory.items.length} Tools
-                    </MicroBadge>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#5E6266]">
-                      {previewMeta.focusLabel}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-[21px] font-medium leading-[1.22] tracking-[-0.02em] text-[#111111]">
-                    {previewCategory.label}
-                  </h3>
-
-                  <p className="mt-2.5 text-[13.5px] font-light leading-relaxed text-[#4A4E52]">
-                    {previewMeta.summary}
-                  </p>
-
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {previewCategory.items.slice(0, 6).map((item) => {
-                      const Icon = TECH_ICONS[item.icon];
-                      return (
-                        <li key={item.name}>
-                          <button
-                            type="button"
-                            onClick={() => setModalId(previewCategory.id)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-white px-2.5 py-1 text-[11.5px] text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-[#F7FBF6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
-                          >
-                            <Icon
-                              className="h-3 w-3 shrink-0 stroke-[1.75]"
-                              style={{ color: item.accent }}
-                            />
-                            <span>{item.name}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                    {previewCategory.items.length > 6 && (
-                      <li>
-                        <button
-                          type="button"
-                          onClick={() => setModalId(previewCategory.id)}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-transparent bg-[#EFEFEF] px-2.5 py-1 font-mono text-[10.5px] text-[#252525] transition-colors hover:border-[#C5EFBD] hover:bg-white"
-                        >
-                          +{previewCategory.items.length - 6} more
-                          <ArrowUpRight className="h-3 w-3" />
-                        </button>
-                      </li>
-                    )}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
+              </ul>
             </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E4]/80 pt-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E6266]">
-                Click node to inspect
-              </span>
-              <SplitPillButton
-                label="View Stack"
-                size="sm"
-                variant="dark"
-                onClick={() => setModalId(previewCategory.id)}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </AnimatePresence>
+      </section>
 
       <TechStackModal category={modalCategory} onClose={closeModal} />
     </>

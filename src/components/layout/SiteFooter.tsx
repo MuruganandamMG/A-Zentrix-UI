@@ -54,9 +54,24 @@ type DomainFeedback = "idle" | "copied" | "top";
 export function SiteFooter() {
   const { openEnquiry, replayIntro } = useSiteShell();
   const shouldReduceMotion = useReducedMotion();
+  const footerCardRef = useRef<HTMLDivElement | null>(null);
   const mosaicRef = useRef<HTMLDivElement | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const [domainFeedback, setDomainFeedback] = useState<DomainFeedback>("idle");
+
+  const { scrollYProgress: footerLiftProgress } = useScroll({
+    target: footerCardRef,
+    offset: ["start end", "start 0.72"],
+  });
+
+  const smoothFooterLift = useSpring(footerLiftProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const footerLiftY = useTransform(smoothFooterLift, [0, 1], [26, 0]);
+  const footerLiftScale = useTransform(smoothFooterLift, [0, 1], [0.98, 1]);
 
   const { scrollYProgress } = useScroll({
     target: mosaicRef,
@@ -112,7 +127,15 @@ export function SiteFooter() {
 
   return (
     <footer className="mx-auto w-full max-w-[1440px] px-2.5 pb-5 sm:px-4 lg:px-5">
-      <div className="overflow-hidden rounded-[28px] border border-white/85 bg-white ring-1 ring-inset ring-black/[0.05] vc-shadow-soft sm:rounded-[32px]">
+      <motion.div
+        ref={footerCardRef}
+        style={
+          shouldReduceMotion
+            ? undefined
+            : { y: footerLiftY, scale: footerLiftScale }
+        }
+        className="overflow-hidden rounded-[28px] border border-white/85 bg-white ring-1 ring-inset ring-black/[0.05] vc-shadow-soft sm:rounded-[32px]"
+      >
         {/* Rounded GradientWaveShader CTA Stage */}
         <div className="relative overflow-hidden border-b border-[#E4E4E4]/70">
           <DynamicGradientWaveShader
@@ -420,7 +443,7 @@ export function SiteFooter() {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

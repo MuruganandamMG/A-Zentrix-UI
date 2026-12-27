@@ -66,7 +66,10 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
     >
-      <body className="min-h-full bg-[#E2E3E6] text-[#111111] antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-[#E2E3E6] text-[#111111] antialiased"
+      >
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

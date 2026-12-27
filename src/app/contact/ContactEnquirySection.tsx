@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -166,11 +167,16 @@ export function ContactEnquirySection() {
   }
 
   const notesLength = values.notes.trim().length;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section
+    <motion.section
       id="contact-enquiry"
       aria-label="Project enquiry form"
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: 16 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       className="overflow-hidden rounded-[28px] border border-white/80 bg-white vc-shadow-soft sm:rounded-[32px]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -600,6 +606,6 @@ export function ContactEnquirySection() {
           )}
         </FadeInUp>
       </div>
-    </section>
+    </motion.section>
   );
 }

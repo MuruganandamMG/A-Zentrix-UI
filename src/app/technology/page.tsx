@@ -1,45 +1,11 @@
 import type { Metadata } from "next";
-import {
-  BarChart3,
-  BookOpen,
-  Bot,
-  Box,
-  Braces,
-  Brain,
-  Cloud,
-  Code2,
-  Coffee,
-  Cpu,
-  Database,
-  Eye,
-  FileCode2,
-  Flame,
-  FlaskConical,
-  GitBranch,
-  GitCommitHorizontal,
-  Globe,
-  HardDrive,
-  LayoutGrid,
-  Link2,
-  Network,
-  Palette,
-  ScanFace,
-  Server,
-  Shield,
-  Smile,
-  Sparkles,
-  Terminal,
-  Wind,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { HairlineSweep } from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { MarqueeBand } from "@/components/sections/MarqueeBand";
 import { TechnologyExpertise } from "@/components/sections/TechnologyExpertise";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
 import { FadeInUp } from "@/components/ui/RevealText";
 import { EcosystemOrbitalShowcase } from "@/components/visuals/EcosystemOrbitalShowcase";
-import { TECH_STACK_CATEGORIES, type TechStackItem } from "@/data/homepage";
 
 export const metadata: Metadata = {
   title: "Technology & Expertise",
@@ -47,40 +13,36 @@ export const metadata: Metadata = {
     "Structured capability domains spanning AI, automation, analytics, custom software, cloud infrastructure, cybersecurity, and privacy direction.",
 };
 
-const TECH_ICON_MAP: Record<TechStackItem["icon"], LucideIcon> = {
-  sparkles: Sparkles,
-  brain: Brain,
-  bot: Bot,
-  network: Network,
-  book: BookOpen,
-  terminal: Terminal,
-  link: Link2,
-  "git-branch": GitBranch,
-  smile: Smile,
-  flame: Flame,
-  cpu: Cpu,
-  eye: Eye,
-  "scan-face": ScanFace,
-  "bar-chart": BarChart3,
-  code: Code2,
-  database: Database,
-  braces: Braces,
-  coffee: Coffee,
-  "file-code": FileCode2,
-  palette: Palette,
-  zap: Zap,
-  flask: FlaskConical,
-  layout: LayoutGrid,
-  wind: Wind,
-  globe: Globe,
-  server: Server,
-  box: Box,
-  "git-commit": GitCommitHorizontal,
-  github: GitBranch,
-  shield: Shield,
-  "hard-drive": HardDrive,
-  cloud: Cloud,
-};
+const ARCHITECTURE_MATRIX = [
+  {
+    index: "01",
+    layer: "Intelligence & Orchestration",
+    principle:
+      "Constrain model outputs behind typed schemas, retrieval grounding, and explicit human-review checkpoints.",
+    boundary: "Deterministic validation before downstream state changes",
+  },
+  {
+    index: "02",
+    layer: "Application & API Contracts",
+    principle:
+      "Separate frontend presentation from service logic using versioned REST boundaries and predictable error envelopes.",
+    boundary: "Independent deployment across web and backend services",
+  },
+  {
+    index: "03",
+    layer: "Data & Persistence",
+    principle:
+      "Model relational schemas for auditability first, keeping operational metrics and raw event logs cleanly partitioned.",
+    boundary: "Traceable lineage from raw ingestion to analytics views",
+  },
+  {
+    index: "04",
+    layer: "Infrastructure & Privacy",
+    principle:
+      "Standardize containerized runtime environments with least-privilege access, TLS termination, and transparent data-handling controls.",
+    boundary: "Reproducible deployments & DPDP-aligned technical readiness",
+  },
+] as const;
 
 export default function TechnologyPage() {
   return (
@@ -89,69 +51,63 @@ export default function TechnologyPage() {
         eyebrow="Technology & Expertise"
         title="Structured capability domains."
         highlightWord="domains."
-        description="Interactive ecosystem overview spanning A-Zentrix's services and core engineering stack — kept concise and honest."
+        description="Interactive architecture reel and engineering principles spanning A-Zentrix's core disciplines — concise, modular, and built to work together."
       />
 
       <MarqueeBand />
 
-      <EcosystemOrbitalShowcase />
+      {/* Centerpiece Interactive Architecture Reel */}
+      <div className="py-1 sm:py-2">
+        <EcosystemOrbitalShowcase />
+      </div>
 
-      {/* Full Stack Matrix */}
-      <section className="rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-14 md:px-14">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E4E4E4] pb-6 lg:flex-row lg:items-end">
-          <div>
-            <MicroBadge className="bg-white">
+      {/* Non-redundant Architecture Principles & Delivery Matrix */}
+      <section
+        aria-label="Architecture principles and delivery matrix"
+        className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-14 md:px-14"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-[#EFEFEF] pb-7 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                Engineering Stack
+                Engineering Standards
               </span>
             </MicroBadge>
-            <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
-              Core languages, AI frameworks &amp; infrastructure.
+            <h2 className="mt-4 text-[26px] font-normal leading-[1.16] tracking-[-0.025em] text-[#111111] sm:text-[32px]">
+              Architecture principles &amp; delivery matrix.
             </h2>
           </div>
-          <p className="max-w-md text-[13.5px] font-light text-[#5E6266]">
-            Click any category in the marquee or orbital map above for an
-            interactive view, or scan the full stack below.
+          <p className="max-w-md text-[13.5px] font-light leading-relaxed text-[#5E6266]">
+            How we connect intelligence, application boundaries, persistence,
+            and infrastructure into maintainable systems.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {TECH_STACK_CATEGORIES.map((category, idx) => (
-            <FadeInUp key={category.id} delay={idx * 0.05}>
-              <div className="flex h-full flex-col justify-between rounded-[24px] border border-white/80 bg-white p-6 vc-shadow-soft sm:p-7">
-                <div>
-                  <div className="flex items-start justify-between gap-3 sm:items-center">
-                    <h3 className="min-w-0 text-[19px] font-medium tracking-[-0.015em] text-[#111111]">
-                      {category.label}
+        <div>
+          {ARCHITECTURE_MATRIX.map((row, idx) => (
+            <div key={row.index}>
+              {idx > 0 && <HairlineSweep delay={idx * 0.06} />}
+              <FadeInUp delay={idx * 0.04}>
+                <div className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                  <div className="flex items-baseline gap-3 lg:col-span-4">
+                    <span className="font-mono text-[11px] font-medium text-[#7A7E82] vc-tabular">
+                      {row.index}
+                    </span>
+                    <h3 className="text-[17px] font-medium tracking-[-0.015em] text-[#111111]">
+                      {row.layer}
                     </h3>
-                    <MicroBadge
-                      variant="gradient"
-                      className="shrink-0 whitespace-nowrap"
-                    >
-                      {category.items.length} Tools
-                    </MicroBadge>
                   </div>
-
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {category.items.map((item) => {
-                      const Icon = TECH_ICON_MAP[item.icon];
-                      return (
-                        <li
-                          key={item.name}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F7F8F8] px-3 py-1.5 text-[12px] text-[#252525] transition-colors hover:border-[#C5EFBD] hover:bg-white"
-                        >
-                          <Icon
-                            className="h-3.5 w-3.5 shrink-0 stroke-[1.75]"
-                            style={{ color: item.accent }}
-                          />
-                          <span>{item.name}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <p className="text-[14px] font-light leading-relaxed text-[#5E6266] lg:col-span-5">
+                    {row.principle}
+                  </p>
+                  <div className="lg:col-span-3 lg:text-right">
+                    <span className="inline-block font-mono text-[11px] text-[#252525]">
+                      {row.boundary}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </FadeInUp>
+              </FadeInUp>
+            </div>
           ))}
         </div>
       </section>

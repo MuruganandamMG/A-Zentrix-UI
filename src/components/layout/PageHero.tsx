@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { HairlineRule } from "@/components/motion/Reveal";
 import { DynamicGradientWaveShader } from "@/components/three/ClientScenes";
 import {
   ContourPattern,
@@ -70,6 +71,11 @@ export function PageHero({
           <h1 className="mt-5 text-[30px] font-normal leading-[1.12] tracking-[-0.03em] text-[#111111] sm:text-[42px] lg:text-[48px]">
             {renderTitle(title, highlightWord)}
           </h1>
+          <HairlineRule
+            delay={0.14}
+            duration={0.72}
+            className="mt-5 h-px w-full max-w-md bg-[#111111]/14"
+          />
           <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-[#111111]/85 sm:text-[16.5px]">
             {description}
           </p>
