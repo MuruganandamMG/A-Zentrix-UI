@@ -95,7 +95,7 @@ export function MarqueeBand() {
     <>
       <section
         id="tech-stack"
-        aria-label="A-Zentrix Technology Stack"
+        aria-label="A Zentrix Technology Stack"
         className="overflow-clip rounded-[24px] border border-white/85 bg-[#F3F5F5] vc-shadow-soft sm:rounded-[28px]"
       >
         <div

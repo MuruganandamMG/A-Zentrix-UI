@@ -86,9 +86,6 @@ export function SiteHeader() {
   const islandY = useTransform(dock, [0, 1], [0, 5]);
   const islandScaleX = useTransform(dock, [0, 1], [1, 0.992]);
   const logoScale = useTransform(dock, [0, 1], [1, 0.9]);
-  const letsTalkOpacity = useTransform(dock, [0, 0.5], [1, 0]);
-  const letsTalkX = useTransform(dock, [0, 0.6], [0, -10]);
-  const letsTalkScale = useTransform(dock, [0, 0.6], [1, 0.88]);
   const topGlowOpacity = useTransform(dock, [0.35, 1], [0, 0.95]);
   const sheenX = useTransform(scrollY, [0, 140], ["-60%", "140%"]);
   const sheenOpacity = useTransform(dock, [0.1, 0.55, 0.95], [0, 0.65, 0]);
@@ -226,7 +223,7 @@ export function SiteHeader() {
             className="pointer-events-none absolute inset-x-7 bottom-0 h-[2px] rounded-full vc-gradient-h opacity-85"
           />
 
-          {/* Left: Persistent brand logo (smooth GPU scale, zero size pop) + continuous Let's Talk fade */}
+          {/* Left: Persistent brand logo */}
           <div className="relative z-10 flex min-w-0 shrink-0 items-center gap-2.5 lg:justify-self-start">
             <motion.div
               style={prefersReducedMotion ? undefined : { scale: logoScale, transformOrigin: "left center" }}
@@ -239,34 +236,6 @@ export function SiteHeader() {
                 <AzentrixLogo size="md" />
               </Link>
             </motion.div>
-
-            <motion.button
-              type="button"
-              onClick={() => openEnquiry("General Enquiry")}
-              tabIndex={isScrolled ? -1 : 0}
-              aria-hidden={isScrolled}
-              style={
-                prefersReducedMotion
-                  ? { opacity: isScrolled ? 0 : 1 }
-                  : {
-                      opacity: letsTalkOpacity,
-                      x: letsTalkX,
-                      scale: letsTalkScale,
-                    }
-              }
-              className={`hidden items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border border-[#111111]/[0.07] bg-[#F3F5F5]/95 px-3 py-1 text-[11.5px] font-normal tracking-[-0.01em] text-[#252525] transition-colors duration-200 hover:border-[#C5EFBD] hover:bg-white sm:inline-flex ${
-                isScrolled ? "pointer-events-none" : "cursor-pointer"
-              }`}
-            >
-              <span>Let&apos;s Talk</span>
-              <span
-                className="relative inline-flex h-2 w-2 items-center justify-center"
-                aria-hidden="true"
-              >
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#9CF56A] opacity-70 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7DE848]" />
-              </span>
-            </motion.button>
           </div>
 
           {/* Center: Frosted glass capsule navigation (dead-centered) with spring active pill */}
@@ -332,11 +301,11 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Right: Persistent morphing CTA pill (no mount/unmount flash) + mobile trigger */}
+          {/* Right: Single primary CTA pill + mobile trigger */}
           <div className="relative z-10 flex items-center justify-end gap-2 lg:justify-self-end">
             <motion.button
               type="button"
-              onClick={() => openEnquiry("Contact Us")}
+              onClick={() => openEnquiry("Start a Project")}
               whileTap={{ scale: 0.96 }}
               className={`hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#111111] text-[12px] font-medium tracking-[-0.01em] text-white shadow-[0_8px_20px_-8px_rgba(17,17,17,0.38)] transition-[padding,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#252525] sm:inline-flex ${
                 isScrolled ? "px-3.5 py-1.5" : "px-4 py-2"
@@ -349,7 +318,7 @@ export function SiteHeader() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-[#C6FC9D] opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C6FC9D]" />
               </span>
-              <span>{isScrolled ? "Contact" : "Contact Us"}</span>
+              <span>Start a Project</span>
             </motion.button>
 
             <button
@@ -427,16 +396,16 @@ export function SiteHeader() {
                   className="mt-3 flex flex-wrap gap-2 border-t border-[#E4E4E4] pt-3"
                 >
                   <SplitPillButton
-                    label="Contact Us"
+                    label="Start a Project"
                     variant="dark"
                     size="sm"
                     onClick={() => {
                       setMobileOpen(false);
-                      openEnquiry("Contact Us");
+                      openEnquiry("Start a Project");
                     }}
                   />
                   <SplitPillButton
-                    label="Full Contact Page"
+                    label="Contact Page"
                     variant="light"
                     size="sm"
                     href="/contact"

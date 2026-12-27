@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Compass, Layers, ShieldCheck } from "lucide-react";
-import {
-  HairlineSweep,
-  SplitEdge,
-} from "@/app/_components/RouteMotion";
+import { Award, Compass, ExternalLink, Layers, ShieldCheck, Target, Telescope } from "lucide-react";
+import { HairlineSweep, SplitEdge } from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { WhyAzentrix } from "@/components/sections/WhyAzentrix";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
 import { FadeInUp, RevealText } from "@/components/ui/RevealText";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { AZENTRIX_IMAGES, BRAND_THEMES } from "@/data/homepage";
+import {
+  AZENTRIX_IMAGES,
+  BRAND_THEMES,
+  COMPANY_MILESTONES,
+  LEADERSHIP,
+  SITE_INFO,
+} from "@/data/homepage";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Intelligence, Engineered. Learn about A-Zentrix's focus on digital architecture, software ecosystems, AI, cloud, cybersecurity, and privacy technology.",
+    "A Zentrix is an MSME Udyam Registered, Startup India & StartupTN recognized AI engineering company building enterprise AI systems, automation, and scalable digital ecosystems.",
 };
 
 const DELIVERY_PILLARS = [
@@ -46,13 +49,13 @@ export default function AboutPage() {
   return (
     <div className="space-y-4 sm:space-y-5 lg:space-y-6">
       <PageHero
-        eyebrow="About A-Zentrix"
+        eyebrow={`About ${SITE_INFO.name}`}
         title="Intelligence, Engineered."
         highlightWord="Engineered."
-        description="We don't just build platforms; we design digital ecosystems — complexity distilled into clarity."
+        description={SITE_INFO.tagline}
       />
 
-      {/* Brand Focus Split Section */}
+      {/* Company Bio Split Section */}
       <section className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <SplitEdge direction="left" className="lg:col-span-6">
@@ -60,7 +63,7 @@ export default function AboutPage() {
               <div className="vc-shimmer relative aspect-[16/10] w-full overflow-hidden rounded-[26px] border border-[#E4E4E4] bg-[#F3F5F5] vc-shadow-soft">
                 <Image
                   src={AZENTRIX_IMAGES.digitalArchitecture}
-                  alt="Sunlit architectural engineering space"
+                  alt="Modern architectural engineering space"
                   fill
                   sizes="(min-width: 1024px) 46vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -72,21 +75,17 @@ export default function AboutPage() {
           <SplitEdge direction="right" delay={0.06} className="lg:col-span-6">
             <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                01 / Brand Focus
+                01 / Who We Are · Est. {SITE_INFO.foundedYear}
               </span>
             </MicroBadge>
             <RevealText
               as="h2"
-              text="Cohesive technology across core digital disciplines."
+              text="Practical AI engineering for modern organizations."
               className="mt-4 text-[28px] font-normal leading-[1.16] tracking-[-0.025em] sm:text-[34px]"
             />
             <FadeInUp delay={0.08}>
-              <p className="mt-4 text-[15px] font-light leading-[1.65] text-[#5E6266]">
-                A-Zentrix works across AI &amp; Machine Learning, Custom
-                Software Development, AI-Powered Automation, AI-Powered
-                Analytics, Cloud Solutions, and Cybersecurity Services —
-                alongside an expanding direction in privacy-focused DPDP
-                compliance technology.
+              <p className="mt-4 text-[15px] font-light leading-[1.68] text-[#5E6266]">
+                {SITE_INFO.bio}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <SplitPillButton
@@ -108,13 +107,126 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Core Brand Themes */}
+      {/* Mission & Vision */}
+      <section className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:gap-6">
+        <FadeInUp>
+          <div className="flex h-full flex-col justify-between rounded-[28px] border border-white/80 bg-white p-8 vc-shadow-soft sm:rounded-[32px] sm:p-10">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl vc-gradient text-[#111111]">
+                <Target className="h-5 w-5 stroke-[1.75]" />
+              </span>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5E6266]">
+                Our Mission
+              </span>
+            </div>
+            <p className="mt-6 text-[20px] font-normal leading-[1.35] tracking-[-0.02em] text-[#111111] sm:text-[22px]">
+              {SITE_INFO.mission}
+            </p>
+          </div>
+        </FadeInUp>
+
+        <FadeInUp delay={0.06}>
+          <div className="flex h-full flex-col justify-between rounded-[28px] border border-white/12 bg-[#0C0D0E] p-8 text-white shadow-[0_24px_60px_-20px_rgba(17,17,17,0.38)] sm:rounded-[32px] sm:p-10">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-[#C6FC9D]">
+                <Telescope className="h-5 w-5 stroke-[1.75]" />
+              </span>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#C6FC9D]">
+                Our Vision
+              </span>
+            </div>
+            <p className="mt-6 text-[20px] font-normal leading-[1.35] tracking-[-0.02em] text-white sm:text-[22px]">
+              {SITE_INFO.vision}
+            </p>
+          </div>
+        </FadeInUp>
+      </section>
+
+      {/* Leadership & Milestones */}
       <section className="rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E4E4E4] pb-6 sm:flex-row sm:items-end">
-          <div>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
             <MicroBadge className="bg-white">
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                02 / Design Philosophy
+                02 / Leadership
+              </span>
+            </MicroBadge>
+            <h2 className="mt-4 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
+              Founder-led engineering.
+            </h2>
+
+            <div className="mt-6 space-y-4">
+              {LEADERSHIP.map((member) => (
+                <div
+                  key={member.name}
+                  className="flex flex-col gap-5 rounded-[24px] border border-white/85 bg-white p-6 vc-shadow-soft sm:flex-row sm:items-center"
+                >
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl vc-gradient font-mono text-[20px] font-semibold tracking-tight text-[#111111]">
+                    {member.initials}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-[19px] font-medium tracking-[-0.015em] text-[#111111]">
+                          {member.name}
+                        </h3>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E6266]">
+                          {member.role}
+                        </p>
+                      </div>
+                      <a
+                        href={member.linkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3 py-1 text-[11.5px] font-medium text-[#111111] transition-colors hover:border-[#111111] hover:bg-white"
+                      >
+                        <span>LinkedIn</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                    <p className="mt-2.5 text-[14px] font-light leading-relaxed text-[#5E6266]">
+                      {member.bio}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <MicroBadge className="bg-white">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                03 / Recognition &amp; Milestones
+              </span>
+            </MicroBadge>
+            <h2 className="mt-4 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
+              Verified credentials.
+            </h2>
+
+            <ul className="mt-6 space-y-2.5">
+              {COMPANY_MILESTONES.map((milestone) => (
+                <li
+                  key={milestone}
+                  className="flex items-center gap-3.5 rounded-[18px] border border-white/85 bg-white px-5 py-3.5 text-[14px] font-medium text-[#111111] vc-shadow-soft"
+                >
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[#C6FC9D]">
+                    <Award className="h-4 w-4 stroke-[1.75]" />
+                  </span>
+                  <span>{milestone}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Brand Themes */}
+      <section className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#EFEFEF] pb-6 sm:flex-row sm:items-end">
+          <div>
+            <MicroBadge>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                04 / Design Philosophy
               </span>
             </MicroBadge>
             <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
@@ -130,7 +242,7 @@ export default function AboutPage() {
           {BRAND_THEMES.map((theme, idx) => (
             <FadeInUp key={theme.number} delay={idx * 0.06}>
               <TiltCard maxTilt={5} glare className="h-full rounded-[24px]">
-                <div className="flex h-full flex-col rounded-[24px] border border-white/80 bg-white p-7 vc-shadow-soft">
+                <div className="flex h-full flex-col rounded-[24px] border border-[#E8EBEB] bg-[#FAFAFA] p-7">
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] font-mono text-[10.5px] font-medium text-white">
                     {theme.number}
                   </span>
@@ -149,7 +261,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Dark contrast section from homepage system */}
       <WhyAzentrix />
 
       {/* Delivery Approach */}
@@ -158,7 +269,7 @@ export default function AboutPage() {
           <div>
             <MicroBadge>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                03 / How We Work
+                05 / How We Work
               </span>
             </MicroBadge>
             <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
@@ -166,7 +277,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <SplitPillButton
-            label="View Conceptual Work"
+            label="View Solution Blueprints"
             href="/portfolio"
             variant="light"
             accentArrow
@@ -203,23 +314,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Honest Transparency & CTA Band */}
+      {/* Bottom CTA */}
       <FadeInUp>
         <section className="flex flex-col items-start justify-between gap-6 rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-10 vc-shadow-soft sm:flex-row sm:items-center sm:rounded-[32px] sm:px-10 md:px-14">
           <div className="max-w-2xl">
-            <MicroBadge variant="gradient">Transparent Scope</MicroBadge>
+            <MicroBadge variant="gradient">Start a Conversation</MicroBadge>
             <h2 className="mt-3 text-[21px] font-normal tracking-[-0.02em] text-[#111111]">
-              Ready to discuss your digital ecosystem?
+              Ready to build your digital ecosystem?
             </h2>
             <p className="mt-1.5 text-[14px] font-light leading-relaxed text-[#5E6266]">
-              Verified company milestones and leadership profiles will be
-              published once confirmed. In the meantime, explore our services or
-              start an engineering conversation directly.
+              Reach out to {SITE_INFO.businessEmail} or share your project brief
+              directly. We reply {SITE_INFO.responseTime.toLowerCase()}.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <SplitPillButton label="Contact Us" href="/contact" variant="dark" />
-          </div>
+          <SplitPillButton label="Start a Project" href="/contact" variant="dark" />
         </section>
       </FadeInUp>
     </div>

@@ -78,7 +78,7 @@ export function AiModelWorkbenchMockup({
           </span>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#5E6266]">
-          Conceptual Preview
+          R&amp;D Prototype
         </span>
       </div>
 
@@ -143,7 +143,7 @@ export function AiModelWorkbenchMockup({
         <div className="mt-4 border-t border-[#EFEFEF] pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#5E6266]">
             <span>{currentStage.spec}</span>
-            <span className="text-[#7A7E82]">Conceptual · No live data</span>
+            <span className="text-[#7A7E82]">Solution Blueprint</span>
           </div>
           <div className="mt-2.5 grid grid-cols-12 gap-1.5">
             {HISTOGRAM_HEIGHTS.map((h, i) => {
@@ -227,7 +227,7 @@ export function CybersecurityPostureMockup() {
           </span>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#5E6266]">
-          Conceptual Preview
+          R&amp;D Prototype
         </span>
       </div>
 
@@ -357,7 +357,7 @@ export function ConsentGovernanceMockup() {
           </span>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#5E6266]">
-          Conceptual Preview
+          R&amp;D Prototype
         </span>
       </div>
 

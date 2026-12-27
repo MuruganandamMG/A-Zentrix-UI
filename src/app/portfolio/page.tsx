@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import {
-  ApertureReveal,
-  SplitEdge,
-} from "@/app/_components/RouteMotion";
+import { ApertureReveal, SplitEdge } from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { PortfolioShowcase } from "@/components/sections/PortfolioShowcase";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Portfolio & Solution Blueprints",
   description:
-    "Conceptual visual demonstrations across analytics, DPDP consent interfaces, AI pipelines, cybersecurity posture views, and digital ecosystem architectures.",
+    "Solution Blueprints and internal R&D prototypes across analytics, DPDP consent interfaces, AI pipelines, cybersecurity posture views, and cloud architectures.",
 };
 
 export default function PortfolioPage() {
@@ -18,9 +15,9 @@ export default function PortfolioPage() {
     <div className="space-y-4 sm:space-y-5 lg:space-y-6">
       <PageHero
         eyebrow="Portfolio"
-        title="Conceptual visual demonstrations."
-        highlightWord="Conceptual"
-        description="Every interface, interactive mockup, and architectural preview on this page is a conceptual demonstration — no fictional clients or unverified completed projects."
+        title="Solution blueprints & internal R&D."
+        highlightWord="blueprints"
+        description="Reference architectures and working prototypes engineered by A Zentrix across AI systems, DPDP privacy interfaces, cloud infrastructure, and security controls."
       />
 
       <ApertureReveal>
@@ -36,11 +33,11 @@ export default function PortfolioPage() {
               </span>
             </MicroBadge>
             <h2 className="mt-3 text-[21px] font-normal tracking-[-0.02em] text-[#111111]">
-              See the capabilities and stack behind these concepts.
+              Explore the capabilities and production stack behind these builds.
             </h2>
             <p className="mt-1.5 text-[14px] font-light text-[#5E6266]">
-              Review our core service areas or inspect the interactive
-              technology map.
+              Review our core service areas or inspect our full technology
+              specification.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

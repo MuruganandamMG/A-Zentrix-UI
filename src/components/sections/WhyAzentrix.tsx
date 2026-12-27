@@ -38,7 +38,7 @@ export function WhyAzentrix() {
         <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
           <div>
             <span className="inline-flex items-center rounded-full border border-white/16 bg-white/8 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#C6FC9D]">
-              05 / Why A-Zentrix
+              05 / Why A Zentrix
             </span>
             <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-white sm:text-[36px]">
               Intelligence, Engineered.

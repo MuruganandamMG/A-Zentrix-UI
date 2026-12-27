@@ -59,8 +59,8 @@ export function PortfolioShowcase() {
               </span>
             </div>
             <p className="mt-1.5 text-[14px] font-light text-[#5E6266]">
-              Every item below is a conceptual demonstration — zero invented
-              client records.
+              Explore reference Solution Blueprints and internal R&amp;D
+              prototypes built by A Zentrix.
             </p>
           </div>
 
@@ -260,7 +260,7 @@ export function PortfolioShowcase() {
                               onClick={() => openEnquiry(item.title)}
                               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3.5 py-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-white"
                             >
-                              <span>Enquire about concept</span>
+                              <span>Start a Project</span>
                               <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
                             </button>
                           </div>
@@ -282,7 +282,7 @@ export function PortfolioShowcase() {
             <div>
               <MicroBadge className="bg-white/90">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                  Workbench Preview
+                  Solution Blueprint
                 </span>
               </MicroBadge>
               <h2 className="mt-3 text-[26px] font-normal tracking-[-0.025em] text-[#111111] sm:text-[32px]">
@@ -298,24 +298,24 @@ export function PortfolioShowcase() {
         </section>
       </FadeInUp>
 
-      {/* Honest Verified Case Studies Callout */}
+      {/* Custom Solution Callout */}
       <FadeInUp>
         <section className="flex flex-col items-start justify-between gap-6 rounded-[28px] border border-white/80 bg-white px-6 py-10 vc-shadow-soft sm:flex-row sm:items-center sm:rounded-[32px] sm:px-10 md:px-14">
           <div>
-            <MicroBadge variant="gradient">Verified Case Studies</MicroBadge>
+            <MicroBadge variant="gradient">Custom Engineering</MicroBadge>
             <h2 className="mt-3 text-[22px] font-normal tracking-[-0.02em] text-[#111111]">
-              Approved client work pending confirmation.
+              Need a blueprint tailored to your workflow?
             </h2>
             <p className="mt-1.5 max-w-xl text-[14px] font-light text-[#5E6266]">
-              Confirmed client project summaries can be published here once
-              approved for release.
+              We scope every engagement as a Custom Quote—starting with a focused
+              Discovery &amp; Architecture Sprint or end-to-end build.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <SplitPillButton
-              label="Discuss an Initiative"
+              label="Start a Project"
               variant="dark"
-              onClick={() => openEnquiry("Portfolio Enquiry")}
+              onClick={() => openEnquiry("Start a Project")}
             />
             <SplitPillButton
               label="Contact Page"

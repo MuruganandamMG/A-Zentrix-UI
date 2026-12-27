@@ -19,7 +19,7 @@ import { ConsentGovernanceMockup } from "@/components/visuals/ProductMockups";
 import { PORTFOLIO_PREVIEWS } from "@/data/homepage";
 
 const FEATURED_TABS = [
-  { id: "all", label: "All Concepts" },
+  { id: "all", label: "All Blueprints" },
   { id: "privacy-consent-concept", label: "Privacy & DPDP" },
   { id: "intelligence-analytics-concept", label: "AI & Analytics" },
   { id: "custom-platform-concept", label: "Software & Cloud" },
@@ -59,22 +59,22 @@ export function FeaturedPortfolio() {
           <div className="max-w-xl">
             <MicroBadge className="bg-white/90">
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                03 / Conceptual Portfolio
+                03 / Solution Blueprints
               </span>
             </MicroBadge>
             <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.028em] text-[#111111] sm:text-[36px]">
-              Visual demonstrations &amp;{" "}
-              <GradientHighlight variant="pill">system concepts.</GradientHighlight>
+              Solution blueprints &amp;{" "}
+              <GradientHighlight variant="pill">R&amp;D prototypes.</GradientHighlight>
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-3 lg:items-end">
             <p className="text-[12.5px] font-normal text-[#5E6266]">
-              All items below are conceptual demonstrations — not completed
-              client projects.
+              Reference architectures and internal R&amp;D prototypes engineered
+              by A Zentrix.
             </p>
             <SplitPillButton
-              label="Explore Portfolio Showcase"
+              label="Explore Portfolio"
               href="/portfolio"
               variant="dark"
               size="sm"
@@ -119,7 +119,7 @@ export function FeaturedPortfolio() {
           </div>
 
           <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] tabular-nums text-[#5E6266]">
-            {visiblePreviews.length} of {orderedPreviews.length} concepts
+            {visiblePreviews.length} of {orderedPreviews.length} blueprints
           </span>
         </div>
 
@@ -229,7 +229,7 @@ export function FeaturedPortfolio() {
                                 href="/portfolio"
                                 className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#111111] transition-colors hover:text-[#252525]"
                               >
-                                <span>Inspect in Showcase</span>
+                                <span>Inspect Blueprint</span>
                                 <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
                               </Link>
                               <button
@@ -237,7 +237,7 @@ export function FeaturedPortfolio() {
                                 onClick={() => openEnquiry(item.title)}
                                 className="cursor-pointer rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-3.5 py-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD] hover:bg-white"
                               >
-                                Discuss Concept
+                                Start a Project
                               </button>
                             </div>
                           </div>

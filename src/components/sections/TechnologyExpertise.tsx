@@ -1,80 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Layers } from "lucide-react";
-import { useSiteShell } from "@/components/layout/SiteShell";
+import { useState } from "react";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
-import { TECH_ICONS, TechStackModal } from "@/components/ui/TechStackModal";
 import { TiltCard } from "@/components/ui/TiltCard";
-import {
-  EXPERTISE_DOMAINS,
-  TECH_STACK_CATEGORIES,
-  type TechStackCategoryId,
-} from "@/data/homepage";
-
-const DOMAIN_STACK_MAP: Record<string, TechStackCategoryId> = {
-  "01": "ai-genai",
-  "02": "frameworks-web",
-  "03": "database-infra",
-};
+import { EXPERTISE_DOMAINS } from "@/data/homepage";
 
 export function TechnologyExpertise({
   showCta = true,
 }: {
   showCta?: boolean;
 }) {
-  const { openEnquiry } = useSiteShell();
-  const prefersReducedMotion = Boolean(useReducedMotion());
   const [selectedDomain, setSelectedDomain] = useState<string>("01");
-  const [activeStackId, setActiveStackId] =
-    useState<TechStackCategoryId>("ai-genai");
-  const [modalId, setModalId] = useState<TechStackCategoryId | null>(null);
-
-  const stackTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const closeModal = useCallback(() => setModalId(null), []);
-
-  const activeStack =
-    TECH_STACK_CATEGORIES.find((c) => c.id === activeStackId) ??
-    TECH_STACK_CATEGORIES[0];
-  const modalCategory = modalId
-    ? (TECH_STACK_CATEGORIES.find((c) => c.id === modalId) ?? null)
-    : null;
 
   const handleSelectDomain = (domainNumber: string) => {
     setSelectedDomain(domainNumber);
-    const mappedStack = DOMAIN_STACK_MAP[domainNumber];
-    if (mappedStack) {
-      setActiveStackId(mappedStack);
-    }
-  };
-
-  const handleStackTabKeyDown = (
-    event: KeyboardEvent<HTMLButtonElement>,
-    idx: number,
-  ) => {
-    const count = TECH_STACK_CATEGORIES.length;
-    let nextIdx: number | null = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIdx = (idx + 1) % count;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIdx = (idx - 1 + count) % count;
-    }
-    if (nextIdx !== null) {
-      event.preventDefault();
-      const nextCat = TECH_STACK_CATEGORIES[nextIdx];
-      setActiveStackId(nextCat.id);
-      stackTabRefs.current[nextIdx]?.focus();
-    }
   };
 
   return (
-    <>
-      <section
-        id="technology"
-        className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
-      >
+    <section
+      id="technology"
+      className="rounded-[28px] border border-white/80 bg-white px-6 py-12 vc-shadow-soft sm:rounded-[32px] sm:px-10 sm:py-16 md:px-14"
+    >
         <div className="flex flex-col justify-between gap-6 border-b border-[#EFEFEF] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <MicroBadge>
@@ -186,121 +133,6 @@ export function TechnologyExpertise({
             );
           })}
         </div>
-
-        {/* Connected Tech Stack Explorer & Modal Trigger Panel */}
-        <div className="mt-8 overflow-hidden rounded-[24px] border border-[#E4E7EA] bg-[#F8FAFA] p-5 sm:p-7">
-          <div className="flex flex-col gap-4 border-b border-[#E6E9EC] pb-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full vc-gradient text-[#111111]">
-                <Layers className="h-4 w-4 stroke-[1.75]" />
-              </span>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5E6266]">
-                  Connected Stack Explorer
-                </p>
-                <p className="text-[14px] font-medium text-[#111111]">
-                  Select a category to inspect tools or open the full stack tree
-                </p>
-              </div>
-            </div>
-
-            <div
-              className="flex flex-wrap gap-2"
-              role="tablist"
-              aria-label="Technology stack categories"
-            >
-              {TECH_STACK_CATEGORIES.map((category, idx) => {
-                const isActive = category.id === activeStack.id;
-                return (
-                  <button
-                    key={category.id}
-                    ref={(el) => {
-                      stackTabRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveStackId(category.id)}
-                    onKeyDown={(e) => handleStackTabKeyDown(e, idx)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] ${
-                      isActive
-                        ? "border-[#111111] bg-[#111111] text-white shadow-[0_8px_20px_-8px_rgba(17,17,17,0.38)]"
-                        : "border-[#E4E4E4] bg-white text-[#252525] hover:border-[#C5EFBD]"
-                    }`}
-                  >
-                    <span>{category.label}</span>
-                    <span
-                      className={`ml-1.5 font-mono text-[10px] ${
-                        isActive ? "text-[#C6FC9D]" : "text-[#7A7E82]"
-                      }`}
-                    >
-                      ({category.items.length})
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStack.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="pt-5"
-            >
-              <div className="flex flex-wrap gap-2">
-                {activeStack.items.map((item) => {
-                  const Icon = TECH_ICONS[item.icon];
-                  return (
-                    <button
-                      key={item.name}
-                      type="button"
-                      onClick={() => setModalId(activeStack.id)}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4E4E4] bg-white px-3 py-1.5 text-[12px] text-[#111111] transition-all duration-150 hover:border-[#C5EFBD] hover:shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
-                    >
-                      <Icon
-                        className="h-3.5 w-3.5 shrink-0 stroke-[1.75]"
-                        style={{ color: item.accent }}
-                      />
-                      <span>{item.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E9EC] pt-4">
-                <span className="font-mono text-[10.5px] text-[#5E6266]">
-                  Showing {activeStack.items.length} technologies in{" "}
-                  <strong className="font-medium text-[#111111]">
-                    {activeStack.label}
-                  </strong>
-                </span>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => openEnquiry(`Technology: ${activeStack.label}`)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
-                  >
-                    <span>Discuss Stack</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                  <SplitPillButton
-                    label={`Inspect ${activeStack.label}`}
-                    size="sm"
-                    variant="dark"
-                    onClick={() => setModalId(activeStack.id)}
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      <TechStackModal category={modalCategory} onClose={closeModal} />
-    </>
+    </section>
   );
 }

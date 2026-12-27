@@ -1,44 +1,42 @@
 import type { Metadata } from "next";
 import { BookOpen, Cpu, ShieldCheck } from "lucide-react";
-import {
-  DarkElevation,
-  HairlineSweep,
-} from "@/app/_components/RouteMotion";
+import { DarkElevation, HairlineSweep } from "@/app/_components/RouteMotion";
 import { PageHero } from "@/components/layout/PageHero";
 import { FeaturedInsights } from "@/components/sections/FeaturedInsights";
 import { MicroBadge, SplitPillButton } from "@/components/ui/Primitives";
 import { FadeInUp } from "@/components/ui/RevealText";
+import { INSIGHT_TOPICS } from "@/data/homepage";
 
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Technical briefings and engineering perspectives on DPDP readiness, applied AI workflows, and maintainable data architectures.",
+    "Executive briefings and engineering perspectives from the A Zentrix Engineering Team on Enterprise AI, Agentic AI, LLMs, RAG, automation, and DPDP privacy engineering.",
 };
 
 const BRIEFING_TOPICS = [
   {
     index: "01",
-    topic: "Digital Architecture",
-    headline: "Unified platform boundaries over fragmented point tools.",
+    topic: "Enterprise & Agentic AI",
+    headline: "Unified AI architecture over fragmented point tools.",
     takeaway:
-      "Designing clean API contracts and shared cloud foundations early prevents integration debt as automation grows.",
+      "Designing clean API contracts, RAG grounding, and shared cloud foundations early prevents integration debt as automation grows.",
     href: "/services",
     cta: "View Software & Cloud",
     Icon: BookOpen,
   },
   {
     index: "02",
-    topic: "Intelligence Visualized",
+    topic: "AI Product Engineering",
     headline: "Calm operational views tied to real decisions.",
     takeaway:
       "AI-powered analytics works best when interfaces surface high-signal metrics without overwhelming operators.",
     href: "/portfolio",
-    cta: "Explore Analytics Concepts",
+    cta: "Explore Blueprints",
     Icon: Cpu,
   },
   {
     index: "03",
-    topic: "Privacy Technology",
+    topic: "Privacy & AI Security",
     headline: "Plain-language consent & preference engineering.",
     takeaway:
       "DPDP-aligned interface patterns support user transparency and auditability alongside formal legal counsel.",
@@ -53,10 +51,27 @@ export default function InsightsPage() {
     <div className="space-y-4 sm:space-y-5 lg:space-y-6">
       <PageHero
         eyebrow="Insights & Briefings"
-        title="Engineering perspectives on AI, data, software, and privacy."
-        highlightWord="perspectives"
-        description="Concise technical notes and architectural briefings from A-Zentrix. Expand any card below to read key takeaways."
+        title="Executive briefings on AI, software, and privacy."
+        highlightWord="briefings"
+        description="Concise technical notes authored by the A Zentrix Engineering Team. Expand any card below to read key takeaways."
       />
+
+      {/* Core Coverage Topics */}
+      <section className="rounded-[28px] border border-white/80 bg-[#F3F5F5] px-6 py-7 vc-shadow-soft sm:rounded-[32px] sm:px-10 md:px-14">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5E6266]">
+          Topics We Cover
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {INSIGHT_TOPICS.map((topic) => (
+            <span
+              key={topic}
+              className="rounded-full border border-white/90 bg-white px-3.5 py-1.5 text-[12.5px] text-[#111111] shadow-[0_2px_8px_-4px_rgba(17,17,17,0.08)]"
+            >
+              {topic}
+            </span>
+          ))}
+        </div>
+      </section>
 
       <FeaturedInsights showCta={false} />
 
@@ -77,8 +92,8 @@ export default function InsightsPage() {
               </h2>
             </div>
             <p className="max-w-sm text-[13.5px] font-light text-white/70">
-              Each perspective maps directly to the systems and conceptual
-              demonstrations across A-Zentrix.
+              Each perspective maps directly to the systems and Solution
+              Blueprints engineered at A Zentrix.
             </p>
           </div>
 
@@ -133,12 +148,12 @@ export default function InsightsPage() {
               Want to explore any of these topics for your team?
             </h2>
             <p className="mt-1.5 text-[14px] font-light text-[#5E6266]">
-              Reach out with your technical questions across AI, data
-              architecture, custom software, or DPDP readiness.
+              Reach out with your technical questions across AI, software
+              architecture, automation, or DPDP readiness.
             </p>
           </div>
           <SplitPillButton
-            label="Contact A-Zentrix"
+            label="Start a Project"
             href="/contact"
             variant="dark"
           />

@@ -121,11 +121,11 @@ export function ConceptualDashboard() {
             <Terminal className="h-3.5 w-3.5 stroke-[1.75]" />
           </span>
           <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#111111]">
-            AZENTRIX WORKBENCH
+            A ZENTRIX WORKBENCH
           </span>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded-full border border-[#E4E4E4] bg-white px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#5E6266]">
-          Conceptual Preview
+          Solution Blueprint
         </span>
       </div>
 
@@ -383,7 +383,7 @@ export function ConceptualDashboard() {
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEFEF] pt-3 font-mono text-[10px] text-[#5E6266]">
             <span>SYS-SPEC · ENTERPRISE ARCHITECTURE VIEW</span>
-            <span>NO LIVE TELEMETRY · CONCEPTUAL INTERFACE</span>
+            <span>SOLUTION BLUEPRINT · REFERENCE WORKFLOW</span>
           </div>
         </div>
       </div>

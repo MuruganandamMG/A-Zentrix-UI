@@ -64,7 +64,7 @@ function HeroMarqueeTile({
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-[#C6FC9D]"
           />
-          Conceptual Preview
+          {card.tag}
         </span>
 
         <button
@@ -155,17 +155,17 @@ export function HeroSection() {
               href="/portfolio"
             />
             <SplitPillButton
-              label="Discuss a Project"
+              label="Start a Project"
               variant="light"
               accentArrow
-              onClick={() => openEnquiry("Hero CTA")}
+              onClick={() => openEnquiry("Start a Project")}
             />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7">
             <IconOrbTrio size="sm" />
             <span className="rounded-full border border-white/60 bg-white/50 px-3 py-1 text-[12px] font-normal text-[#111111]/82 backdrop-blur-sm">
-              Conceptual showcase · Zero fabricated clients or metrics
+              MSME Udyam · Startup India · StartupTN Registered
             </span>
           </div>
         </motion.div>

@@ -49,9 +49,9 @@ export default function TechnologyPage() {
     <div className="space-y-4 sm:space-y-5 lg:space-y-6">
       <PageHero
         eyebrow="Technology & Expertise"
-        title="Structured capability domains."
+        title="Production stack & capability domains."
         highlightWord="domains."
-        description="Interactive architecture reel and engineering principles spanning A-Zentrix's core disciplines — concise, modular, and built to work together."
+        description="Interactive stack specification and engineering principles powering A Zentrix systems across AI, web platforms, cloud infrastructure, and privacy engineering."
       />
 
       <MarqueeBand />

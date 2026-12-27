@@ -2,27 +2,62 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  RotateCcw,
+} from "lucide-react";
 import { useSiteShell } from "@/components/layout/SiteShell";
 import { DynamicGradientWaveShader } from "@/components/three/ClientScenes";
 import { ContourPattern, SplitPillButton } from "@/components/ui/Primitives";
 import { FadeInUp } from "@/components/ui/RevealText";
-import { AZENTRIX_IMAGES, ENQUIRY_AREAS } from "@/data/homepage";
+import {
+  AZENTRIX_IMAGES,
+  buildEnquiryMailtoUrl,
+  ENQUIRY_AREAS,
+  SITE_INFO,
+} from "@/data/homepage";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function BusinessEnquiryCta() {
   const { openEnquiry } = useSiteShell();
-  const [prepared, setPrepared] = useState(false);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [scope, setScope] = useState<string>(ENQUIRY_AREAS[0]);
   const [notes, setNotes] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [mailtoUrl, setMailtoUrl] = useState<string | null>(null);
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const emailRef = useRef<HTMLInputElement | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setPrepared(true);
+    if (name.trim().length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
+      nameRef.current?.focus();
+      return;
+    }
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError("Please enter a valid work email address.");
+      emailRef.current?.focus();
+      return;
+    }
+
+    setError(null);
+    const url = buildEnquiryMailtoUrl({
+      name,
+      organization,
+      email,
+      scope,
+      notes,
+    });
+    setMailtoUrl(url);
+    window.location.href = url;
   }
 
   return (
@@ -31,7 +66,6 @@ export function BusinessEnquiryCta() {
       className="overflow-hidden rounded-[28px] border border-white/80 bg-white vc-shadow-soft sm:rounded-[32px]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* High-contrast dark + luminous gradient left panel */}
         <FadeInUp className="relative flex flex-col justify-between overflow-hidden bg-[#0C0D0E] text-white lg:col-span-5">
           <DynamicGradientWaveShader
             variant="pro"
@@ -52,20 +86,30 @@ export function BusinessEnquiryCta() {
               07 / Business Enquiry
             </span>
             <h2 className="mt-4 text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-              Start a conversation with{" "}
+              Start a project with{" "}
               <span className="whitespace-nowrap bg-[linear-gradient(90deg,#C6FC9D_0%,#C5EFBD_50%,#C3DBEC_100%)] bg-clip-text text-transparent">
-                A-Zentrix.
+                {SITE_INFO.name}.
               </span>
             </h2>
             <p className="mt-3 text-[14px] font-light leading-relaxed text-white/75">
               Share your goals across AI, software engineering, automation,
               analytics, cloud, cybersecurity, or DPDP-aligned privacy
-              technology.
+              technology. We respond {SITE_INFO.responseTime.toLowerCase()}.
             </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-[12.5px] text-white/80">
+              <Mail className="h-3.5 w-3.5 text-[#C6FC9D]" />
+              <a
+                href={`mailto:${SITE_INFO.businessEmail}`}
+                className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-[#C6FC9D]"
+              >
+                {SITE_INFO.businessEmail}
+              </a>
+            </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <SplitPillButton
-                label="Open Quick Enquiry"
+                label="Start a Project"
                 variant="light"
                 accentArrow
                 size="sm"
@@ -94,11 +138,11 @@ export function BusinessEnquiryCta() {
           </div>
         </FadeInUp>
 
-        {/* Form column */}
         <FadeInUp delay={0.06} className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-          {prepared ? (
+          {mailtoUrl ? (
             <div
               role="status"
+              aria-live="polite"
               className="flex h-full flex-col justify-center rounded-[24px] border border-[#E4E4E4] bg-[#F3F5F5] p-8"
             >
               <div className="flex items-center gap-3 text-[#111111]">
@@ -106,34 +150,51 @@ export function BusinessEnquiryCta() {
                   <CheckCircle2 className="h-4.5 w-4.5 stroke-[2]" />
                 </span>
                 <h3 className="text-[19px] font-medium tracking-[-0.015em]">
-                  Enquiry draft ready
+                  Email Draft Ready
                 </h3>
               </div>
               <p className="mt-3 text-[14px] font-light leading-relaxed text-[#252525]">
-                Thank you, <span className="font-medium">{name}</span>. Your
-                enquiry regarding <span className="font-medium">{scope}</span>{" "}
-                has been captured in this preview. Live delivery is not yet
-                wired to a backend email service—please configure your verified
-                contact endpoint before publishing.
+                Your default email client has been opened with your enquiry for{" "}
+                <span className="font-medium">{scope}</span> addressed to{" "}
+                <span className="font-medium">{SITE_INFO.businessEmail}</span>.
+                If it didn&apos;t open automatically, click the button below.
               </p>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={mailtoUrl}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#252525]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#C6FC9D]" />
+                  <span>Open Email Client</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => {
-                    setPrepared(false);
+                    setMailtoUrl(null);
                     setName("");
                     setOrganization("");
                     setEmail("");
                     setNotes("");
                   }}
-                  className="cursor-pointer rounded-full border border-[#E4E4E4] bg-white px-5 py-2.5 text-[13px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-white px-5 py-2.5 text-[13px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD]"
                 >
-                  Clear draft
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>New Enquiry</span>
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {error && (
+                <p
+                  role="alert"
+                  className="flex items-center gap-2 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-2.5 text-[12.5px] text-[#B91C1C]"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>{error}</span>
+                </p>
+              )}
+
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -143,11 +204,15 @@ export function BusinessEnquiryCta() {
                     Full Name *
                   </label>
                   <input
+                    ref={nameRef}
                     id="enquiry-name"
                     type="text"
                     required
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (error) setError(null);
+                    }}
                     placeholder="Your name"
                     className="mt-1.5 w-full rounded-2xl border border-[#E4E4E4] bg-[#F7F8F8] px-4 py-3 text-[14px] text-[#111111] placeholder:text-[#7A7E82] transition-colors focus:border-[#111111] focus:bg-white"
                   />
@@ -180,11 +245,15 @@ export function BusinessEnquiryCta() {
                     Work Email *
                   </label>
                   <input
+                    ref={emailRef}
                     id="enquiry-email"
                     type="email"
                     required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
                     placeholder="name@company.com"
                     className="mt-1.5 w-full rounded-2xl border border-[#E4E4E4] bg-[#F7F8F8] px-4 py-3 text-[14px] text-[#111111] placeholder:text-[#7A7E82] transition-colors focus:border-[#111111] focus:bg-white"
                   />
@@ -231,13 +300,17 @@ export function BusinessEnquiryCta() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <p className="text-[12px] font-normal text-[#5E6266]">
-                  Preview form — connect backend email service before launch.
+                  Opens your email client addressed to{" "}
+                  <span className="font-medium text-[#111111]">
+                    {SITE_INFO.businessEmail}
+                  </span>
+                  .
                 </p>
                 <button
                   type="submit"
                   className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#080808] py-1.5 pl-5 pr-1.5 text-[13px] font-normal text-white vc-shadow-soft transition-colors hover:bg-[#1a1a1a]"
                 >
-                  <span>Prepare Enquiry</span>
+                  <span>Proceed</span>
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:scale-105">
                     <ArrowUpRight className="h-4 w-4 stroke-[1.75]" />
                   </span>

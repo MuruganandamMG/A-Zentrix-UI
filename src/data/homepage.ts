@@ -54,6 +54,9 @@ export interface InsightItem {
   category: string;
   title: string;
   summary: string;
+  author: string;
+  date: string;
+  readTime: string;
   image: string;
   imageAlt: string;
   keyPoints: string[];
@@ -68,17 +71,23 @@ export interface HeroMarqueeCard {
   heightClass: string;
 }
 
-export interface EcosystemNode {
-  id: string;
-  number: string;
-  shortLabel: string;
+export interface LeadershipMember {
+  name: string;
+  role: string;
+  initials: string;
+  bio: string;
+  linkedIn: string;
+}
+
+export interface EngagementModel {
+  index: string;
   title: string;
-  category: string;
-  summary: string;
-  highlights: string[];
-  /** Desktop orbital position percentage inside the showcase frame */
-  leftPct: number;
-  topPct: number;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export type PortfolioCategoryId =
@@ -107,6 +116,136 @@ export interface PortfolioShowcaseItem {
   spanFull?: boolean;
 }
 
+export const SITE_INFO = {
+  name: "A Zentrix",
+  legalEntity: "MSME Udyam Registered Enterprise",
+  domain: "https://azentrix.app",
+  domainLabel: "azentrix.app",
+  foundedYear: 2024,
+  tagline: "Engineering Tomorrow's Technology Today",
+  subTagline: "Intelligence, Engineered.",
+  businessEmail: "hr@azentrix.app",
+  privacyEmail: "ceo@azentrix.app",
+  businessHours: "Monday–Friday, 9:30 AM – 6:30 PM IST",
+  responseTime: "Within 1 business day",
+  linkedIn: "https://www.linkedin.com/company/a-zentrix/",
+  jurisdiction: "Tamil Nadu, Republic of India",
+  bio: "A Zentrix is an AI engineering company focused on designing intelligent software systems, enterprise automation, and privacy-first technology solutions. We help startups, businesses, and organizations leverage Artificial Intelligence to improve operations, automate workflows, and build scalable digital products. Our engineering approach combines modern software architecture with practical AI to deliver reliable, production-ready solutions.",
+  mission:
+    "To engineer intelligent technology that solves real-world business problems through AI, automation, and modern software engineering.",
+  vision:
+    "To become a globally recognized AI engineering company building the next generation of intelligent digital infrastructure.",
+  pricingNote: "Custom Quote — scoped transparently to your goals and architecture.",
+} as const;
+
+export const LEADERSHIP: readonly LeadershipMember[] = [
+  {
+    name: "Mohamed Arfeen A S",
+    role: "Founder & CEO",
+    initials: "MA",
+    bio: "AI Engineer focused on enterprise AI systems, intelligent automation, and scalable software architecture.",
+    linkedIn: "https://linkedin.com/in/asmohamedarfeen",
+  },
+];
+
+export const COMPANY_MILESTONES: readonly string[] = [
+  "MSME Udyam Registered Enterprise",
+  "Startup India Recognized Startup",
+  "StartupTN Registered Startup",
+  "Founded in 2024",
+  "Focused on Enterprise AI Engineering",
+];
+
+export const ENGAGEMENT_MODELS: readonly EngagementModel[] = [
+  {
+    index: "01",
+    title: "Fixed-scope Project Delivery",
+    description:
+      "Clear milestones, architecture deliverables, and agreed timelines for well-defined builds.",
+  },
+  {
+    index: "02",
+    title: "Discovery & Architecture Sprint",
+    description:
+      "Focused blueprint phase mapping workflows, data boundaries, AI feasibility, and system design.",
+  },
+  {
+    index: "03",
+    title: "Dedicated Monthly Retainer",
+    description:
+      "Continuous engineering velocity for teams scaling AI features, automation, and product systems.",
+  },
+  {
+    index: "04",
+    title: "Technical Advisory & Consulting",
+    description:
+      "Senior architecture reviews, AI strategy guidance, and DPDP privacy-engineering direction.",
+  },
+  {
+    index: "05",
+    title: "Ongoing Maintenance & Support",
+    description:
+      "Proactive monitoring, optimization, dependency updates, and reliable post-deployment care.",
+  },
+];
+
+export const TARGET_INDUSTRIES: readonly string[] = [
+  "Startups",
+  "Small & Medium Businesses",
+  "SaaS Companies",
+  "Healthcare",
+  "FinTech",
+  "EdTech",
+  "Manufacturing",
+  "Enterprise Digital Transformation",
+];
+
+export const SERVICE_FAQS: readonly FaqItem[] = [
+  {
+    question: "How long does a typical AI project take?",
+    answer:
+      "A Discovery & Architecture Sprint typically runs 1–2 weeks. Focused automation or RAG prototypes take 3–5 weeks, while production enterprise AI platforms are scoped into phased milestones—usually 6–12+ weeks depending on integrations and data readiness.",
+  },
+  {
+    question: "Can you integrate AI into our existing software?",
+    answer:
+      "Yes. We design modular API boundaries and workflow connectors so LLM agents, retrieval pipelines, or predictive models integrate cleanly into your existing web platforms, databases, and operational tools without disruptive rewrites.",
+  },
+  {
+    question: "Do you sign NDAs before discussions?",
+    answer:
+      "Yes. We are happy to sign a mutual Non-Disclosure Agreement before reviewing confidential workflows, proprietary datasets, or internal architecture documents.",
+  },
+  {
+    question: "What industries do you specialize in?",
+    answer:
+      "We partner with Startups, Small & Medium Businesses, SaaS Companies, Healthcare, FinTech, EdTech, Manufacturing, and organizations leading Enterprise Digital Transformation.",
+  },
+  {
+    question: "Do you provide ongoing support after deployment?",
+    answer:
+      "Yes. Beyond launch, we offer Ongoing Maintenance & Support and Dedicated Monthly Retainers covering monitoring, prompt/model evaluation, infrastructure updates, and feature iteration.",
+  },
+  {
+    question: "Can you build custom AI solutions from scratch?",
+    answer:
+      "Yes. We architect end-to-end systems—from data pipelines and backend APIs to cloud deployment, security controls, and user-facing interfaces—tailored to your exact business workflow.",
+  },
+];
+
+export const INSIGHT_TOPICS: readonly string[] = [
+  "Enterprise AI",
+  "Agentic AI",
+  "Large Language Models",
+  "AI Automation",
+  "Retrieval-Augmented Generation",
+  "Privacy Engineering",
+  "DPDP Compliance",
+  "AI Security",
+  "Modern Software Architecture",
+  "AI Product Engineering",
+];
+
 export const AZENTRIX_IMAGES = {
   logo: "/brand/azentrix-logo.png",
   digitalArchitecture: "/images/editorial/digital-architecture.jpg",
@@ -118,7 +257,7 @@ export const AZENTRIX_IMAGES = {
 } as const;
 
 export const HERO_TAGS = [
-  "AI & ML",
+  "Enterprise AI",
   "Digital Ecosystems",
   "Privacy Technology",
 ] as const;
@@ -150,10 +289,6 @@ export const BRAND_THEMES: BrandTheme[] = [
   },
 ];
 
-/**
- * Six verified core service areas from azentrix.app, plus
- * Privacy Technology & DPDP Compliance Support (explicitly confirmed direction).
- */
 export const SERVICES: ServiceItem[] = [
   {
     id: "ai-machine-learning",
@@ -161,7 +296,7 @@ export const SERVICES: ServiceItem[] = [
     title: "AI & Machine Learning",
     category: "Core Capability",
     summary:
-      "Predictive models and intelligent systems designed to modernize workflows and support operational decisions.",
+      "Predictive models, agentic workflows, and intelligent systems designed to modernize operations and support reliable decisions.",
     highlights: [
       "Predictive modelling",
       "Intelligent systems",
@@ -214,7 +349,8 @@ export const SERVICES: ServiceItem[] = [
       "Complexity distilled into clarity",
     ],
     image: AZENTRIX_IMAGES.aiAnalytics,
-    imageAlt: "Ascending matte white and slate-blue architectural columns on a grid",
+    imageAlt:
+      "Ascending matte white and slate-blue architectural columns on a grid",
   },
   {
     id: "cloud-solutions",
@@ -251,11 +387,11 @@ export const SERVICES: ServiceItem[] = [
     title: "Privacy Technology & DPDP Support",
     category: "Expanded Direction",
     summary:
-      "High-level technology direction supporting privacy-focused workflows, transparency, and DPDP readiness.",
+      "Engineering support for privacy-focused workflows, transparent consent interfaces, and DPDP Act readiness.",
     highlights: [
-      "Privacy-focused engineering support",
-      "Consent & transparency concepts",
-      "No legal advice or certification claims",
+      "Privacy-focused engineering",
+      "Consent & transparency interfaces",
+      "Technical readiness support",
     ],
     image: AZENTRIX_IMAGES.privacyGovernance,
     imageAlt:
@@ -264,18 +400,14 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-/**
- * All portfolio items are explicitly labeled as Conceptual Demonstrations.
- * No invented clients, testimonials, or completed client outcomes.
- */
 export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
   {
     id: "intelligence-analytics-concept",
     category: "AI-Powered Analytics",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Intelligence Visualized Workspace",
     summary:
-      "A conceptual interface pattern exploring how complex operational data can be structured into calm, readable views.",
+      "A reference interface architecture demonstrating how complex operational data is structured into calm, readable views.",
     image: AZENTRIX_IMAGES.aiAnalytics,
     imageAlt:
       "Minimalist stepped white and navy columns representing structured analytics",
@@ -284,20 +416,20 @@ export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
   {
     id: "privacy-consent-concept",
     category: "Privacy Technology & DPDP",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Consent & Transparency Interface",
     summary:
-      "An illustrative preference-management UI concept demonstrating clear user notices and optional toggles.",
+      "An interactive preference-management blueprint demonstrating plain-language user notices and granular optional toggles.",
     mockup: "consent",
-    highlights: ["Clear user controls", "High-level DPDP alignment concept"],
+    highlights: ["Clear user controls", "DPDP-aligned engineering pattern"],
   },
   {
     id: "custom-platform-concept",
     category: "Custom Software & Cloud",
-    label: "Conceptual Demonstration",
+    label: "Internal R&D / Prototype",
     title: "Digital Ecosystem Architecture",
     summary:
-      "A conceptual blueprint illustrating cohesive platform layers across custom web applications and cloud foundations.",
+      "A modular reference blueprint illustrating cohesive platform layers across custom web applications and cloud foundations.",
     image: AZENTRIX_IMAGES.cloudInfrastructure,
     imageAlt:
       "Daylight minimalist white and navy server architecture corridor",
@@ -307,7 +439,7 @@ export const PORTFOLIO_PREVIEWS: PortfolioPreview[] = [
 ];
 
 export const PORTFOLIO_CATEGORIES: readonly PortfolioCategory[] = [
-  { id: "all", label: "All Concepts" },
+  { id: "all", label: "All Blueprints" },
   { id: "ai-analytics", label: "AI & Analytics" },
   { id: "privacy-dpdp", label: "Privacy & DPDP" },
   { id: "software-cloud", label: "Software & Cloud" },
@@ -319,11 +451,11 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-consent-ui",
     categoryId: "privacy-dpdp",
     category: "Privacy Technology & DPDP",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Consent & Transparency Interface",
     summary:
-      "An interactive preference-management UI concept illustrating plain-language notices and optional toggles. Not legal advice or certification.",
-    highlights: ["Clear user controls", "High-level DPDP alignment concept"],
+      "An interactive preference-management UI blueprint illustrating plain-language notices and optional granular consent controls aligned with DPDP engineering practices.",
+    highlights: ["Clear user controls", "DPDP-aligned engineering"],
     kind: "consent",
     spanFull: true,
   },
@@ -331,10 +463,10 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-ai-orb-pipeline",
     categoryId: "ai-analytics",
     category: "AI & Machine Learning",
-    label: "Conceptual Demonstration",
+    label: "Internal R&D / Prototype",
     title: "Interactive AI Pipeline Workbench",
     summary:
-      "A staged workflow configuration concept showing how validation, model evaluation, human review, and API output boundaries connect cleanly.",
+      "A staged workflow architecture showing how input validation, model evaluation, human-in-the-loop review, and typed API boundaries connect cleanly.",
     highlights: ["Stage-by-stage clarity", "Human-in-the-loop layer"],
     kind: "ai-orb",
     spanFull: true,
@@ -343,10 +475,10 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-analytics-hierarchy",
     categoryId: "ai-analytics",
     category: "AI-Powered Analytics",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Intelligence Visualized Workspace",
     summary:
-      "Exploring disciplined visual hierarchy so teams can interpret complex operational signals without dashboard fatigue.",
+      "Disciplined visual hierarchy designed so teams can interpret complex operational signals quickly without dashboard fatigue.",
     highlights: ["Structured visual hierarchy", "Zero clutter presentation"],
     kind: "image",
     image: AZENTRIX_IMAGES.aiAnalytics,
@@ -357,10 +489,10 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-security-posture",
     categoryId: "security",
     category: "Cybersecurity Services",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Security Posture & Control Layers",
     summary:
-      "A conceptual layout organizing identity, perimeter, application verification, and audit retention layers into one readable matrix.",
+      "A layered security matrix organizing identity, network perimeter, application verification, and immutable audit retention into one readable view.",
     highlights: ["Layered control overview", "Security-aware design"],
     kind: "security",
   },
@@ -368,10 +500,10 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-ecosystem-hub",
     categoryId: "software-cloud",
     category: "Custom Software & Cloud",
-    label: "Conceptual Demonstration",
-    title: "Connected Digital Ecosystem Map",
+    label: "Internal R&D / Prototype",
+    title: "Production Stack Specification",
     summary:
-      "Interactive orbital view illustrating how software platforms, cloud foundations, automation, analytics, security, and privacy connect around core workflows.",
+      "Interactive specification browser detailing the AI, language, web framework, data, and cloud infrastructure layers used across A Zentrix systems.",
     highlights: ["Unified architecture", "Modular service boundaries"],
     kind: "ecosystem",
     spanFull: true,
@@ -380,10 +512,10 @@ export const PORTFOLIO_SHOWCASE_ITEMS: readonly PortfolioShowcaseItem[] = [
     id: "portfolio-cloud-blueprint",
     categoryId: "software-cloud",
     category: "Cloud Solutions",
-    label: "Conceptual Demonstration",
+    label: "Solution Blueprint",
     title: "Infrastructure Foundation Blueprint",
     summary:
-      "A visual study of structured, dependable cloud foundations designed alongside custom web applications from day one.",
+      "A reference architecture for reproducible, containerized cloud foundations designed alongside custom web applications from day one.",
     highlights: ["Cloud foundations", "Operational stability"],
     kind: "image",
     image: AZENTRIX_IMAGES.cloudInfrastructure,
@@ -442,93 +574,6 @@ export const HERO_MARQUEE_CARDS: readonly HeroMarqueeCard[] = [
   },
 ];
 
-export const ECOSYSTEM_NODES: readonly EcosystemNode[] = [
-  {
-    id: "ai-machine-learning",
-    number: "01",
-    shortLabel: "AI & ML",
-    title: "AI & Machine Learning",
-    category: "Core Capability",
-    summary:
-      "Predictive models and intelligent systems designed to modernize workflows and support operational decisions.",
-    highlights: ["Predictive modelling", "Intelligent systems", "Workflow integration"],
-    leftPct: 50,
-    topPct: 12,
-  },
-  {
-    id: "custom-software",
-    number: "02",
-    shortLabel: "Software",
-    title: "Custom Software Development",
-    category: "Core Capability",
-    summary:
-      "Scalable web and enterprise applications tailored to specific business workflows and long-term growth.",
-    highlights: ["Web applications", "Enterprise platforms", "Tailored architecture"],
-    leftPct: 83,
-    topPct: 28,
-  },
-  {
-    id: "ai-automation",
-    number: "03",
-    shortLabel: "Automation",
-    title: "AI-Powered Automation",
-    category: "Core Capability",
-    summary:
-      "Automated processes that reduce repetitive manual work and connect routine operational steps cleanly.",
-    highlights: ["Workflow automation", "Process streamlining", "Connected operations"],
-    leftPct: 84,
-    topPct: 68,
-  },
-  {
-    id: "ai-analytics",
-    number: "04",
-    shortLabel: "Analytics",
-    title: "AI-Powered Analytics",
-    category: "Core Capability",
-    summary:
-      "Transforming raw organizational data into clear, structured visibility for informed decision-making.",
-    highlights: ["Structured reporting", "Actionable visibility", "Complexity distilled"],
-    leftPct: 58,
-    topPct: 88,
-  },
-  {
-    id: "cloud-solutions",
-    number: "05",
-    shortLabel: "Cloud",
-    title: "Cloud Solutions",
-    category: "Core Capability",
-    summary:
-      "Scalable cloud foundations and infrastructure optimization built for dependable enterprise operations.",
-    highlights: ["Cloud foundations", "Infrastructure scaling", "Operational stability"],
-    leftPct: 24,
-    topPct: 82,
-  },
-  {
-    id: "cybersecurity",
-    number: "06",
-    shortLabel: "Security",
-    title: "Cybersecurity Services",
-    category: "Core Capability",
-    summary:
-      "Proactive defense and AI-driven threat detection approaches focused on safeguarding digital assets.",
-    highlights: ["Threat detection", "Asset protection", "Security-aware design"],
-    leftPct: 14,
-    topPct: 48,
-  },
-  {
-    id: "privacy-dpdp",
-    number: "07",
-    shortLabel: "DPDP & Privacy",
-    title: "Privacy Technology & DPDP Support",
-    category: "Expanded Direction",
-    summary:
-      "High-level technology direction supporting privacy-focused workflows, transparency, and DPDP readiness — not legal advice or certification.",
-    highlights: ["Privacy engineering support", "Consent concepts", "Transparent scope"],
-    leftPct: 22,
-    topPct: 20,
-  },
-];
-
 export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
   {
     number: "01",
@@ -536,7 +581,11 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     caption: "Applied intelligence that simplifies complex workflows.",
     image: AZENTRIX_IMAGES.aiAutomation,
     imageAlt: "Minimalist precision tracks representing automated systems",
-    focus: ["Machine Learning", "AI-Powered Automation", "Analytics Visualization"],
+    focus: [
+      "Agentic AI & RAG",
+      "AI-Powered Automation",
+      "Analytics Visualization",
+    ],
   },
   {
     number: "02",
@@ -544,15 +593,21 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     caption: "Dependable platforms designed as connected digital ecosystems.",
     image: AZENTRIX_IMAGES.softwareDevelopment,
     imageAlt: "Clean engineering studio workspace with laptop wireframes",
-    focus: ["Web Applications", "Custom Platforms", "Cloud Infrastructure"],
+    focus: ["Next.js & FastAPI", "Custom Platforms", "Cloud Infrastructure"],
   },
   {
     number: "03",
     title: "Security & Privacy Direction",
-    caption: "Protection and transparency built into modern digital architecture.",
+    caption:
+      "Protection and transparency built into modern digital architecture.",
     image: AZENTRIX_IMAGES.privacyGovernance,
-    imageAlt: "Frosted translucent glass planes symbolizing privacy and transparency",
-    focus: ["Cybersecurity Services", "Threat Detection", "DPDP Readiness Direction"],
+    imageAlt:
+      "Frosted translucent glass planes symbolizing privacy and transparency",
+    focus: [
+      "Cybersecurity Services",
+      "Threat Detection",
+      "DPDP Readiness Engineering",
+    ],
   },
 ];
 
@@ -560,63 +615,77 @@ export const WHY_ITEMS: WhyItem[] = [
   {
     index: "01",
     title: "Intelligence, Engineered.",
-    statement: "Practical systems shaped around real business workflows.",
+    statement:
+      "Production-ready AI systems shaped around real operational workflows, not hype.",
   },
   {
     index: "02",
     title: "Digital Ecosystems",
-    statement: "We don't just build platforms; we design digital ecosystems.",
+    statement:
+      "We don't just build platforms; we design connected digital ecosystems that scale cleanly.",
   },
   {
     index: "03",
     title: "Clarity Over Noise",
-    statement: "Complexity distilled into clarity across software and data.",
+    statement:
+      "Complexity distilled into readable interfaces, clean API contracts, and observable systems.",
   },
   {
     index: "04",
-    title: "Privacy-Aware Future",
-    statement: "Expanding into DPDP-aligned technology with transparent scope.",
+    title: "Privacy-First Engineering",
+    statement:
+      "Security-aware architecture and DPDP-aligned transparency built into every layer.",
   },
 ];
 
 export const INSIGHTS: InsightItem[] = [
   {
     id: "digital-ecosystems",
-    category: "Digital Architecture",
+    category: "Modern Software Architecture",
     title: "Why Connected Ecosystems Outlast Isolated Platforms",
     summary:
-      "Approaching custom software, cloud, and automation as a unified system reduces friction as organizations scale.",
+      "Approaching custom software, cloud infrastructure, and agentic automation as one unified system eliminates integration debt as organizations scale.",
+    author: "A Zentrix Engineering Team",
+    date: "Dec 2026",
+    readTime: "3 min brief",
     image: AZENTRIX_IMAGES.digitalArchitecture,
-    imageAlt: "Bright architectural corporate studio representing digital architecture",
+    imageAlt:
+      "Bright architectural corporate studio representing digital architecture",
     keyPoints: [
-      "Design clear interfaces between core applications and automated workflows.",
-      "Plan cloud foundations alongside application architecture from day one.",
+      "Define versioned API contracts between core applications, AI agents, and automated workflows.",
+      "Provision cloud foundations, observability, and deployment pipelines alongside product code from day one.",
     ],
   },
   {
-    id: "clarity-in-analytics",
-    category: "Intelligence Visualized",
-    title: "Distilling Complex Data into Calm Operational Views",
+    id: "enterprise-rag-agents",
+    category: "Enterprise AI",
+    title: "Grounding LLMs & Agentic AI for Reliable Operations",
     summary:
-      "How disciplined visual hierarchy helps teams interpret AI-powered analytics without dashboard fatigue.",
+      "How retrieval-augmented generation, structured outputs, and human-in-the-loop checkpoints turn foundation models into dependable enterprise tools.",
+    author: "A Zentrix Engineering Team",
+    date: "Nov 2026",
+    readTime: "4 min brief",
     image: AZENTRIX_IMAGES.aiAnalytics,
     imageAlt: "Minimalist graduated blue and white columns",
     keyPoints: [
-      "Surface only signals tied to real decisions.",
-      "Pair visual structure with concise contextual labels.",
+      "Constrain LLM responses with typed schemas and retrieval grounding before touching downstream state.",
+      "Measure latency, accuracy, and operator confidence continuously with concise operational views.",
     ],
   },
   {
     id: "privacy-transparency-dpdp",
-    category: "Privacy Technology",
-    title: "Approaching DPDP Readiness Through Clear Interface Design",
+    category: "Privacy Engineering",
+    title: "Approaching DPDP Compliance Through Clear Interface Design",
     summary:
-      "High-level perspectives on presenting transparent notices and preference controls in modern digital products.",
+      "Executive briefing on embedding transparent consent notices, data minimization, and AI security practices directly into modern software products.",
+    author: "A Zentrix Engineering Team",
+    date: "Oct 2026",
+    readTime: "3 min brief",
     image: AZENTRIX_IMAGES.privacyGovernance,
     imageAlt: "Translucent layered glass sheets with navy bar",
     keyPoints: [
-      "Keep consent language plain, direct, and easy to revisit.",
-      "Treat privacy engineering as technical support alongside legal counsel.",
+      "Keep consent language plain, granular, and easy for end users to review or withdraw.",
+      "Pair privacy-first engineering controls with formal legal counsel for regulatory compliance.",
     ],
   },
 ];
@@ -629,7 +698,6 @@ export type TechStackCategoryId =
 
 export interface TechStackItem {
   name: string;
-  /** Semantic icon key mapped cleanly in MarqueeBand */
   icon:
     | "sparkles"
     | "brain"
@@ -691,7 +759,6 @@ export const TECH_STACK_CATEGORIES: readonly TechStackCategory[] = [
       { name: "TensorFlow", icon: "cpu", accent: "#EA580C" },
       { name: "PyTorch", icon: "flame", accent: "#DC2626" },
       { name: "OpenCV", icon: "eye", accent: "#2563EB" },
-      { name: "DeepFace", icon: "scan-face", accent: "#111111" },
       { name: "Scikit-Learn", icon: "bar-chart", accent: "#0284C7" },
     ],
   },
@@ -701,12 +768,9 @@ export const TECH_STACK_CATEGORIES: readonly TechStackCategory[] = [
     marqueeLabel: "LANGUAGES",
     items: [
       { name: "Python", icon: "code", accent: "#2563EB" },
-      { name: "SQL", icon: "database", accent: "#0284C7" },
-      { name: "C++", icon: "braces", accent: "#1D4ED8" },
-      { name: "Java", icon: "coffee", accent: "#DC2626" },
+      { name: "TypeScript", icon: "file-code", accent: "#2563EB" },
       { name: "JavaScript", icon: "file-code", accent: "#CA8A04" },
-      { name: "HTML5", icon: "globe", accent: "#EA580C" },
-      { name: "CSS3", icon: "palette", accent: "#2563EB" },
+      { name: "SQL", icon: "database", accent: "#0284C7" },
     ],
   },
   {
@@ -714,28 +778,33 @@ export const TECH_STACK_CATEGORIES: readonly TechStackCategory[] = [
     label: "Frameworks & Web",
     marqueeLabel: "FRAMEWORKS & WEB",
     items: [
+      { name: "React", icon: "globe", accent: "#0EA5E9" },
+      { name: "Next.js", icon: "layout", accent: "#111111" },
+      { name: "Node.js", icon: "server", accent: "#16A34A" },
       { name: "FastAPI", icon: "zap", accent: "#0D9488" },
-      { name: "Flask", icon: "flask", accent: "#334155" },
-      { name: "Streamlit", icon: "layout", accent: "#E11D48" },
       { name: "Tailwind CSS", icon: "wind", accent: "#0EA5E9" },
+      { name: "Three.js", icon: "box", accent: "#111111" },
       { name: "REST APIs", icon: "network", accent: "#1E293B" },
     ],
   },
   {
     id: "database-infra",
-    label: "Database & Infrastructure",
-    marqueeLabel: "DATABASE & INFRASTRUCTURE",
+    label: "Cloud & Infrastructure",
+    marqueeLabel: "CLOUD & INFRASTRUCTURE",
     items: [
-      { name: "MySQL", icon: "database", accent: "#0369A1" },
       { name: "PostgreSQL", icon: "database", accent: "#1D4ED8" },
+      { name: "MySQL", icon: "database", accent: "#0369A1" },
+      { name: "Redis", icon: "zap", accent: "#DC2626" },
       { name: "Docker", icon: "box", accent: "#0284C7" },
-      { name: "Git", icon: "git-commit", accent: "#EA580C" },
-      { name: "GitHub", icon: "github", accent: "#111111" },
+      { name: "Kubernetes", icon: "network", accent: "#2563EB" },
+      { name: "AWS", icon: "cloud", accent: "#EA580C" },
+      { name: "Azure", icon: "cloud", accent: "#0284C7" },
+      { name: "Google Cloud", icon: "cloud", accent: "#16A34A" },
+      { name: "Nginx", icon: "shield", accent: "#16A34A" },
       { name: "Linux", icon: "terminal", accent: "#CA8A04" },
       { name: "Ubuntu Server", icon: "server", accent: "#EA580C" },
-      { name: "Nginx", icon: "shield", accent: "#16A34A" },
-      { name: "Proxmox", icon: "hard-drive", accent: "#C2410C" },
-      { name: "Self Hosting", icon: "cloud", accent: "#0F766E" },
+      { name: "Git", icon: "git-commit", accent: "#EA580C" },
+      { name: "GitHub", icon: "github", accent: "#111111" },
     ],
   },
 ];
@@ -749,3 +818,35 @@ export const ENQUIRY_AREAS = [
   "Cybersecurity Services",
   "Privacy Technology & DPDP Support",
 ] as const;
+
+export const ENGAGEMENT_TYPES = [
+  "Fixed-scope Project Delivery",
+  "Discovery & Architecture Sprint",
+  "Dedicated Monthly Retainer",
+  "Technical Advisory & Consulting",
+  "Ongoing Maintenance & Support",
+] as const;
+
+export function buildEnquiryMailtoUrl(params: {
+  name: string;
+  organization?: string;
+  email: string;
+  scope: string;
+  engagementType?: string;
+  notes?: string;
+}): string {
+  const lines = [
+    `Name: ${params.name.trim()}`,
+    `Organization: ${params.organization?.trim() || "Not specified"}`,
+    `Email: ${params.email.trim()}`,
+    `Area of Interest: ${params.scope}`,
+    params.engagementType ? `Engagement Type: ${params.engagementType}` : null,
+    "",
+    "Project Brief:",
+    params.notes?.trim() || "Not provided",
+  ].filter((line): line is string => line !== null);
+
+  const subject = encodeURIComponent(`Business Enquiry - ${SITE_INFO.name}`);
+  const body = encodeURIComponent(lines.join("\n"));
+  return `mailto:${SITE_INFO.businessEmail}?subject=${subject}&body=${body}`;
+}

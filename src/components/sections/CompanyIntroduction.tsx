@@ -49,12 +49,12 @@ export function CompanyIntroduction() {
               </div>
               <figcaption className="grid grid-cols-3 divide-x divide-[#EFEFEF] border-t border-[#EFEFEF] bg-white px-4 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#7A7E82] sm:px-5">
                 <span className="truncate pr-2 text-[#111111]">
-                  Digital Architecture
+                  Founded 2024
                 </span>
                 <span className="vc-tabular truncate px-2 text-center">
-                  03 Core Pillars
+                  Enterprise AI
                 </span>
-                <span className="truncate pl-2 text-right">A-Zentrix</span>
+                <span className="truncate pl-2 text-right">A Zentrix</span>
               </figcaption>
             </figure>
           </TiltCard>
@@ -64,7 +64,7 @@ export function CompanyIntroduction() {
         <div className="lg:col-span-6">
           <MicroBadge>
             <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-              01 / About A-Zentrix
+              01 / About A Zentrix
             </span>
           </MicroBadge>
 
@@ -97,7 +97,7 @@ export function CompanyIntroduction() {
           <FadeInUp delay={0.18} distance={12}>
             <div className="mt-7">
               <SplitPillButton
-                label="More about A-Zentrix"
+                label="More about A Zentrix"
                 href="/about"
                 variant="light"
                 accentArrow

@@ -13,6 +13,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { CookieBanner } from "@/components/layout/CookieBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { EnquiryModal } from "@/components/sections/EnquiryModal";
@@ -344,6 +345,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             context={enquiryContext ?? ""}
             onClose={closeEnquiry}
           />
+          <CookieBanner />
         </div>
       </SiteShellContext.Provider>
     </MotionConfig>

@@ -135,12 +135,20 @@ export function FeaturedInsights({ showCta = true }: { showCta?: boolean }) {
 
                       <div className="flex flex-1 flex-col justify-between p-6">
                         <div>
-                          <MicroBadge>{item.category}</MicroBadge>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <MicroBadge>{item.category}</MicroBadge>
+                            <span className="font-mono text-[10px] text-[#7A7E82]">
+                              {item.date} · {item.readTime}
+                            </span>
+                          </div>
                           <h3 className="mt-3.5 text-[18px] font-medium leading-[1.3] tracking-[-0.015em] text-[#111111]">
                             {item.title}
                           </h3>
                           <p className="mt-2.5 text-[13.5px] font-light leading-relaxed text-[#5E6266]">
                             {item.summary}
+                          </p>
+                          <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#7A7E82]">
+                            {item.author}
                           </p>
 
                           <AnimatePresence initial={false}>

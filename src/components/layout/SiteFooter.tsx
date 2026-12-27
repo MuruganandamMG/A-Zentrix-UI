@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   motion,
@@ -21,7 +21,7 @@ import {
   SplitPillButton,
 } from "@/components/ui/Primitives";
 import { FadeInUp } from "@/components/ui/RevealText";
-import { AZENTRIX_IMAGES, NAV_ITEMS } from "@/data/homepage";
+import { AZENTRIX_IMAGES, NAV_ITEMS, SITE_INFO } from "@/data/homepage";
 
 interface MosaicPhotoProps {
   src: string;
@@ -58,6 +58,11 @@ export function SiteFooter() {
   const mosaicRef = useRef<HTMLDivElement | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const [domainFeedback, setDomainFeedback] = useState<DomainFeedback>("idle");
+  const currentYear = useSyncExternalStore(
+    () => () => {},
+    () => String(new Date().getFullYear()),
+    () => "2026",
+  );
 
   const { scrollYProgress: footerLiftProgress } = useScroll({
     target: footerCardRef,
@@ -261,7 +266,7 @@ export function SiteFooter() {
               <FloatingInfoCard
                 icon={<Layers className="h-4.5 w-4.5 stroke-[1.6]" />}
                 title="Digital Ecosystems"
-                subtitle="Conceptual portfolio showcase"
+                subtitle="Enterprise AI & Solution Blueprints"
               />
             </motion.div>
           </div>
@@ -277,9 +282,21 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="mt-4 max-w-sm text-[13.5px] font-light leading-relaxed text-[#5E6266]">
-              Every demonstration shown on this site is a conceptual preview —
-              no invented client records, testimonials, or unverified metrics.
+              {SITE_INFO.legalEntity} · Founded {SITE_INFO.foundedYear}. Designing
+              intelligent software systems, enterprise automation, and
+              privacy-first technology solutions.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#5E6266]">
+              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
+                Startup India
+              </span>
+              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
+                StartupTN
+              </span>
+              <span className="rounded-full border border-[#E4E4E4] bg-[#F8F9F9] px-2.5 py-1">
+                MSME Udyam
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
@@ -358,34 +375,57 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#252525]">
                 <li>
+                  <a
+                    href={`mailto:${SITE_INFO.businessEmail}`}
+                    className="font-medium text-[#111111] transition-colors hover:underline hover:underline-offset-4"
+                  >
+                    {SITE_INFO.businessEmail}
+                  </a>
+                </li>
+                <li>
                   <Link href="/contact" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Business Enquiry Form
                   </Link>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => openEnquiry("Quick Enquiry")}
-                    className="cursor-pointer text-left transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
+                  <a
+                    href={SITE_INFO.linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
                   >
-                    Open Quick Enquiry
-                  </button>
+                    LinkedIn
+                  </a>
                 </li>
                 <li className="text-[12px] text-[#5E6266]">
-                  Official email pending confirmation
+                  {SITE_INFO.businessHours}
                 </li>
-                <li className="text-[11.5px] leading-relaxed text-[#5E6266]">
-                  DPDP support is technical guidance only — not legal advice or
-                  certification.
+                <li className="text-[12px] text-[#5E6266]">
+                  Replies {SITE_INFO.responseTime.toLowerCase()}
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Minimal Bottom Bar matching Company UI */}
+        {/* Minimal Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EFEFEF] px-6 py-5 text-[12.5px] text-[#5E6266] sm:flex-row sm:px-10 md:px-14">
-          <p>&copy; 2026 A-Zentrix. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
+            <p>&copy; {currentYear} {SITE_INFO.name}. All rights reserved.</p>
+            <span className="hidden h-3.5 w-px bg-[#E4E4E4] sm:inline-block" aria-hidden="true" />
+            <Link
+              href="/privacy-policy"
+              className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
+            >
+              Terms &amp; Conditions
+            </Link>
+          </div>
 
           <div className="flex items-center gap-4">
             <button

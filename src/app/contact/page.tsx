@@ -7,17 +7,17 @@ import { ContactEnquirySection } from "./ContactEnquirySection";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a conversation with A-Zentrix regarding AI, data engineering, custom software development, automation, or DPDP privacy technology.",
+    "Start a project with A Zentrix regarding Enterprise AI, custom software development, workflow automation, cloud infrastructure, or DPDP privacy technology.",
 };
 
 export default function ContactPage() {
   return (
     <div className="space-y-4 sm:space-y-5 lg:space-y-6">
       <PageHero
-        eyebrow="Contact A-Zentrix"
-        title="Start an engineering conversation."
-        highlightWord="conversation."
-        description="Share your project context, technical goals, or privacy-engineering requirements."
+        eyebrow="Contact A Zentrix"
+        title="Start a project."
+        highlightWord="project."
+        description="Share your goals, technical context, or privacy-engineering requirements — we respond within 1 business day."
       />
 
       <ContactEnquirySection />

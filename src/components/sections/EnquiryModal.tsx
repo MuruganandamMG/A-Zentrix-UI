@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, CheckCircle2, Copy, X } from "lucide-react";
-import { ENQUIRY_AREAS } from "@/data/homepage";
+import { ArrowUpRight, CheckCircle2, Mail, X } from "lucide-react";
+import { buildEnquiryMailtoUrl, ENQUIRY_AREAS, SITE_INFO } from "@/data/homepage";
 import { AzentrixLogo, MicroBadge } from "@/components/ui/Primitives";
 
 interface EnquiryModalProps {
@@ -55,7 +55,6 @@ export function EnquiryModal({
   const firstInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
-  const copyTimerRef = useRef<number | null>(null);
 
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
@@ -66,18 +65,15 @@ export function EnquiryModal({
   } | null>(null);
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [prepared, setPrepared] = useState(false);
-  const [referenceId, setReferenceId] = useState("");
-  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState<string | null>(null);
   const [prevOpenKey, setPrevOpenKey] = useState<string | null>(null);
 
   const openKey = isOpen ? context || "__open__" : null;
   if (openKey !== prevOpenKey) {
     setPrevOpenKey(openKey);
     if (openKey !== null) {
-      setPrepared(false);
+      setMailtoUrl(null);
       setErrors({});
-      setCopiedSummary(false);
       setScopeOverride(null);
     }
   }
@@ -88,14 +84,6 @@ export function EnquiryModal({
       : matchInitialScope(context);
   const setScope = (value: string) =>
     setScopeOverride({ forContext: context, value });
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -172,41 +160,20 @@ export function EnquiryModal({
     }
 
     setErrors({});
-    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
-    setReferenceId(`AZ-${suffix}`);
-    setPrepared(true);
-  };
-
-  const handleCopySummary = async () => {
-    const lines = [
-      `Reference: ${referenceId || "AZ-DRAFT"}`,
-      `Name: ${name.trim()}`,
-      organization.trim() ? `Organization: ${organization.trim()}` : null,
-      `Email: ${email.trim()}`,
-      `Area of Interest: ${scope}`,
-      notes.trim() ? `Brief: ${notes.trim()}` : null,
-    ].filter(Boolean);
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(lines.join("\n"));
-        setCopiedSummary(true);
-        if (copyTimerRef.current !== null) {
-          window.clearTimeout(copyTimerRef.current);
-        }
-        copyTimerRef.current = window.setTimeout(() => {
-          setCopiedSummary(false);
-        }, 2000);
-      }
-    } catch {
-      setCopiedSummary(false);
-    }
+    const url = buildEnquiryMailtoUrl({
+      name,
+      organization,
+      email,
+      scope,
+      notes,
+    });
+    setMailtoUrl(url);
+    window.location.href = url;
   };
 
   const handleReset = () => {
-    setPrepared(false);
+    setMailtoUrl(null);
     setErrors({});
-    setCopiedSummary(false);
     setName("");
     setOrganization("");
     setEmail("");
@@ -261,8 +228,8 @@ export function EnquiryModal({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <AzentrixLogo size="sm" />
-                  <MicroBadge variant="gradient">Preview Enquiry</MicroBadge>
-                  {context && context !== "Contact Us" && (
+                  <MicroBadge variant="gradient">Start a Project</MicroBadge>
+                  {context && context !== "Contact Us" && context !== "Start a Project" && (
                     <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E6266]">
                       {context}
                     </span>
@@ -276,7 +243,8 @@ export function EnquiryModal({
                 </h2>
                 <p className="text-[13.5px] font-light leading-relaxed text-[#5E6266]">
                   Share project context across AI, software, automation,
-                  analytics, cloud, cybersecurity, or DPDP readiness support.
+                  analytics, cloud, cybersecurity, or DPDP readiness. We reply{" "}
+                  {SITE_INFO.responseTime.toLowerCase()}.
                 </p>
               </div>
 
@@ -291,85 +259,47 @@ export function EnquiryModal({
             </div>
 
             <div className="mt-6">
-              {prepared ? (
+              {mailtoUrl ? (
                 <div
                   role="status"
                   aria-live="polite"
                   className="rounded-[22px] border border-[#C5EFBD] bg-[#F6FAF5] p-6"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 text-[#111111]">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full vc-gradient text-[#111111]">
-                        <CheckCircle2 className="h-4 w-4 stroke-[2]" />
-                      </span>
-                      <h3 className="text-[16px] font-medium tracking-[-0.015em]">
-                        Enquiry draft prepared
-                      </h3>
-                    </div>
-                    {referenceId && (
-                      <span className="rounded-full border border-[#111111]/10 bg-white px-2.5 py-0.5 font-mono text-[10.5px] tracking-[0.08em] text-[#252525]">
-                        {referenceId}
-                      </span>
-                    )}
+                  <div className="flex items-center gap-2.5 text-[#111111]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full vc-gradient text-[#111111]">
+                      <CheckCircle2 className="h-4 w-4 stroke-[2]" />
+                    </span>
+                    <h3 className="text-[16px] font-medium tracking-[-0.015em]">
+                      Email draft opened
+                    </h3>
                   </div>
 
                   <p className="mt-3 text-[13.5px] leading-relaxed text-[#252525]">
                     Thank you, <span className="font-medium">{name.trim()}</span>. Your
-                    enquiry regarding{" "}
-                    <span className="font-medium">{scope}</span> has been
-                    prepared in this preview. Live delivery is not yet wired to
-                    a backend email service—please configure your verified
-                    contact endpoint before publishing.
+                    default email client has been opened with your enquiry for{" "}
+                    <span className="font-medium">{scope}</span> addressed to{" "}
+                    <span className="font-medium">{SITE_INFO.businessEmail}</span>.
                   </p>
 
-                  <dl className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-[#111111]/[0.07] bg-white/90 p-3.5 text-[12.5px] sm:grid-cols-2">
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E6266]">
-                        Contact
-                      </dt>
-                      <dd className="mt-0.5 truncate font-medium text-[#111111]">
-                        {email.trim()}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5E6266]">
-                        Organization
-                      </dt>
-                      <dd className="mt-0.5 truncate font-medium text-[#111111]">
-                        {organization.trim() || "Not specified"}
-                      </dd>
-                    </div>
-                  </dl>
-
                   <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-white px-4 py-2 text-[12.5px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD]"
+                    <a
+                      href={mailtoUrl}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#252525]"
                     >
-                      {copiedSummary ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
-                          <span>Summary copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5 text-[#5E6266]" />
-                          <span>Copy summary</span>
-                        </>
-                      )}
-                    </button>
+                      <Mail className="h-3.5 w-3.5 text-[#C6FC9D]" />
+                      <span>Open Email Client</span>
+                    </a>
                     <button
                       type="button"
                       onClick={handleReset}
                       className="cursor-pointer rounded-full border border-[#E4E4E4] bg-white px-4 py-2 text-[12.5px] font-medium text-[#111111] transition-colors hover:border-[#C5EFBD]"
                     >
-                      Edit / New draft
+                      New Enquiry
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="ml-auto cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#252525]"
+                      className="ml-auto cursor-pointer rounded-full border border-[#E4E4E4] bg-white px-4 py-2 text-[12.5px] font-medium text-[#111111] transition-colors hover:bg-[#F3F5F5]"
                     >
                       Done
                     </button>
@@ -514,13 +444,16 @@ export function EnquiryModal({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <p className="text-[11.5px] text-[#5E6266]">
-                      Preview form — backend email endpoint not yet configured.
+                      Opens email to{" "}
+                      <span className="font-medium text-[#111111]">
+                        {SITE_INFO.businessEmail}
+                      </span>
                     </p>
                     <button
                       type="submit"
                       className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#080808] py-1.5 pl-5 pr-1.5 text-[13px] font-normal text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-[#1a1a1a]"
                     >
-                      <span>Prepare Enquiry</span>
+                      <span>Proceed</span>
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:scale-105">
                         <ArrowUpRight className="h-4 w-4 stroke-[1.75]" />
                       </span>

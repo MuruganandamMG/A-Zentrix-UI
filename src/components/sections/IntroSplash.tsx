@@ -26,7 +26,7 @@ export function IntroSplash({ isOpen, onFinish }: IntroSplashProps) {
 
     const timer = window.setTimeout(() => {
       onFinishRef.current();
-    }, 2200);
+    }, 900);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

@@ -41,9 +41,9 @@ export function AzentrixLogo({
     <span className={`inline-flex shrink-0 items-center select-none ${className}`}>
       <Image
         src="/brand/azentrix-logo.png"
-        alt="A-Zentrix"
-        width={1562}
-        height={510}
+        alt="A Zentrix"
+        width={945}
+        height={240}
         priority
         className={`${heightClass} w-auto object-contain`}
       />
