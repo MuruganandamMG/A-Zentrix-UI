@@ -21,12 +21,14 @@ import { IntroSplash } from "@/components/sections/IntroSplash";
 interface SiteShellContextValue {
   openEnquiry: (context?: string) => void;
   replayIntro: () => void;
+  scrollToId: (id: string) => void;
   isIntroOpen: boolean;
 }
 
 const SiteShellContext = createContext<SiteShellContextValue>({
   openEnquiry: () => {},
   replayIntro: () => {},
+  scrollToId: () => {},
   isIntroOpen: false,
 });
 
@@ -41,6 +43,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [introOpen, setIntroOpen] = useState(false);
   const [enquiryContext, setEnquiryContext] = useState<string | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const cancelProgrammaticScrollRef = useRef<(() => void) | null>(null);
   const checkedIntroRef = useRef(false);
 
   const openEnquiry = useCallback((context?: string) => {
@@ -113,33 +116,155 @@ export function SiteShell({ children }: { children: ReactNode }) {
     rafId = window.requestAnimationFrame(raf);
 
     return () => {
+      cancelProgrammaticScrollRef.current?.();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Intercept same-page anchor links so Lenis scrolls smoothly with header offset
+  const scrollToHashTarget = useCallback((hash: string) => {
+    if (!hash || hash === "#") return false;
+    const el = document.querySelector<HTMLElement>(hash);
+    if (!el) return false;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const emitArrive = () => {
+      if (!hash.startsWith("#service-")) return;
+      window.dispatchEvent(
+        new CustomEvent("azentrix:service-arrive", {
+          detail: { id: el.id || hash.slice(1) },
+        }),
+      );
+    };
+
+    const lenis = lenisRef.current;
+    if (lenis) {
+      cancelProgrammaticScrollRef.current?.();
+
+      if (prefersReducedMotion) {
+        lenis.scrollTo(el, { offset: -96, immediate: true, force: true });
+        emitArrive();
+        return true;
+      }
+
+      const cleanupListeners = () => {
+        window.removeEventListener("wheel", onUserInterrupt);
+        window.removeEventListener("touchstart", onUserInterrupt);
+        window.removeEventListener("keydown", onKeyInterrupt);
+        if (cancelProgrammaticScrollRef.current === cleanupListeners) {
+          cancelProgrammaticScrollRef.current = null;
+        }
+      };
+
+      const onUserInterrupt = () => {
+        cleanupListeners();
+        lenis.reset();
+      };
+
+      const onKeyInterrupt = (event: KeyboardEvent) => {
+        if (
+          event.key === "ArrowUp" ||
+          event.key === "ArrowDown" ||
+          event.key === "PageUp" ||
+          event.key === "PageDown" ||
+          event.key === "Home" ||
+          event.key === "End" ||
+          event.key === " "
+        ) {
+          onUserInterrupt();
+        }
+      };
+
+      window.addEventListener("wheel", onUserInterrupt, {
+        passive: true,
+        once: true,
+      });
+      window.addEventListener("touchstart", onUserInterrupt, {
+        passive: true,
+        once: true,
+      });
+      window.addEventListener("keydown", onKeyInterrupt, { passive: true });
+      cancelProgrammaticScrollRef.current = cleanupListeners;
+
+      lenis.scrollTo(el, {
+        offset: -96,
+        duration: 0.65,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+        lock: false,
+        immediate: false,
+        onComplete: () => {
+          cleanupListeners();
+          emitArrive();
+        },
+      });
+    } else {
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 96);
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion
+          ? ("instant" as ScrollBehavior)
+          : "smooth",
+      });
+      emitArrive();
+    }
+    return true;
+  }, []);
+
+  const scrollToId = useCallback(
+    (id: string) => {
+      const hash = id.startsWith("#") ? id : `#${id}`;
+      scrollToHashTarget(hash);
+    },
+    [scrollToHashTarget],
+  );
+
+  // Intercept same-page anchor links (both "#id" and "/current-path#id") so Lenis scrolls smoothly with header offset
   useEffect(() => {
     const onAnchorClick = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
-      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const anchor = target?.closest<HTMLAnchorElement>('a[href*="#"]');
       if (!anchor) return;
-      const hash = anchor.getAttribute("href");
-      if (!hash || hash === "#") return;
-      const el = document.querySelector(hash);
-      if (!el) return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref === "#") return;
+
+      let url: URL;
+      try {
+        url = new URL(rawHref, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname !== window.location.pathname) return;
+      if (!url.hash || url.hash === "#") return;
+
       event.preventDefault();
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(el as HTMLElement, { offset: -96 });
-      } else {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.location.hash !== url.hash) {
+        window.history.pushState(null, "", url.hash);
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
+
+      if (!scrollToHashTarget(url.hash)) {
+        let attempts = 0;
+        const retryScroll = () => {
+          if (scrollToHashTarget(url.hash)) return;
+          attempts += 1;
+          if (attempts < 24) {
+            requestAnimationFrame(retryScroll);
+          }
+        };
+        requestAnimationFrame(retryScroll);
       }
     };
 
     document.addEventListener("click", onAnchorClick);
     return () => document.removeEventListener("click", onAnchorClick);
-  }, []);
+  }, [scrollToHashTarget]);
 
   // Pause Lenis while splash or enquiry modal is open
   useEffect(() => {
@@ -152,22 +277,47 @@ export function SiteShell({ children }: { children: ReactNode }) {
     }
   }, [introOpen, enquiryContext]);
 
-  // Scroll cleanly to top on route navigation
+  // Scroll to hash target when present, otherwise scroll cleanly to top on route navigation
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash !== "#") {
+      let cancelled = false;
+      let didScroll = false;
+      let attempts = 0;
+      let timer = 0;
+      const tryScroll = () => {
+        if (cancelled || didScroll) return;
+        if (scrollToHashTarget(hash)) {
+          didScroll = true;
+          return;
+        }
+        attempts += 1;
+        if (attempts < 15) {
+          timer = window.setTimeout(tryScroll, 50);
+        }
+      };
+      timer = window.setTimeout(tryScroll, 40);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
+    }
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     }
-  }, [pathname]);
+  }, [pathname, scrollToHashTarget]);
 
   const contextValue = useMemo<SiteShellContextValue>(
     () => ({
       openEnquiry,
       replayIntro,
+      scrollToId,
       isIntroOpen: introOpen,
     }),
-    [openEnquiry, replayIntro, introOpen],
+    [openEnquiry, replayIntro, scrollToId, introOpen],
   );
 
   return (

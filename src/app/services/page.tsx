@@ -62,19 +62,20 @@ export default function ServicesPage() {
           </div>
           <div className="flex flex-wrap gap-2">
             {SERVICES.map((service) => (
-              <span
+              <a
                 key={service.id}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] ${
+                href={`#service-${service.id}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
                   service.isExpandedDirection
                     ? "vc-gradient-highlight border-transparent font-medium text-[#111111]"
-                    : "border-[#E4E4E4] bg-white text-[#252525]"
+                    : "border-[#E4E4E4] bg-white text-[#252525] hover:border-[#C5EFBD]"
                 }`}
               >
                 <span className="font-mono text-[10px] text-[#7A7E82]">
                   {service.number}
                 </span>
                 <span>{service.title}</span>
-              </span>
+              </a>
             ))}
           </div>
         </div>

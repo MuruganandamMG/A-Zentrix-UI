@@ -132,12 +132,14 @@ function ServiceSplitCard({
   index,
   isMdUp,
   prefersReducedMotion,
+  isArrived,
   onEnquire,
 }: {
   service: ServiceItem;
   index: number;
   isMdUp: boolean;
   prefersReducedMotion: boolean;
+  isArrived: boolean;
   onEnquire: (context: string) => void;
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -192,7 +194,13 @@ function ServiceSplitCard({
       style={shouldLift ? { y, scale } : undefined}
       className="scroll-mt-24 will-change-transform"
     >
-      <article className="group overflow-hidden rounded-[26px] border border-[#E4E7EA] bg-white vc-shadow-soft transition-all duration-300 hover:border-[#C5EFBD] hover:shadow-[0_24px_64px_-22px_rgba(24,36,42,0.14)]">
+      <article
+        className={`group overflow-hidden rounded-[26px] border bg-white transition-all duration-500 ${
+          isArrived
+            ? "border-[#8CE878]/70 ring-2 ring-[#8CE878]/85 shadow-[0_24px_64px_-18px_rgba(140,232,120,0.35)]"
+            : "border-[#E4E7EA] vc-shadow-soft hover:border-[#C5EFBD] hover:shadow-[0_24px_64px_-22px_rgba(24,36,42,0.14)]"
+        }`}
+      >
         <div className="grid grid-cols-1 items-stretch md:grid-cols-12">
           {/* Text Half */}
           <motion.div
@@ -421,10 +429,12 @@ export function ServicesCapabilities({
 }: {
   showCta?: boolean;
 }) {
-  const { openEnquiry } = useSiteShell();
+  const { openEnquiry, scrollToId } = useSiteShell();
   const isMdUp = useIsMdUp();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [activeFilter, setActiveFilter] = useState<ServiceFilterId>("all");
+  const [arrivedServiceId, setArrivedServiceId] = useState<string | null>(null);
+  const arriveTimerRef = useRef<number | null>(null);
 
   const filteredServices = useMemo(() => {
     const filter = SERVICE_FILTERS.find((f) => f.id === activeFilter);
@@ -433,15 +443,60 @@ export function ServicesCapabilities({
   }, [activeFilter]);
 
   const scrollToService = (id: string) => {
-    setActiveFilter("all");
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`service-${id}`);
-      el?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "center",
-      });
-    });
+    const targetId = `service-${id}`;
+    if (activeFilter !== "all") {
+      setActiveFilter("all");
+    }
+    let attempts = 0;
+    const attemptScroll = () => {
+      if (document.getElementById(targetId)) {
+        scrollToId(targetId);
+        return;
+      }
+      attempts += 1;
+      if (attempts < 30) {
+        requestAnimationFrame(attemptScroll);
+      }
+    };
+    requestAnimationFrame(attemptScroll);
   };
+
+  useEffect(() => {
+    const onArrive = (event: Event) => {
+      const customEvent = event as CustomEvent<{ id?: string }>;
+      const targetId = customEvent.detail?.id;
+      if (!targetId) return;
+
+      setArrivedServiceId(targetId);
+      if (arriveTimerRef.current !== null) {
+        window.clearTimeout(arriveTimerRef.current);
+      }
+      arriveTimerRef.current = window.setTimeout(() => {
+        setArrivedServiceId(null);
+        arriveTimerRef.current = null;
+      }, 900);
+    };
+
+    window.addEventListener("azentrix:service-arrive", onArrive);
+    return () => {
+      window.removeEventListener("azentrix:service-arrive", onArrive);
+      if (arriveTimerRef.current !== null) {
+        window.clearTimeout(arriveTimerRef.current);
+        arriveTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const ensureTargetVisible = () => {
+      if (window.location.hash.startsWith("#service-")) {
+        setActiveFilter("all");
+      }
+    };
+    ensureTargetVisible();
+    window.addEventListener("hashchange", ensureTargetVisible);
+    return () => window.removeEventListener("hashchange", ensureTargetVisible);
+  }, []);
 
   return (
     <section
@@ -564,6 +619,10 @@ export function ServicesCapabilities({
               index={idx}
               isMdUp={isMdUp}
               prefersReducedMotion={prefersReducedMotion}
+              isArrived={
+                arrivedServiceId === `service-${service.id}` ||
+                arrivedServiceId === service.id
+              }
               onEnquire={openEnquiry}
             />
           ))}

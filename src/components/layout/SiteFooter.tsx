@@ -270,22 +270,11 @@ export function SiteFooter() {
         {/* Structured Footer Links */}
         <div className="grid grid-cols-1 gap-10 px-6 py-12 sm:px-10 md:px-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E4E4E4] bg-white p-1">
-                <Image
-                  src={AZENTRIX_IMAGES.logo}
-                  alt="A-Zentrix logo mark"
-                  width={44}
-                  height={44}
-                  className="h-full w-full object-contain"
-                />
-              </span>
-              <div>
-                <AzentrixLogo size="md" showMark={false} />
-                <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#5E6266]">
-                  ENGINEERING TOMORROW&apos;S TECHNOLOGY TODAY
-                </p>
-              </div>
+            <div>
+              <AzentrixLogo size="lg" />
+              <p className="mt-2.5 font-mono text-[10px] tracking-[0.12em] text-[#5E6266]">
+                ENGINEERING TOMORROW&apos;S TECHNOLOGY TODAY
+              </p>
             </div>
             <p className="mt-4 max-w-sm text-[13.5px] font-light leading-relaxed text-[#5E6266]">
               Every demonstration shown on this site is a conceptual preview —
@@ -326,32 +315,37 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#252525]">
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                  <Link href="/services#service-ai-machine-learning" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI &amp; Machine Learning
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                  <Link href="/services#service-custom-software" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Custom Software
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                  <Link href="/services#service-ai-automation" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI-Powered Automation
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                  <Link href="/services#service-ai-analytics" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     AI-Powered Analytics
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
-                    Cloud &amp; Cybersecurity
+                  <Link href="/services#service-cloud-solutions" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                    Cloud Solutions
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                  <Link href="/services#service-cybersecurity" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
+                    Cybersecurity Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#service-privacy-dpdp" className="transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4">
                     Privacy &amp; DPDP Support
                   </Link>
                 </li>

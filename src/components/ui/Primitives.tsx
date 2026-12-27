@@ -29,67 +29,24 @@ interface AzentrixLogoProps {
 export function AzentrixLogo({
   className = "",
   size = "md",
-  showMark = true,
 }: AzentrixLogoProps) {
-  const textClass =
+  const heightClass =
     size === "sm"
-      ? "text-[14px]"
+      ? "h-[22px]"
       : size === "lg"
-        ? "text-[26px]"
-        : "text-[19px]";
-  const glowClass =
-    size === "sm"
-      ? "h-4.5 w-4.5 -left-1"
-      : size === "lg"
-        ? "h-8.5 w-8.5 -left-1.5"
-        : "h-6 w-6 -left-1";
-  const markSizeClass =
-    size === "sm"
-      ? "h-7 w-7 rounded-[9px] p-0.5"
-      : size === "lg"
-        ? "h-11 w-11 rounded-2xl p-1"
-        : "h-8.5 w-8.5 rounded-[11px] p-0.5";
-  const markPx = size === "sm" ? 28 : size === "lg" ? 44 : 34;
-  const gapClass =
-    size === "sm" ? "gap-2" : size === "lg" ? "gap-3.5" : "gap-2.5";
-
-  const wordmark = (
-    <span
-      className={`group/brand relative inline-flex select-none items-center leading-none tracking-[-0.035em] text-[#111111] ${textClass}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_40%_45%,#C2FF8E_0%,#C8F5BA_58%,rgba(195,219,236,0.35)_100%)] opacity-95 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/brand:scale-[1.12] group-hover/brand:opacity-100 ${glowClass}`}
-      />
-      <span className="relative z-10 inline-flex items-baseline whitespace-nowrap">
-        <span className="font-medium tracking-[-0.04em] text-[#111111]">
-          A Zen
-        </span>
-        <span className="font-normal tracking-[-0.03em] text-[#111111]">
-          trix
-        </span>
-      </span>
-    </span>
-  );
-
-  if (!showMark) {
-    return <span className={`inline-flex items-center ${className}`}>{wordmark}</span>;
-  }
+        ? "h-9"
+        : "h-7";
 
   return (
-    <span className={`inline-flex items-center ${gapClass} ${className}`}>
-      <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-transparent ${markSizeClass}`}
-      >
-        <Image
-          src="/brand/azentrix-logo.png"
-          alt="A-Zentrix logo mark"
-          width={markPx}
-          height={markPx}
-          className="h-full w-full object-contain"
-        />
-      </span>
-      {wordmark}
+    <span className={`inline-flex shrink-0 items-center select-none ${className}`}>
+      <Image
+        src="/brand/azentrix-logo.png"
+        alt="A-Zentrix"
+        width={1562}
+        height={510}
+        priority
+        className={`${heightClass} w-auto object-contain`}
+      />
     </span>
   );
 }
