@@ -196,7 +196,7 @@ export function SiteHeader() {
           }}
           className={`relative mx-auto grid grid-cols-[1fr_auto] items-center gap-2 overflow-hidden rounded-full border transition-[max-width,padding,background-color,border-color,box-shadow] duration-[580ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[1fr_auto_1fr] lg:gap-3 ${
             isScrolled
-              ? "max-w-[348px] border-white/95 bg-white/95 px-3 py-1.5 text-[#111111] ring-1 ring-[#111111]/[0.08] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,1),0_22px_54px_-16px_rgba(17,17,17,0.18),0_0_28px_-8px_rgba(198,252,157,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_26px_60px_-16px_rgba(17,17,17,0.22),0_0_36px_-6px_rgba(198,252,157,0.6)] sm:max-w-[420px] lg:max-w-[776px] lg:px-3.5 lg:py-1.5"
+              ? "max-w-[348px] border-white/95 bg-white/95 px-3 py-1.5 text-[#111111] ring-1 ring-[#111111]/[0.08] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,1),0_22px_54px_-16px_rgba(17,17,17,0.18),0_0_28px_-8px_rgba(198,252,157,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_26px_60px_-16px_rgba(17,17,17,0.22),0_0_36px_-6px_rgba(198,252,157,0.6)] sm:max-w-[420px] lg:max-w-[850px] lg:px-3.5 lg:py-1.5"
               : "max-w-[1440px] border-white/85 bg-white/82 px-4 py-2.5 text-[#111111] ring-1 ring-[#111111]/[0.05] backdrop-blur-md shadow-[0_14px_38px_-18px_rgba(17,17,17,0.12)] sm:px-6"
           }`}
         >

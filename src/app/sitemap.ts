@@ -8,6 +8,8 @@ const ROUTES = [
   "/portfolio",
   "/technology",
   "/insights",
+  "/careers",
+  "/jobs",
   "/contact",
   "/privacy-policy",
   "/terms",

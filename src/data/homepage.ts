@@ -269,6 +269,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Technology", href: "/technology" },
   { label: "Insights", href: "/insights" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export const BRAND_THEMES: BrandTheme[] = [

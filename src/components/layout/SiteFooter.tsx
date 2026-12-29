@@ -311,6 +311,14 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/jobs"
+                    className="text-[#252525] transition-colors hover:text-[#111111] hover:underline hover:underline-offset-4"
+                  >
+                    Open Jobs
+                  </Link>
+                </li>
               </ul>
             </div>
 
